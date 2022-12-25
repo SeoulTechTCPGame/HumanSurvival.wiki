@@ -1,6 +1,4 @@
 Welcome to the HumanSurvival wiki!
-
-Dev Diary for HumanSurvival
 ***
 ## Development Proposal
 
