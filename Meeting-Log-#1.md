@@ -10,7 +10,7 @@
 - 개발팀: 클래스 다이어그램 만들기
 - 기획팀: to do list 완성
 - Unity 2D(URP) 기본 파일 올리기
-- Unity 기본 파일 올리고 받는 방법 알
+- Unity 기본 파일 올리고 받는 방법 문서 만들고 테스트하기
 
 ***
 # Participants
