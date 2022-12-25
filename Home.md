@@ -1,7 +1,7 @@
 Welcome to the HumanSurvival wiki!
 ***
 ## Meeting Log
-- [Dev Diary : All in One #1](https://github.com/SUST22Unity/HumanSurvival/wiki/Dev-Diary-:-All-in-One-%231)
+* [Dev Diary : All in One #1](https://github.com/SUST22Unity/HumanSurvival/wiki/Dev-Diary-:-All-in-One-%231)
 
 ## Design
 
@@ -9,3 +9,6 @@ Welcome to the HumanSurvival wiki!
 ## Develop
 
 ## Document
+
+## Reference
+* [Git]()
