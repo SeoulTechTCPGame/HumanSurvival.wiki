@@ -9,6 +9,7 @@ Welcome to the HumanSurvival wiki!
 ## Develop
 
 ## Document
+* [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
 
 ## Reference
 * [Git](https://github.com/SUST22Unity/HumanSurvival/wiki/Git-reference-link)
