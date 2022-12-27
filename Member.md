@@ -4,7 +4,7 @@
 # [박지훈]
 
 
-# [전영주]
+# [전영주](https://github.com/Jeon-YJ1004)
 
 
 # [유혁진](https://github.com/yhj0329)
