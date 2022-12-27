@@ -1,5 +1,5 @@
 # [오성혁](https://github.com/seong0929)
-
+- [클래스다이어그램](https://github.com/SUST22Unity/HumanSurvival/wiki/%ED%81%B4%EB%9E%98%EC%8A%A4%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8_%EC%98%A4%EC%84%B1%ED%98%81)
 
 # [박지훈](https://github.com/pianoop)
 
