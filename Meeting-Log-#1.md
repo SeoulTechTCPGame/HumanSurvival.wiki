@@ -22,6 +22,10 @@
 ***
 # Participants
 * [seong0929](https://github.com/seong0929)
+* [pianoop](https://github.com/pianoop)
+* [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
+* [yhj0329](https://github.com/yhj0329)
+* [az0t0](https://github.com/az0t0)
 
 # Date
  2022.12.27
