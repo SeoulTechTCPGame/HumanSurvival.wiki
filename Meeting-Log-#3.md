@@ -18,4 +18,4 @@
 * [ryubat](https://github.com/ryubat)
 
 # Date
- 2022.1.9
+ 2023.1.9
