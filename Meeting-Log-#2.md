@@ -16,7 +16,7 @@
 * [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
 * [yhj0329](https://github.com/yhj0329)
 * [az0t0](https://github.com/az0t0)
-* [rybat](https://github.com/rubat)
+* [ryubat](https://github.com/ryubat)
 
 # Date
  2022.1.2
