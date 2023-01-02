@@ -15,3 +15,5 @@
 - [클래스다이어그램](https://github.com/SUST22Unity/HumanSurvival/wiki/%ED%81%B4%EB%9E%98%EC%8A%A4%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8_%EC%9D%B4%EC%83%81%EC%9A%B1)
 
 # [양수민](https://github.com/ryubat)
+
+#[안병헌](https://github.com/rapa1130)
