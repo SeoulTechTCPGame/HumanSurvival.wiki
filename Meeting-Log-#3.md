@@ -6,7 +6,7 @@
 
 # To Do
 - 개발팀: 각자 기능 개발
-- 기획팀: 문서화 및 차트 만들기 + to do list 갱신
+- 기획팀: 문서화 및 차트 만들기, to do list 갱신, 에셋 찾기
 
 ***
 # Participants
