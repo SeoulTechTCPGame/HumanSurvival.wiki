@@ -9,6 +9,11 @@
 # In Progress
 - 기획팀에 안병헌 추가
 - 유혁진 기획팀에서 개발팀으로 이적
+- [박지훈](https://github.com/pianoop) - 메인화면
+- [오성혁](https://github.com/seong0929) - 메인화면 옵션
+- [유혁진](https://github.com/yhj0329) - 메인화면 컬렉션
+- [전영주](https://github.com/Jeon-YJ1004) - 주인공 이동
+- [이상욱](https://github.com/az0t0) - 주인공 피격
 
 # To Do
 - 개발팀: 각자 기능 개발 시작
