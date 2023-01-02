@@ -14,6 +14,8 @@
 - [유혁진](https://github.com/yhj0329) - 메인화면 컬렉션
 - [전영주](https://github.com/Jeon-YJ1004) - 주인공 이동
 - [이상욱](https://github.com/az0t0) - 주인공 피격
+- 문서화 예시 공유
+- 만약 회의 참석 못 할 일 발생 시에 대한 논의
 
 # To Do
 - 개발팀: 각자 기능 개발 시작
