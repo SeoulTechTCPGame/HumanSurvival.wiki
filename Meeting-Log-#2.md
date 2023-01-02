@@ -7,7 +7,7 @@
 - 자신이 한 활동을 문서로 멤버 활동에 자신 이름에 정리(코드 소개, 기능 설명, 주의점 등)
 
 # In Progress
-- 기획팀에 안병헌 추가
+- 기획팀에 [안병헌](https://github.com/rapa1130) 추가
 - 유혁진 기획팀에서 개발팀으로 이적
 - [박지훈](https://github.com/pianoop) - 메인화면
 - [오성혁](https://github.com/seong0929) - 메인화면 옵션
