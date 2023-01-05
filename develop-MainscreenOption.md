@@ -40,6 +40,7 @@
 * 큰 개념: "OptionBackground"을 고정시키며 그 외에 panel을 OptionManager로 다루고, panel내부에 있는 버튼이나 슬라이더, 토글, 드랍다운은 각각 상위에 있는 panel에서 조절
 * 들어가기 전
   * 버튼 코딩은 버튼의 "on Click"으로 가벼운 코딩 UI로 적용 혹은 빈오브젝트에 쓴 스크립트를 적용 가능
+    * button을 작동하기 위해 스크립트에 "using UnityEngine.UI;" 추가, Raycast Target를 비활성화, EventSystem있는지 확인, 버튼 옵션 Navigation을 None으로 설정 
 
 ![image](https://user-images.githubusercontent.com/50050003/210795333-9d35c2fb-6f67-458b-9f99-78f41332149e.png)
 
@@ -48,7 +49,6 @@
 ![image](https://user-images.githubusercontent.com/50050003/210795473-7a88fc18-306b-4da4-be37-4d493db58e64.png)
 
 
-    * button을 작동하기 위해 스크립트에 "using UnityEngine.UI;" 추가, Raycast Target를 비활성화, EventSystem있는지 확인, 버튼 옵션 Navigation을 None으로 설정 
 
 ### 참고 자료
 * https://you-rang.tistory.com/463
