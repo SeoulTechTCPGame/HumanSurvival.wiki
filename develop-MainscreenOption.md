@@ -38,7 +38,7 @@
 
 ### 스크립트
 * 큰 개념: "OptionBackground"을 고정시키며 그 외에 panel을 OptionManager로 다루고, panel내부에 있는 버튼이나 슬라이더, 토글, 드랍다운은 각각 상위에 있는 panel에서 조절
-* 들어가기 전 panel은 CanvasGroup클래스이다.
+* 들어가기 전 button을 작동하기 위해 Raycast Target를 비활성화
 
 ### 참고 자료
 * https://you-rang.tistory.com/463
