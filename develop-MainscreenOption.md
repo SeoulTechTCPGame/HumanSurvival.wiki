@@ -42,12 +42,10 @@
   * 버튼 코딩은 버튼의 "on Click"으로 가벼운 코딩 UI로 적용 혹은 빈오브젝트에 쓴 스크립트를 적용 가능
     * button을 작동하기 위해 스크립트에 "using UnityEngine.UI;" 추가, Raycast Target를 비활성화, EventSystem있는지 확인, 버튼 옵션 Navigation을 None으로 설정 
 
+'
 ![image](https://user-images.githubusercontent.com/50050003/210795333-9d35c2fb-6f67-458b-9f99-78f41332149e.png)
-
 ![image](https://user-images.githubusercontent.com/50050003/210795432-b048c621-ef43-4cea-9ccd-99cfbc34ac12.png)
-
-![image](https://user-images.githubusercontent.com/50050003/210795473-7a88fc18-306b-4da4-be37-4d493db58e64.png)
-
+![image](https://user-images.githubusercontent.com/50050003/210795473-7a88fc18-306b-4da4-be37-4d493db58e64.png)'
 
 
 ### 참고 자료
