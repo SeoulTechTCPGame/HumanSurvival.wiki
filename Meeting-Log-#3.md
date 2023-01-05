@@ -3,6 +3,7 @@
 - 머지 여부 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
+- to do list에 대하여 체크 박스 방식 or 설명 방식
 
 # In Progress
 
