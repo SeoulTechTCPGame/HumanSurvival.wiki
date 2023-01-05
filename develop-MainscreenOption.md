@@ -37,6 +37,7 @@
 자세한 GUI기획이 필요
 
 ### 스크립트
+"OptionBackground"을 고정 그 외에 panel을 OptionManager로 다루고, panel내부에 있는 버튼이나 슬라이더, 토글, 드랍다운은 각각 상위에 있는 panel에서 조절
 
 ### 참고 자료
 * https://you-rang.tistory.com/463
