@@ -81,3 +81,4 @@ public void ClickBackButton()
 ### 참고 자료
 * https://you-rang.tistory.com/463
 * https://www.youtube.com/watch?v=4Zj4sf7FgPo&ab_channel=JayceLee
+* https://notyu.tistory.com/50
