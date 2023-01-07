@@ -73,12 +73,17 @@ public void ClickBackButton()
 </code>
 </pre>
 
-2. 슬라이더 또한 on Value Change(Single)을 통해 간단한 코딩 혹은 스크립트 적용 가능
+2. 슬라이더 또한 on Value Change(Single)을 통해 간단한 코딩 혹은 스크립트 적용 가능, ad혹은 화살표로 크기 조절 자동 지원
 * 음악 및 소리를 가져오면 바로 적용 가능
 '
 ![image](https://user-images.githubusercontent.com/50050003/211137411-105ee8e9-84b1-42f7-b192-e45d11ee43b8.png)
 '
+3. 드롭다운은 Options에서 드롭다운의 목록을 정할 수 있으며, on Value change(int 32)를 통해 간단한 코딩 혹은 스크립트 적용 가능
+* 모든 텍스트를 바꿔야 하는 일이 많을 예정
+'
+![image](https://user-images.githubusercontent.com/50050003/211139734-79b697a8-9f97-41ad-b4a5-e2ba4c225f47.png)
 
+'
 ### 참고 자료
 * https://you-rang.tistory.com/463
 * https://www.youtube.com/watch?v=4Zj4sf7FgPo&ab_channel=JayceLee
