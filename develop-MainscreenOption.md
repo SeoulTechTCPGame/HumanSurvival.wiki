@@ -73,7 +73,7 @@ public void ClickBackButton()
 </pre>
 
 2. 슬라이더 또한 on Value Change(Single)을 통해 간단한 코딩 혹은 스크립트 적용 가능
-* 음악 및 소리를 가져오면 바로 적용 가
+* 음악 및 소리를 가져오면 바로 적용 가능
 '
 ![image](https://user-images.githubusercontent.com/50050003/211137411-105ee8e9-84b1-42f7-b192-e45d11ee43b8.png)
 '
