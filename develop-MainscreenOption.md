@@ -46,8 +46,31 @@
 ![image](https://user-images.githubusercontent.com/50050003/210795333-9d35c2fb-6f67-458b-9f99-78f41332149e.png)
 ![image](https://user-images.githubusercontent.com/50050003/210795432-b048c621-ef43-4cea-9ccd-99cfbc34ac12.png)
 ![image](https://user-images.githubusercontent.com/50050003/210795473-7a88fc18-306b-4da4-be37-4d493db58e64.png)'
-
-
+<pre>
+<code>
+public void ClickBackButton()
+{
+   //TODO: 이 상태에서 back 버튼을 누르면 메인화면으로 가야한다.
+   /*
+   if (FirstPanel.activeSelf == true & SecondPanel.activeSelf == false & ThirdPanel.activeSelf == false) { }
+   */
+   //두번째 페이지에서 첫번째 페이지로 이동
+   if (FirstPanel.activeSelf == false & SecondPanel.activeSelf == true & ThirdPanel.activeSelf == false)
+   {
+         SecondPanel.SetActive(false);
+         FirstPanel.SetActive(true);
+    }
+    //DataRecovery에서 첫번째 페이지로 이동
+    if (FirstPanel.activeSelf == false & SecondPanel.activeSelf == false & ThirdPanel.activeSelf == true)
+    {
+        ThirdPanel.SetActive(false);
+        FirstPanel.SetActive(true);
+        buttontext.GetComponent<Text>().text = "data recovery";
+        }
+        //그외는 button의 onClick에서 사용
+    }
+</code>
+</pre>
 ### 참고 자료
 * https://you-rang.tistory.com/463
 * https://www.youtube.com/watch?v=4Zj4sf7FgPo&ab_channel=JayceLee
