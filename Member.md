@@ -7,6 +7,7 @@
 
 # [전영주](https://github.com/Jeon-YJ1004)
 - [클래스다이어그램](https://github.com/SUST22Unity/HumanSurvival/wiki/%ED%81%B4%EB%9E%98%EC%8A%A4-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8_%EC%A0%84%EC%98%81%EC%A3%BC)
+- [develop-PlayerMovement](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Player-Movement)
 
 # [유혁진](https://github.com/yhj0329)
 
