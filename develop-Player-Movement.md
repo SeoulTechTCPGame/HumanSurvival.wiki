@@ -1,3 +1,4 @@
+# develop Player Movement
 ## 세팅 사항
 1. asset store에서 2d 캐릭터를 다운 받았습니다. [asset store](https://assetstore.unity.com/packages/2d/characters/hero-knight-pixel-art-165188)
 2. demo 폴더에서 캐릭터 하나를 scene에 넣고 c# script를 만듭니다. 
@@ -29,8 +30,23 @@ Assets < Animation<Player.controller
 3.  좌우가 바뀌면 캐릭터의 Sprite가 Flip(뒤집는다).
 * horizontal > 0.01f || relativePos.x>0 일 때는 오른쪽 이동, 반대인 경우 왼쪽으로 이동. 
 * 원래 이미지가 오른쪽으로 보고 있기 때문에 오른쪽 이동일 경우 flip.X=false. 
-* 이동이 끝난 후 flipX는 false로 바뀌기 때문에 왼쪽 이동한 후 다시 오른쪽을 본다. 차후 flipX가 아닌 왼쪽 이미지를 만들어 애니메이션 설정으로 바꾸어야 함.   
+* 이동이 끝난 후 flipX는 false로 바뀌기 때문에 왼쪽 이동한 후 다시 오른쪽을 본다. 차후 flipX가 아닌 왼쪽 이미지를 만들어 애니메이션 설정으로 바꾸어야 함(이 경우 Moving state를 blend tree로 만들어서 해야함).
 
 4.  Move 상태일 때 애니메이션 설정
-* animator
+* Player_Idle과 Moving 사이 transition 만들기. 
+ boolean Moving이 true일 경우 Moving 상태로 변경.
+* animator.SetFloat("Horizontal", movement.x),animator.SetBool("Moving", true) 으로 값 변경. 
+
 ![image](https://user-images.githubusercontent.com/69620036/211266361-9d96d8f9-4e6a-483e-bb3e-dc741a436719.png)
+![image](https://user-images.githubusercontent.com/69620036/211270200-e7548492-751e-4a24-b56f-a8ddaca089b6.png)
+![image](https://user-images.githubusercontent.com/69620036/211271220-1a3594b6-e576-412a-9bf6-d7442aeaca72.png)
+
+
+***
+참고 url   
+[fixedUpdate](https://blog.logrocket.com/update-vs-fixedupdate-vs-lateupdate-in-unity/)   
+[getAxis](https://seongju0007.tistory.com/26)
+[code 참고](https://gist.github.com/bendux/5fab0c176855d4e37bf6a38bb071b4a4)    
+[유튜브 참고](https://www.youtube.com/watch?v=whzomFgjT50)
+
+
