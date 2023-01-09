@@ -30,7 +30,7 @@ Assets < Animation<Player.controller
 3.  좌우가 바뀌면 캐릭터의 Sprite가 Flip(뒤집는다).
 * horizontal > 0.01f || relativePos.x>0 일 때는 오른쪽 이동, 반대인 경우 왼쪽으로 이동. 
 * 원래 이미지가 오른쪽으로 보고 있기 때문에 오른쪽 이동일 경우 flip.X=false. 
-* 이동이 끝난 후 flipX는 false로 바뀌기 때문에 왼쪽 이동한 후 다시 오른쪽을 본다. 차후 flipX가 아닌 왼쪽 이미지를 만들어 애니메이션 설정으로 바꾸어야 함(이 경우 Moving state를 blend tree로 만들어서 해야함).
+
 
 4.  Move 상태일 때 애니메이션 설정
 * Player_Idle과 Moving 사이 transition 만들기. 
