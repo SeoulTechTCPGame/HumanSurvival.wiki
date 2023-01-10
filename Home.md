@@ -10,7 +10,7 @@ Welcome to the HumanSurvival wiki!
 
 
 ## Develop
-
+* [무기](https://github.com/SUST22Unity/HumanSurvival/wiki/Document:-%EB%AC%B4%EA%B8%B0)
 ## Document
 * [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
 * [기획서](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%B1%80%ED%8C%8C%EC%9D%B4%EC%96%B4-%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C-%EA%B8%B0%ED%9A%8D%EC%84%9C)
