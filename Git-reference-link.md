@@ -4,3 +4,4 @@
 * [깃 마크 다운](https://github.com/jinkyukim-me/markdown_ko)
 * [깃 라벨](https://hbase.tistory.com/211)
 * [깃 project](https://devlog-wjdrbs96.tistory.com/227) 
+* [깃 유니티 .gitignore](https://forum.unity.com/threads/github-doesnt-ignore-the-usersettings-folder-and-the-default-2021-dwlt-file.1217259/)
