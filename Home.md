@@ -15,6 +15,8 @@ Welcome to the HumanSurvival wiki!
 * [적 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%A0%81-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 * [스킬 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%8A%A4%ED%82%AC-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 * [레벨 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%A0%88%EB%B2%A8-%EC%8B%9C%EC%8A%A4%ED%85%9C)
+* [맵 스테이지 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%A7%B5-%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80-%EC%8B%9C%EC%8A%A4%ED%85%9C)
+* [강화 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EA%B0%95%ED%99%94-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 ## Document
 * [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
 * [기획서](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%B1%80%ED%8C%8C%EC%9D%B4%EC%96%B4-%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C-%EA%B8%B0%ED%9A%8D%EC%84%9C)
