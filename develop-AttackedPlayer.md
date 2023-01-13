@@ -57,7 +57,7 @@ public class HealthPointBar : MonoBehaviour
 6. Slider에 HealthPointBar 스크립트를 추가한다.
 7. 만든 Slider를 Prefabs 폴더에 드래그 앤 드랍하여 프리팹을 생성한다.
 
-## 체력 바 스크립트: 피격 판정 만들기
+## 체력 바 스크립트: 접촉에 의한 피격 판정 만들기
 ```cs
 using UnityEngine;
 using UnityEngine.UI;
