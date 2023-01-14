@@ -34,7 +34,7 @@ Source Font File 선택 -> Generate Font Atlas -> Save
 생성된 font의 Inspector에서 Generation Settings -> Atlas Population Mode를 Dynamic으로, Atlas Width, Height를 4096으로 맞춰준 후 한글이 잘 출력되는지 확인  
 
 ![image](https://user-images.githubusercontent.com/86285421/212444967-7c8147b8-1e02-4475-93f1-3a593c539feb.png)  
-이후 다른 Text의 Main settings에서 Font Asset을 해당 font로 불러와서 사용하면 된다.  
+이후 다른 Text의 Main settings에서 Font Asset을 해당 font를 불러와서 사용하면 된다.  
 
 <br><br>
 
