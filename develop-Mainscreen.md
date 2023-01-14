@@ -20,7 +20,9 @@ UI -> Button - TextMeshPro 생성
 <br><br>
 
 ## scene change
-
+![image](https://user-images.githubusercontent.com/86285421/212444493-2960c3eb-3e4f-42f9-8a1b-73a89435335c.png)  
+![image](https://user-images.githubusercontent.com/86285421/212444474-2d0bd1b9-39b2-4f7b-8c93-334c153deaf9.png)  
+using UnityEngine.SceneManagement -> SceneManager.LoadScence("scene name") 으로 다음 장면을 불러올 수 있다.
 <br><br>
 
 ## font
