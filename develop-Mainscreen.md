@@ -26,8 +26,15 @@ using UnityEngine.SceneManagement -> SceneManager.LoadScence("scene name") 으�
 <br><br>
 
 ## font
+![image](https://user-images.githubusercontent.com/86285421/212444626-9aa183e5-77b0-42b8-b090-a57d8790eac7.png)  
+![image](https://user-images.githubusercontent.com/86285421/212444677-0dd02dd7-990a-4c70-9491-2c1f7c9abdab.png)  
+![image](https://user-images.githubusercontent.com/86285421/212444887-0e410222-a245-4681-8afe-3e190505c4b8.png)  
+windows -> TextMeshPro -> Font Asset Creator 생성  
+Source Font File 선택 -> Generate Font Atlas -> Save  
+생성된 font의 Inspector에서 Generation Settings -> Atlas Population Mode를 Dynamic으로, Atlas Width, Height를 4096으로 맞춰준 후 한글이 잘 출력되는지 확인
 
 <br><br>
 
 ## reference
+[font-maplestory](https://maplestory.nexon.com/Media/Font)  
 [font-korean](https://blaupowder.tistory.com/107)
