@@ -1,4 +1,4 @@
-# 메인화면
+# 메인화면 개발 과정
 
 ## 목차
 - [image](#image)
@@ -13,7 +13,10 @@ Hierarchy 창에서 우클릭 -> UI -> Image 로 생성 후 Inspector 창에서 
 <br><br>
 
 ## button  
-
+UI -> Button - TextMeshPro 생성  
+위의 image의 경우처럼 버튼 이미지 변경 가능, text는 Hierarcy창에서 해당 button에 속한 Text(TMP)에서 변경 가능  
+![image](https://user-images.githubusercontent.com/86285421/212444336-31e398b7-ebf4-4a3d-974f-6be474e2fac5.png)  
+버튼 클릭시 발생하는 이벤트는 Inspector 창에서 Button -> On Click () 에 +를 누른 후 해당 버튼을 끌어다 넣은 후 script를 버튼에 생성해주고 해당 스크립트에서 실행 될 함수를 선택해주면 된다.
 <br><br>
 
 ## scene change
