@@ -31,7 +31,9 @@ using UnityEngine.SceneManagement -> SceneManager.LoadScence("scene name") 으�
 ![image](https://user-images.githubusercontent.com/86285421/212444887-0e410222-a245-4681-8afe-3e190505c4b8.png)  
 windows -> TextMeshPro -> Font Asset Creator 생성  
 Source Font File 선택 -> Generate Font Atlas -> Save  
-생성된 font의 Inspector에서 Generation Settings -> Atlas Population Mode를 Dynamic으로, Atlas Width, Height를 4096으로 맞춰준 후 한글이 잘 출력되는지 확인
+생성된 font의 Inspector에서 Generation Settings -> Atlas Population Mode를 Dynamic으로, Atlas Width, Height를 4096으로 맞춰준 후 한글이 잘 출력되는지 확인  
+![image](https://user-images.githubusercontent.com/86285421/212444967-7c8147b8-1e02-4475-93f1-3a593c539feb.png)  
+이후 다른 Text에서 Main settings에서 Font Asset을 해당 font로 불러와서 사용하면 된다.  
 
 <br><br>
 
