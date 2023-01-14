@@ -1,6 +1,7 @@
 ## 준비
 
 ## 알아야하는 부분
+이론: 무기에 관한 세세한 내용을 구현 후 "Weapon"에 넣고, 캐릭터에 세세한 내용을 구현 후 "Character"에 구현 후 "Weapon"과 "Character"에서 각각의 스탯을 가져와 "SkillFiringSystem"에 적용
 
 ## 스크립
 
