@@ -2,6 +2,7 @@
 * 무기를 프리팹 후 무기에 "Weapon"을 적용
 * 캐릭터에게 "Character"을 적용
 * "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)에 "Weapon"와 "Character"을 적용
+* 몬스터에게 "Monster"을 적
 * 무기와 몬스터에게 collider2D 적용
 
 ## 알아야하는 부분
@@ -24,33 +25,32 @@ private void Attack()
 </pre>
 <pre>
 <code>
+    //무기 발사
     //ToDo: attackRange을 적용하기
     private void FireWeapon()
     {
-        float timer = 0;    //시간
         float timediff = cooldown;  //쿨타임
-        GameObject monster = GameObject.Find("Monster");
-
         timer += Time.deltaTime;    //시간 갱신
+
+        GameObject monster = GameObject.FindWithTag("Monster");
 
         if (timer > timediff)   //쿨타임 넘을 시
         {
             GameObject newobs = Instantiate(weapon);  //무기 로드
-            newobs.transform.position = new Vector2(character.GetComponent<PlayerMovement>().Movement.x, character.GetComponent<PlayerMovement>().Movement.y);  //캐릭터 위치에 생성
-            transform.position = Vector2.right * projectileSpeed * Time.deltaTime;  //오른쪽 벡터로 날아감
+            newobs.transform.position = character.transform.position;  //캐릭터 위치에 생성
+            newobs.GetComponent<Weapon>().Shoot(projectileSpeed);  //"Weapon"스크립트에서 무기 벡터대로 날아감
+            if (OnTriggerEnter2D(weapon.GetComponent<Collider2D>()))    //무기가 몬스터와 부딪힘 감지
+            {
+                monster.GetComponent<Monster>().Health -= damage;   //딜 계산
+                Destroy(monster, 0);    //몬스터 삭제
+                if (monster.GetComponent<Monster>().Health <= 0)    //몬스터가 죽는다면
+                {
+                    GameObject obj = Resources.Load<GameObject>("Object/Capsule");  //임펙트 등장
+                    Destroy(obj, 1);    //임펙트 등장 시간
+                }
+            }
             timer = 0;  //시간 초기화
             Destroy(newobs, duration);  //지속 시간 지나면 삭제
-        }
-
-        if (OnTriggerEnter2D(weapon.GetComponent<Collider2D>()))    //무기가 몬스터와 부딪힘 감지
-        {
-            monster.GetComponent<Monster>().Health -= damage;   //딜 계
-            Destroy(monster, 0);    //몬스터 삭제
-            if (monster.GetComponent<Monster>().Health <= 0)    //몬스터가 죽는다면
-            {
-                GameObject obj = Resources.Load<GameObject>("Object/Capsule");  //임펙트 등장
-                Destroy(obj, 1);    //임펙트 등장 시간
-            }
         }
     }
 </code>
@@ -123,6 +123,14 @@ private void Attack()
     private int cooldown = 5;            //쿨타임
     private int numberOfProjectiles = 1;     //투사체 수
 
+    private void Update()
+    {
+        transform.position = transform.position + Vector3.right * totalspeed * Time.deltaTime;   //투사체 위치 갱신
+    }
+    public void Shoot(int speed)   //계산된 속도 가져오기
+    {
+        totalspeed = speed;
+    }
     //Get,Set함수 자동 구현
     public int Damage
     {
@@ -144,6 +152,10 @@ private void Attack()
 </pre>
 
 ### 추후 필요한 부분
+* 무기 콜라이더가 캐릭터와 부딪히지 않게 하기
+* 몬스터와 무기 딜 계산
+* 무기마다 벡터와 스탯 조정
+* 캐릭터마다 스탯 조정
 
 ### 참고 자료
 * [오브젝트 충돌 감지](https://mumumi.tistory.com/148)
