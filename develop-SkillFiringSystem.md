@@ -57,12 +57,12 @@ private void Attack()
 </pre>
 <pre>
 <code>
-    bool OnTriggerEnter2D(Collider2D monster)
+    bool OnTriggerEnter2D(Collider2D weapon)
     //rigidBody가 무언가와 충돌할때 호출되는 함수로 Collider2D other로 부딪힌 객체를 받아옵니다.
     {
-        if (monster.gameObject.tag.Equals("Monster")) //부딪힌 객체의 태그를 비교해서 적인지 판단합니다.
-        { return false; }
-        else { return true; }
+        if (weapon.gameObject.tag.Equals("Monster")) //부딪힌 객체의 태그를 비교해서 적인지 판단합니다.
+        { return true; }
+        else { return false; }
     }
 </code>
 </pre>
