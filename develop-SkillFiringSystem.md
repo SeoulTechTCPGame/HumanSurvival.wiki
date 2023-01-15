@@ -129,12 +129,16 @@ private void Attack()
 </pre>
 </code>
 ### Monster
+<pre>
+<code>
     public int health = 100; //몬스터 체력
     public int Health
     {
         get { return health; }
         set { health = value; }
     }
+</code>
+</pre>
 
 ### 추후 필요한 부분
 
