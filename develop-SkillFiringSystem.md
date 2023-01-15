@@ -5,6 +5,11 @@
 -> "Weapon"과 "Character"에서 각각의 스탯을 가져와 "SkillFiringSystem"에 적용
 
 ## 스크립
+### SkillFiringSystem
+### Character
+### Weapon
+### Monster
+
 
 ### 추후 필요한 부분
 
