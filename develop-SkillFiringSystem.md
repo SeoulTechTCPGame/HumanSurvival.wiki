@@ -6,8 +6,11 @@
 * 무기와 몬스터에게 collider2D 적용
 
 ## 알아야하는 부분
-* 이론: 무기에 관한 세세한 내용을 구현 후 "Weapon"에 넣고, 캐릭터에 세세한 내용을 구현 후 "Character"에 구현 후 (여러 무기 캐릭터의 스크립트를 적용을 가져오기 위해 상위 스크립트로 묶기)
--> "Weapon"과 "Character"에서 각각의 스탯을 가져와 "SkillFiringSystem"에 적용 -> 무기를 얻을 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장
+* 이론
+1-1. 무기에 관한 세세한 내용을 구현한 스크립트와 모든 무기 공통적인 부분을 "Weapon"에 넣고 이 둘을 무기에 적용
+1-2. 캐릭터에 세세한 내용을 구현한 스크립트와 "Character"에 넣고 이 둘을 캐릭터에 적용
+2. "Weapon"과 "Character"에서 각각의 스탯을 가져와 "SkillFiringSystem"에 적용
+3. 무기를 얻을 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장하도록 (미구현)
 
 ## 스크립
 ### SkillFiringSystem
@@ -156,6 +159,7 @@ private void Attack()
 * 몬스터와 무기 딜 계산
 * 무기마다 벡터와 스탯 조정
 * 캐릭터마다 스탯 조정
+* 무기를 얻을 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장
 
 ### 참고 자료
 * [오브젝트 충돌 감지](https://mumumi.tistory.com/148)
