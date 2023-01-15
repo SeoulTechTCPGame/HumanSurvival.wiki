@@ -160,6 +160,8 @@ private void Attack()
 * 무기마다 벡터와 스탯 조정
 * 캐릭터마다 스탯 조정
 * 무기를 얻을 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장
+* 캐릭터 선택 후 기본 무기와 캐릭터 자동으로 이 스크립트 public변수에 대입
+* 스킬을 얻을 때마다 해당 스킬을 대입한“SkillFiringSystem”(빈 오브젝트)이 새로 등장
 
 ### 참고 자료
 * [오브젝트 충돌 감지](https://mumumi.tistory.com/148)
