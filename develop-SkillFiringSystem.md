@@ -25,13 +25,13 @@ private void Attack()
     {
         float timer = 0;    //시간
         float timediff = cooldown;  //쿨타임
+        GameObject monster = GameObject.Find("Monster");
 
         timer += Time.deltaTime;    //시간 갱신
 
         if (timer > timediff)   //쿨타임 넘을 시
         {
-            GameObject newobs = Instantiate(weapon.GetComponent<Weapon>().weaponType);  //무기 로드
-
+            GameObject newobs = Instantiate(weapon);  //무기 로드
             newobs.transform.position = new Vector2(character.GetComponent<PlayerMovement>().Movement.x, character.GetComponent<PlayerMovement>().Movement.y);  //캐릭터 위치에 생성
             transform.position = Vector2.right * projectileSpeed * Time.deltaTime;  //오른쪽 벡터로 날아감
             timer = 0;  //시간 초기화
@@ -40,7 +40,8 @@ private void Attack()
 
         if (OnTriggerEnter2D(weapon.GetComponent<Collider2D>()))    //무기가 몬스터와 부딪힘 감지
         {
-            monster.GetComponent<Monster>().Health -= damage;
+            monster.GetComponent<Monster>().Health -= damage;   //딜 계
+            Destroy(monster, 0);    //몬스터 삭제
             if (monster.GetComponent<Monster>().Health <= 0)    //몬스터가 죽는다면
             {
                 GameObject obj = Resources.Load<GameObject>("Object/Capsule");  //임펙트 등장
@@ -52,14 +53,11 @@ private void Attack()
 </pre>
 <pre>
 <code>
-    bool OnTriggerEnter2D(Collider2D other)
+    bool OnTriggerEnter2D(Collider2D monster)
     //rigidBody가 무언가와 충돌할때 호출되는 함수로 Collider2D other로 부딪힌 객체를 받아옵니다.
     {
-        if (other.gameObject.tag.Equals("Monster")) //부딪힌 객체의 태그를 비교해서 적인지 판단합니다.
-        {
-            //딜 계산 후 삭제
-            return false;
-        }
+        if (monster.gameObject.tag.Equals("Monster")) //부딪힌 객체의 태그를 비교해서 적인지 판단합니다.
+        { return false; }
         else { return true; }
     }
 </code>
@@ -81,6 +79,7 @@ private void Attack()
     {
         damage = weapon.GetComponent<Weapon>().Damage * (1 + character.GetComponent<Character>().Damage / 100);
     }
+...
     //투사체 수 계산
     private void CalculateNumberOfProjectiles()
     {
