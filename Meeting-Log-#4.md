@@ -8,9 +8,27 @@
 - push와 fetch에 대해서
 
 # In Progress
+## 안건
+* 유료 에셋 정산
 
+## 개발 상황
+* 유혁진: 메인화면의 컬랙션, 감금 해제를 구현, 메인회면 합치기 완료
+* 오성혁: 스킬 발사 시스템 구현
+* 박지훈: 스탯 Class 구현, 레벨업과 경험치 획득은 미완성
+* 전영주: 적의 스폰과 플레이어 추적 구현
 
 # To Do
+## 개발팀
+* 지난 주에 개발 진행 된 branch들 merge
+
+* 전영주: 적 사망과 사망 시 아이템 드랍
+* 오성혁: 맵 배경작업, 스테이지 구현
+* 박지훈: 레벨업과 경험치 획득 완성, 스킬/패시브 관리 기능 구현
+* 유혁진: 주인공 피격과 적 피격/넉백
+
+## 기획팀
+* To do list 갱신과 문서화 및 이슈화
+* 스테이지 관련 에셋 찾기
 
 
 ***
@@ -20,7 +38,6 @@
 * [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
 * [yhj0329](https://github.com/yhj0329)
 * [az0t0](https://github.com/az0t0)
-* [ryubat](https://github.com/ryubat)
 * [rapa1130](https://github.com/rapa1130)
 
 # Date
