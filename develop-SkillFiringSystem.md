@@ -163,6 +163,7 @@ private void Attack()
 * 캐릭터 선택 후 기본 무기와 캐릭터 자동으로 이 스크립트 public변수에 대입
 * 스킬을 얻을 때마다 해당 스킬을 대입한“SkillFiringSystem”(빈 오브젝트)이 새로 등장
 * 장신구 관련 식 조정
+* 투사체 수가 복수일 때 투사체 간의 발사 간격 혹은 차별점
 
 ### 참고 자료
 * [오브젝트 충돌 감지](https://mumumi.tistory.com/148)
