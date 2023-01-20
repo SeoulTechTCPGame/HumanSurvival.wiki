@@ -26,3 +26,4 @@ Welcome to the HumanSurvival wiki!
 * [Git](https://github.com/SUST22Unity/HumanSurvival/wiki/Git-reference-link)
 * [Unity](https://github.com/SUST22Unity/HumanSurvival/wiki/Unity)
 * [GUI](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%9C%A0%EB%8B%88%ED%8B%B0-GUI)
+* [참고영상](https://github.com/SUST22Unity/HumanSurvival/discussions/68)
