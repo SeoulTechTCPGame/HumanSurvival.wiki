@@ -868,6 +868,7 @@ _레벨 1기준_
 ## 13. 번개반지
 
 ### 인 게임 스크린샷
+![Vampire Survivors 2023-01-20 오후 5_19_47](https://user-images.githubusercontent.com/49236828/213670001-c1cc7f07-4e7d-46f0-9f2d-8e32c2e0a8f0.png)
 
 ### 무기 특징
 자동으로 적을 향해 번개를 내리쳐 공격하는 무기이다.
