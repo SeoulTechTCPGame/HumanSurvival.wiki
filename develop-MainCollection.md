@@ -1,12 +1,12 @@
-#메인화면 Colltection
+# 메인화면 Colltection
 
 ## 준비
-* [BackGround] BG
-* [ID] ID
-* [Collection] Collection
-* [Explain] Explain
-* [ButtonBack] ButtonBack
-* [Money] Money
+* [BackGround](#BackGround)
+* [ID](#ID)
+* [Collection](#Collection)
+* [Explain](#Explain)
+* [ButtonBack](#ButtonBack)
+* [Money](#Money)
 
 ## BackGround
 
