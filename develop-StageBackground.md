@@ -67,4 +67,4 @@ public class Reposition : MonoBehaviour
 </pre>
 
 ## 참고 자료
-- [유튜브 무한 맵](https://www.youtube.com/watch?v=SNjgew0VhHY&list=PLO-mt5Iu5TeZF8xMHqtT_DhAPKmjF6i3x&index=6&ab_channel=%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88)
+- [유튜브 무한 맵](https://www.youtube.com/watch?v=SNjgew0VhHY&list=PLO-mt5Iu5TeZF8xMHqtT_DhAPKmjF6i3x&index=6&ab_channel=%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88)(35:40부터 해당 유튜브에 캐릭터 따라가며 카메라 조정 및 해상도에 대한 설정도 있다.)
