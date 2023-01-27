@@ -3,6 +3,7 @@
 * 콘솔창 우클릭 >> "2D" >> "Tiles" >> "Rule Tile"
 * 태크 "Ground"와 "Area"
 * "PlayerMovement"에 캐릭터 이동 방향을 알려줄 "movement"를 public으로 변경
+* "Fantasy Environment and Animated Characters"의 타일만 사용
 
 ## 세팅
 * "Rule Tile" 조작법
