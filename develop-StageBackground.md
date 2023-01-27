@@ -1,20 +1,33 @@
 ## 준비
 * "window" >> "2D" >> "Tile Palette"에서 타일 조작
 * 콘솔창 우클릭 >> "2D" >> "Tiles" >> "Rule Tile"
+* 태크 "Ground"와 "Area"
 
 ## 세팅
 * "Rule Tile" 조작법
 1. 인스펙터 창에서 "Number of Tiling Rules"에 원하는 숫자 대입
-![image](https://user-images.githubusercontent.com/50050003/215066435-09e0b674-edcb-4c94-b087-03a2f6e76a25.png)
+* ![image](https://user-images.githubusercontent.com/50050003/215066435-09e0b674-edcb-4c94-b087-03a2f6e76a25.png)
 2. 랜덤 조작을 위해 "output"을 "random"으로 변경
-![image](https://user-images.githubusercontent.com/50050003/215066385-b43891bf-47ea-44bc-b5da-4a96e863890d.png)
+* ![image](https://user-images.githubusercontent.com/50050003/215066385-b43891bf-47ea-44bc-b5da-4a96e863890d.png)
 3. 랜덤으로 등장할 타일보다 크거나 같게 타일 갯수("size")를 지정한다.
-![image](https://user-images.githubusercontent.com/50050003/215066832-51443ae9-8a88-4f3a-9686-de5d4f24eb2f.png)
+* ![image](https://user-images.githubusercontent.com/50050003/215066832-51443ae9-8a88-4f3a-9686-de5d4f24eb2f.png)
 4. 타일 이미지 지정
-![image](https://user-images.githubusercontent.com/50050003/215070120-a22fc398-1be4-4dbe-914a-11b1c03f9328.png)
+* ![image](https://user-images.githubusercontent.com/50050003/215070120-a22fc398-1be4-4dbe-914a-11b1c03f9328.png)
 5. 콘솔창 우클릭 >> "2D" >> "Tiles Palette"에 이미지 지정
-![image](https://user-images.githubusercontent.com/50050003/215070303-1bf38454-3191-4d9b-9c4e-ee0329267ef2.png)
+* ![image](https://user-images.githubusercontent.com/50050003/215070303-1bf38454-3191-4d9b-9c4e-ee0329267ef2.png)
 6. 배경에 편하게 그리기 위해 "Line Brash"로 설정 
+* ![image](https://user-images.githubusercontent.com/50050003/215071328-18d0012b-8df8-4334-b91d-692207a5b15b.png)
+7. **가로 38 세로 24**로 하나의 tilemap 생성
+* ![image](https://user-images.githubusercontent.com/50050003/215071787-5534cf2f-08ac-4cbd-9db1-33d2509cfd82.png)
+
+* 무한 맵처럼 보이기 위한 작업
+1. "Tilemap"의 "Tilemap collider 2D"를 추가하고 "Used By Composite"을 체크
+* ![image](https://user-images.githubusercontent.com/50050003/215073077-e2246d44-4995-40bc-b786-6068dd296794.png)
+2. "Composite collider 2D"추가를 추가하고 "Is Trigger" 체크(바닥과 캐릭터간의 상호작용을 막기 위해) 그리고 자동으로 생성된 "Rigidbody 2D"의 "Body Type"을 "Static" 혹은 "Kinematic"으로 변경(타일이 움직이면 안돼니까)
+![image](https://user-images.githubusercontent.com/50050003/215073393-1ab200d6-d58f-4bc9-ab7f-9cbcb5254f2b.png)
+3. "Tilemap"에 "Ground"태크
+4. 프리팹 "player" 내부에 "Area"라는 빈 오브젝트 생성하고 태크를 "Area"
+5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**(하지만 사이즈가 살짝 맞지 않아 x좌표에 +1, y좌에 +1)
 
 ## 스크립트
 
