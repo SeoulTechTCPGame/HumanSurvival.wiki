@@ -30,6 +30,35 @@
 5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**(하지만 사이즈가 살짝 맞지 않아 x좌표에 +1, y좌에 +1)
 
 ## 스크립트
+`public class Reposition : MonoBehaviour
+{
+    // 태크 Area에서 충돌나서 벗어났을 때만 불러오는 함수
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!collision.CompareTag("Area")) return;  //필터 역할
 
+        Vector3 playerPos = GameManager.instance.player.transform.position; //주인공 위치
+        Vector3 myPos = transform.position; //현재 Tilemap 위치
+        float diffX = Mathf.Abs(playerPos.x - myPos.x);
+        float diffY = Mathf.Abs(playerPos.y - myPos.y);
+
+        Vector3 playerDir = GameManager.instance.player.inputVec;  //주인공 이동방향 저장
+        float dirX = playerPos.x < 0 ? -1 : 1;
+        float dirY = playerPos.y < 0 ? -1 : 1;
+
+        switch (transform.tag) {
+            case "Ground":
+                if (diffX > diffY)  //x축으로 많이 이동시
+                { 
+                    transform.Translate(Vector3.right * dirX * 70); //주인공 이동 방향 앞에 tilemap을 놓기 위해 35*2 만큼 이동
+                }
+                else if (diffX < diffY) //y축으로 많이 이동시
+                {
+                    transform.Translate(Vector3.up * dirY * 70); //주인공 이동 방향 앞에 tilemap을 놓기 위해 35*2 만큼 이동
+                }
+                break;
+        }
+    }
+}`
 ## 참고 자료
 - [유튜브 무한 맵](https://www.youtube.com/watch?v=SNjgew0VhHY&list=PLO-mt5Iu5TeZF8xMHqtT_DhAPKmjF6i3x&index=6&ab_channel=%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88)
