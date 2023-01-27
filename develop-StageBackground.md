@@ -2,6 +2,7 @@
 * "window" >> "2D" >> "Tile Palette"에서 타일 조작
 * 콘솔창 우클릭 >> "2D" >> "Tiles" >> "Rule Tile"
 * 태크 "Ground"와 "Area"
+* "PlayerMovement"에 캐릭터 이동 방향을 알려줄 "inputVec" 변수 추가
 
 ## 세팅
 * "Rule Tile" 조작법
@@ -28,7 +29,7 @@
 3. "Tilemap"에 "Ground"태크
 4. 프리팹 "player" 내부에 "Area"라는 빈 오브젝트 생성하고 태크를 "Area"
 5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**(하지만 사이즈가 살짝 맞지 않아 x좌표에 +1, y좌에 +1)
-
+* 아래 스크립트 적용 후 복제후 적절히 배치
 ## 스크립트
 <pre>
 <code>
@@ -64,5 +65,6 @@ public class Reposition : MonoBehaviour
 }
 </code>
 </pre>
+
 ## 참고 자료
 - [유튜브 무한 맵](https://www.youtube.com/watch?v=SNjgew0VhHY&list=PLO-mt5Iu5TeZF8xMHqtT_DhAPKmjF6i3x&index=6&ab_channel=%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88)
