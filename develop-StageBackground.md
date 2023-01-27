@@ -2,7 +2,7 @@
 * "window" >> "2D" >> "Tile Palette"에서 타일 조작
 * 콘솔창 우클릭 >> "2D" >> "Tiles" >> "Rule Tile"
 * 태크 "Ground"와 "Area"
-* "PlayerMovement"에 캐릭터 이동 방향을 알려줄 "inputVec" 변수 추가
+* "PlayerMovement"에 캐릭터 이동 방향을 알려줄 "movement"를 public으로 변경
 
 ## 세팅
 * "Rule Tile" 조작법
