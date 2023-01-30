@@ -16,8 +16,8 @@
   
 
 ## Stat  
-![image](https://user-images.githubusercontent.com/86285421/215385535-cccb2826-db06-4177-8c56-d6345f321b93.png)
-![image](https://user-images.githubusercontent.com/86285421/215385556-7cb253ec-95b7-4b3c-9147-a400a13cccbc.png)
+![image](https://user-images.githubusercontent.com/86285421/215385535-cccb2826-db06-4177-8c56-d6345f321b93.png)  
+![image](https://user-images.githubusercontent.com/86285421/215385556-7cb253ec-95b7-4b3c-9147-a400a13cccbc.png)  
 stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣어서 관리, 그냥 사용할 경우 index번호랑 스탯을 연결짓기 어려우므로 열거형을 이용하여 string <-> int 형변환 하듯이 사용해주었습니다.
   
   
