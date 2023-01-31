@@ -30,9 +30,9 @@ stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣
 
   
 ## 3  
-스탯들 중 0.1 단위로 올라가는 스탯들은 10을 곱하여 정수로 표현했음
+스탯들 중 0.1 단위로 올라가는 스탯들은 100을 곱하여 정수로 표현했음
 Enums.Stat.  
-Cooldown, Recovery, 
+Cooldown, Recovery, MaxHealth
   
 Enums.WeaponStat.  
 Cooldown  
