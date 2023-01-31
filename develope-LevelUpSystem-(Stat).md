@@ -35,8 +35,9 @@ Enums.Stat.
 Cooldown, Recovery, MaxHealth
   
 Enums.WeaponStat.  
-Cooldown  
+Cooldown, ProjectileSpeed
 (아직 작성중)  
+고려할 것이 너무 많아서 float으로 변경중
   
 ## 4  
 
