@@ -11,11 +11,7 @@
 # In Progress
 
 # To Do
-# 기획팀
-* 캐릭터 7, 무기 10, 장신구 10 선정하기
-* 몬스터 종류 결정하기
-* to do list 정리
-* 유료 에셋 정산
+
 
 # Participants
 * [seong0929](https://github.com/seong0929)
