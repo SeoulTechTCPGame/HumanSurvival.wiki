@@ -4,9 +4,7 @@
 * Issue 및 Discussions 검토
 * 각자 수정 필요한 스크립트 제시 및 가지고 올 수 있는 부분 갖고오기
 * 개발팀 미팅 일정 조정
-* to do list 설명 보강, 중복 개념 간략화 및 개편 필요
 * 에셋 용량 관련 논의 필요
-* Discussions 정리
 
 # In Progress
 
