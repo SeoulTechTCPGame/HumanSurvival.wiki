@@ -9,7 +9,7 @@ Welcome to the HumanSurvival wiki!
 * [Meeting Log #6](https://github.com/SUST22Unity/HumanSurvival/wiki/Meeting-Log-%236)
 
 ## Designer Meeting Log
-* [Meeting Log #1]()
+* [Meeting Log #1](https://github.com/SUST22Unity/HumanSurvival/wiki/MeetingLog-%231)
 
 ## Design
 
