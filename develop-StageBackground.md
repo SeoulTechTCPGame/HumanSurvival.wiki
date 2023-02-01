@@ -19,7 +19,7 @@
 * ![image](https://user-images.githubusercontent.com/50050003/215070303-1bf38454-3191-4d9b-9c4e-ee0329267ef2.png)
 6. 배경에 편하게 그리기 위해 "Line Brash"로 설정 
 * ![image](https://user-images.githubusercontent.com/50050003/215071328-18d0012b-8df8-4334-b91d-692207a5b15b.png)
-7. **가로 38 세로 24**로 하나의 tilemap 생성
+7. **가로 20 세로 20**로 하나의 tilemap 생성
 * ![image](https://user-images.githubusercontent.com/50050003/215071787-5534cf2f-08ac-4cbd-9db1-33d2509cfd82.png)
 
 * 무한 맵처럼 보이기 위한 작업
