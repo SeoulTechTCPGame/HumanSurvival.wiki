@@ -36,6 +36,8 @@
 <code>
 public class Reposition : MonoBehaviour
 {
+    public int x;   //타일 가로 크기
+    public int y;   //타일 세로 크기
     // 태크 Area에서 충돌나서 벗어났을 때만 불러오는 함수
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -46,7 +48,7 @@ public class Reposition : MonoBehaviour
         float diffX = Mathf.Abs(playerPos.x - myPos.x);
         float diffY = Mathf.Abs(playerPos.y - myPos.y);
 
-        Vector3 playerDir = GameManager.instance.player.inputVec;  //주인공 이동방향 저장
+        Vector3 playerDir = GameManager.instance.player.movement;  //주인공 이동방향 저장
         float dirX = playerPos.x < 0 ? -1 : 1;
         float dirY = playerPos.y < 0 ? -1 : 1;
 
@@ -54,11 +56,11 @@ public class Reposition : MonoBehaviour
             case "Ground":
                 if (diffX > diffY)  //x축으로 많이 이동시
                 { 
-                    transform.Translate(Vector3.right * dirX * 70); //주인공 이동 방향 앞에 tilemap을 놓기 위해 35*2 만큼 이동
+                    transform.Translate(Vector3.right * dirX * x * 2); //주인공 이동 방향 앞에 tilemap을 놓기 위해 10*2 만큼 이동
                 }
                 else if (diffX < diffY) //y축으로 많이 이동시
                 {
-                    transform.Translate(Vector3.up * dirY * 70); //주인공 이동 방향 앞에 tilemap을 놓기 위해 35*2 만큼 이동
+                    transform.Translate(Vector3.up * dirY * y * 2); //주인공 이동 방향 앞에 tilemap을 놓기 위해 10*2 만큼 이동
                 }
                 break;
         }
