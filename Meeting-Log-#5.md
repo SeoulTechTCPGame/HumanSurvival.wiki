@@ -35,6 +35,7 @@
 * 몬스터 종류 결정하기
 * to do list 정리
 * 유료 에셋 정산
+* Discussions 정리
 
 ***
 # Participants
