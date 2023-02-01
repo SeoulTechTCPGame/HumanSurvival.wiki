@@ -29,7 +29,10 @@
 ![image](https://user-images.githubusercontent.com/50050003/215073393-1ab200d6-d58f-4bc9-ab7f-9cbcb5254f2b.png)
 3. "Tilemap"에 "Ground"태크
 4. 프리팹 "player" 내부에 "Area"라는 빈 오브젝트 생성하고 태크를 "Area"
-5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**(하지만 사이즈가 살짝 맞지 않아 x좌표에 +1, y좌에 +1)
+5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**와 IsTriggger도 체크
+
+![image](https://user-images.githubusercontent.com/50050003/216032609-9434317d-1812-4d42-b520-2be6bb8d2d93.png)
+
 * 아래 스크립트 적용 후 복제후 적절히 배치
 ## 스크립트
 <pre>
