@@ -32,6 +32,8 @@ width : 1920, height : 1080 으로 세팅한다.
 Source Image 에 배경 이미지를 넣는다.
 
 ## ID
+- User ID 출력
+
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
@@ -49,10 +51,36 @@ Vertex Color : Black
 ## Collection
 
 ## Explain
+- 마우스를 올리면 해당하는 Collection에 대한 설명 출력
+
+<img src="https://user-images.githubusercontent.com/102153681/216556213-267a216b-8d13-4119-89c0-ec6ce91ff09e.png" width="340">
 
 #### ExplainBG
 
+다음 그림과 같이 세팅한다.
+
+<img src="https://user-images.githubusercontent.com/102153681/216556441-adaeeb81-e024-45e7-bb76-0a0660888dad.png" width="400">
+
+#### WeaponImage
+
+다음 그림과 같이 세팅한다.
+
+<img src="https://user-images.githubusercontent.com/102153681/216556478-5c89316f-a979-49f9-8034-8584a075f687.png" width="400">
+
+#### WeaponName
+
+다음 그림과 같이 세팅한다.
+
+<img src="https://user-images.githubusercontent.com/102153681/216556502-9ed54572-c535-4f87-b5d3-a7dcd9560793.png" width="400">
+
+#### WeaponExplain
+
+다음 그림과 같이 세팅한다.
+
+<img src="https://user-images.githubusercontent.com/102153681/216556533-287c8fde-97cd-48fd-b5d1-3a07839da8b4.png" width="400">
+
 ## ButtonBack
+- 뒤로 가기 버튼
 <img src="https://user-images.githubusercontent.com/102153681/216552544-63e3b57a-2160-4ce4-bbb5-985c355e4d02.png" width="80">
 
 UI - Button-TextMeshPro을 선택한다.   
@@ -89,6 +117,7 @@ Font Size : 24.
 Vertex Color : White
 
 ## Money
+- User가 가지고 있는 돈의 양 출력
 <img src="https://user-images.githubusercontent.com/102153681/216552642-5e4d5760-af3e-42fc-89f3-eb8a0b62837f.png"  width="110">
 
 #### MoneyBG
