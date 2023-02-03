@@ -4,9 +4,11 @@
 * [BackGround](#BackGround)
 * [ID](#ID)
 * [Collection](#Collection)
+* [Item](#Item)
 * [Explain](#Explain)
 * [ButtonBack](#ButtonBack)
 * [Money](#Money)
+* [Script](#Script)
 * [폰트](#폰트)
 
 ## 완성본
@@ -21,12 +23,6 @@ UI - Image를 선택한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216552020-cb17e7d7-04f5-4603-97f2-528cf346f670.png" width="400">
 
-
-**Rect Transform**
-
-center middle로 선택 후 PosX : 0, PosY : 0   
-width : 1920, height : 1080 으로 세팅한다.
-
 **Image**
 
 Source Image 에 배경 이미지를 넣는다.
@@ -40,15 +36,79 @@ UI - Text-TextMeshPro를 선택한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216240108-ca005d2e-35ed-4ccd-b325-b2835c22261f.png" width="400">
 
-**Rect Transform**
-
-center middle로 선택 후 PosX : -680, PosY : 450   
-width : 200, height : 50 으로 세팅한다.  
 Text Input에 id를 써넣는다.  
 Font Size : 36.  
 Vertex Color : Black
 
 ## Collection
+- 컬렉션을 나열한 것
+
+<img src="https://user-images.githubusercontent.com/102153681/216615699-c0cc36a2-f4ad-4c70-b2f4-ddf44c749b63.PNG" width="400">
+
+#### CollectionBG
+- 컬렉션 배경
+
+다음 그림과 같이 세팅한다.
+
+![1](https://user-images.githubusercontent.com/102153681/216617828-80faa0c7-680b-4ac5-b21a-2f2b6955f249.PNG)
+
+
+#### CollectionName
+- 컬렉션이 총 몇 개 있는지 출력
+
+![2](https://user-images.githubusercontent.com/102153681/216617888-87203253-b652-49ca-ae50-80ffe258fb44.PNG)
+
+#### ScrollView
+UI - ScrollView를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![4](https://user-images.githubusercontent.com/102153681/216618031-713fbdf9-0657-49a4-b95f-ca84d04c0d48.PNG)
+
+Viewport
+
+다음 그림과 같이 세팅한다.
+
+![9](https://user-images.githubusercontent.com/102153681/216618372-7893772c-d41a-41b7-be38-d831f9965527.PNG)
+
+Content
+- Content안에 [item](#Item)을 넣는다.
+
+다음 그림과 같이 세팅한다.
+
+![5](https://user-images.githubusercontent.com/102153681/216618227-5c3bcce9-fe75-41d4-9de6-ef83e2530e21.PNG)
+
+Grid Layout Group에서   
+Cell Size는 Content안에 내용물의 크기를 조정한다.   
+Spacing은 각 Cell간의 거리를 조정한다.   
+Constraint는 Constraint Count의 개수를 가로를 기준으로 체크할지 세로를 기준으로 체크할지 정한다.
+
+
+#### Scrollbar
+UI - Scrollbar를 선택한다.
+
+![6](https://user-images.githubusercontent.com/102153681/216618113-21e38fd2-2cfa-4a61-832a-288c0c3a64bf.PNG)
+
+Sliding Area
+
+다음 그림과 같이 세팅한다.
+
+![7](https://user-images.githubusercontent.com/102153681/216618133-e3087cec-8788-455e-b72e-712794ee7896.PNG)
+
+Handle
+
+다음 그림과 같이 세팅한다.
+
+![8](https://user-images.githubusercontent.com/102153681/216618142-de2313b0-3be9-47f3-a893-0bb2141feda8.PNG)
+
+## Item
+- Scroll View의 Content 내용이다.
+
+다음 그림과 같이 세팅한다.
+
+![10](https://user-images.githubusercontent.com/102153681/216642320-44eaac95-c8bb-4f40-b1bc-7a65a3dbacd6.PNG)
+
+[CollectionItemInfo](#CollectionItemInfo) script와 연결된다.
 
 ## Explain
 - 마우스를 올리면 해당하는 Collection에 대한 설명 출력
@@ -56,24 +116,28 @@ Vertex Color : Black
 <img src="https://user-images.githubusercontent.com/102153681/216556213-267a216b-8d13-4119-89c0-ec6ce91ff09e.png" width="340">
 
 #### ExplainBG
+UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216556441-adaeeb81-e024-45e7-bb76-0a0660888dad.png" width="400">
 
 #### WeaponImage
+UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216556478-5c89316f-a979-49f9-8034-8584a075f687.png" width="400">
 
 #### WeaponName
+UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216556502-9ed54572-c535-4f87-b5d3-a7dcd9560793.png" width="400">
 
 #### WeaponExplain
+UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
@@ -96,14 +160,7 @@ UI - Button-TextMeshPro을 선택한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216242537-ef29793f-3da2-45c7-9331-d264ec3ff595.png" width="400">
 
-**SceneChange() 함수**
-
-```
-public void SceneChange()
-    {
-        SceneManager.LoadScene("MainScreen");
-    }
-```
+[ToBack](#ToBack) script 설명
 
 **ButtonBack 안의 Text 설정**
 
@@ -136,7 +193,7 @@ UI - Image를 선택한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216552268-97af7277-a72c-43c7-8b29-9ff4954d5c6d.png" width="400">
 
-#### Money
+#### MoneyText
 - money의 글자    
 
 UI - Text-TextMeshPro를 선택한다.
@@ -145,6 +202,149 @@ UI - Text-TextMeshPro를 선택한다.
 <img src="https://user-images.githubusercontent.com/102153681/216273550-2ae5ef82-20f3-412c-90d4-27bfd59414c5.png" width="400">
 
 Font Size : 40
+
+## Script
+
+#### CollectionItemInfo
+- [item](#Item)에서 마우스를 올리면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems; // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
+
+using System;
+using TMPro;
+
+public class CollectionItemInfo : MonoBehaviour, IPointerEnterHandler // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
+{
+    public int weapon; // 아래 switch문에 모든 Collection정보를 넣어놨기 때문에 무기 번호를 통해 구분
+    public Image itemImage; // Explain에 들어갈 이미지
+    public Image thisItemIamge; // 현재 item이 가지고 있는 이미지
+    public Sprite blackImage; // rank 색깔에 따른 이미지
+    public Sprite greenImage;
+    public Sprite pinkImage;
+    public Sprite purpleImage;
+
+    public TMP_Text weaponitemName; // Explain에 들어갈 이름
+    public TMP_Text weaponExplain; // Explain에 들어갈 설명
+
+    string itemName; // 아이템 이름
+    string explain; // 아이템 설명
+    string rank; // 아이템 랭크 색깔
+
+    // Start is called before the first frame update
+    void Start(){
+        switch(weapon){ // 다음과 같이 정보를 저장
+            case 1:
+                this.itemName = "채찍[Whip]";
+                this.explain = "좌우로 적을 관통해 공격합니다.(Attacks horizontally, passes through enemies.)";
+                this.rank = "black";
+                break;
+            
+            case 2:
+                this.itemName = "피눈물[Blood Tear]";
+                this.explain = "채찍의 진화형. 치명타 피해를 입히고 HP를 흡수합니다.(Evolved Whip. Can deal critical damage and absorb HP.)";
+                this.rank = "black";
+                break;
+        }
+        
+        if (!UserInfo.userItem[weapon-1]) { // User가 아이템을 가지고 있지 않다면 다음과 같이 정보를 수정한다.
+            this.itemName = "???";
+            this.explain = "아직 발견하지 못했습니다.";
+            if(this.rank == "black"){
+                thisItemIamge.GetComponent<Image>().sprite = blackImage;
+            }
+            else if(this.rank == "green"){
+                thisItemIamge.GetComponent<Image>().sprite = greenImage;
+            }
+            else if(this.rank == "pink"){
+                thisItemIamge.GetComponent<Image>().sprite = pinkImage;
+            }
+            else{
+                thisItemIamge.GetComponent<Image>().sprite = purpleImage;
+            }
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData) { // 마우스 포인터가 올라감을 감지한다.
+        weaponitemName.text = this.itemName; // Explain의 Name을 마우스가 올라간 item의 이름으로 바꾼다.
+        weaponExplain.text = this.explain; // Explain의 Explain을 마우스가 올라간 item의 설명으로 바꾼다.
+        itemImage.GetComponent<Image>().sprite = thisItemIamge.GetComponent<Image>().sprite; // Explain의 image를 마우스가 올라간 item의 이미지로 바꾼다.
+    }
+
+}
+```
+
+#### UserColltection
+- [CollectionName](#CollectionName)과 [MoneyText](#MoneyText)를 [UserInfo](#UserInfo)클래스에서 정보를 가져와 출력하는 기능
+```
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
+
+public class UserCollection : MonoBehaviour
+{
+    public TMP_Text moneyText;
+    public TMP_Text collectText;
+
+    int collectionCount = 0;
+    // Start is called before the first frame update
+    void Start()
+    {
+        SetMoneyText();
+        SetCollectionText();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Escape)){
+            SceneManager.LoadScene("MainScreen");
+        }
+    }
+
+    void SetMoneyText(){
+        moneyText.text = UserInfo.money.ToString();  // User가 가지고 있는 Money를 가져옴
+    }
+
+    void SetCollectionText(){
+        for(int i = 0; i < UserInfo.itemCount; i++){ // User가 가지고 있는 Collection개수 확인
+            if(UserInfo.userItem[i]){
+                collectionCount++;
+            }
+        }
+        collectText.text = "Collection : " + collectionCount.ToString() + " / " + UserInfo.itemCount;
+    }
+}
+```
+
+#### UserInfo
+- static class로 유저가 가진 돈과 얻은 아이템, 얻은 업적을 저장하는 기능을 한다.
+```
+public static class UserInfo
+{
+    public static int money;
+    public static int itemCount = 131;
+    public static int achiCount = 159;
+    public static bool[] userItem = new bool[itemCount];
+    public static bool[] userAchi = new bool[achiCount];
+}
+```
+
+#### ToBack
+- SceneChange() 함수   
+MainScreen으로 돌아가는 기능
+```
+public void SceneChange()
+    {
+        SceneManager.LoadScene("MainScreen");
+    }
+```
+
 
 ## 폰트
 
