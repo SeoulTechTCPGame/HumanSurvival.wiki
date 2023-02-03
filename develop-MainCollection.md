@@ -48,6 +48,8 @@ Vertex Color : Black
 #### CollectionBG
 - 컬렉션 배경
 
+UI - Image를 선택한다.
+
 다음 그림과 같이 세팅한다.
 
 ![1](https://user-images.githubusercontent.com/102153681/216617828-80faa0c7-680b-4ac5-b21a-2f2b6955f249.PNG)
@@ -55,6 +57,10 @@ Vertex Color : Black
 
 #### CollectionName
 - 컬렉션이 총 몇 개 있는지 출력
+
+UI - Text-TextMeshPro를 선택한다.
+
+다음 그림과 같이 세팅한다.
 
 ![2](https://user-images.githubusercontent.com/102153681/216617888-87203253-b652-49ca-ae50-80ffe258fb44.PNG)
 
@@ -103,6 +109,8 @@ Handle
 
 ## Item
 - Scroll View의 Content 내용이다.
+
+UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
