@@ -34,4 +34,5 @@ void Dead()
 ## 적 처치 후 데이터
 ### 구현 로직
 1. GamManager에 level, kill, exp 변수 설정
-2. Enemy 
+2. Charater.cs에서 GetExp()함수 연결 
+3. 사망 로직이 연달아 실행되는 것을 방지하기 위해 Enemy.cs에 조건 추가
