@@ -11,6 +11,7 @@
 * 코드 개선 및 정리
 * 리펙토링
 * 에셋 정리
+* 필요한 to do list 찾기
 
 # In Progress
 
