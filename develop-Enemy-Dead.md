@@ -31,7 +31,7 @@ void Dead()
 ```
 
 ***
-## 적 처치 후 데이터
+## 적 처치 후 데이터 관리
 ### 구현 로직
 1. GamManager에 level, kill, exp 변수 설정
 2. Charater.cs에서 GetExp()함수 연결 
