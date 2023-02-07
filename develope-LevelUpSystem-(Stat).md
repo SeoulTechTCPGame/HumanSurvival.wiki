@@ -13,7 +13,9 @@
 - 경험치 획득 후 현재 maxExp 이상이면 현재 경험치를 초기화, maxExp에 dExp만큼 더해주기(선형 증가), 레벨업 함수 호출.  
 2. 행운에 따른 선택지 개수 정하기  
 - 기본 3개, luck에 따라 1개 추가 가능 (luck 수치 1당 1%, 100 이상이면 100%로 4개)  
-3. 스킬/장신구를 뽑는 3가지 경우  
+3. 스킬/장신구를 뽑을 때 나뉘는 3가지 경우
+- 스킬/장신구 소지 수가 각각 6개로 모두 꽉 차있고 모두 마스터 한 경우 -> 스킬/장신구 대신 체력, 돈을 고르는 선택지 제공
+- 
 
 
 
@@ -33,5 +35,10 @@ stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣
   
   
 ## 4  
+
+
+## reference  
+[UI창을 제일 위로](https://onecoke.tistory.com/entry/Unity3D-World-Space-%EC%83%81%EC%9D%98-UI%EB%A5%BC-%ED%99%94%EB%A9%B4%EC%9D%98-%EA%B0%80%EC%9E%A5-%EC%9C%84%EC%97%90-%EA%B7%B8%EB%A6%AC%EA%B8%B0)  
+[2차원 배열을 inspector창에서](https://dooding.tistory.com/23)  
 
   
