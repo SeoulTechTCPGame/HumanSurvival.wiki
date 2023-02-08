@@ -1,5 +1,5 @@
 ## 준비
-* [유혁진-](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
+* [유혁진-develop MainCollection의 Collection 참고 바람](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 
 ## 스크립트
 
