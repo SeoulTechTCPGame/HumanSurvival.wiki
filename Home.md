@@ -33,3 +33,4 @@ Welcome to the HumanSurvival wiki!
 * [Unity](https://github.com/SUST22Unity/HumanSurvival/wiki/Unity)
 * [GUI](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%9C%A0%EB%8B%88%ED%8B%B0-GUI)
 * [참고영상](https://github.com/SUST22Unity/HumanSurvival/discussions/68)
+* [Merge](https://velog.io/@ooooorobo/SourceTree에서-Unity-씬-프리팹-병합을-위한-UnityYAMLMerge-설정)
