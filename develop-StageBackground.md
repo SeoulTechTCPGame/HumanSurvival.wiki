@@ -12,14 +12,13 @@
 2. 랜덤 조작을 위해 "output"을 "random"으로 변경
 * ![image](https://user-images.githubusercontent.com/50050003/215066385-b43891bf-47ea-44bc-b5da-4a96e863890d.png)
 3. 랜덤으로 등장할 타일보다 크거나 같게 타일 갯수("size")를 지정한다.
-* ![image](https://user-images.githubusercontent.com/50050003/215066832-51443ae9-8a88-4f3a-9686-de5d4f24eb2f.png)
 4. 타일 이미지 지정
-* ![image](https://user-images.githubusercontent.com/50050003/215070120-a22fc398-1be4-4dbe-914a-11b1c03f9328.png)
-5. 콘솔창 우클릭 >> "2D" >> "Tiles Palette"에 이미지 지정
+* ![image](https://user-images.githubusercontent.com/50050003/217527559-56cd3476-e6ea-4cf8-9e67-a01871a5fa58.png)
+5. 프로젝트창 우클릭 >> "2D" >> "Tiles Palette"에 이미지 지정
 * ![image](https://user-images.githubusercontent.com/50050003/215070303-1bf38454-3191-4d9b-9c4e-ee0329267ef2.png)
 6. 배경에 편하게 그리기 위해 "Line Brash"로 설정 
 * ![image](https://user-images.githubusercontent.com/50050003/215071328-18d0012b-8df8-4334-b91d-692207a5b15b.png)
-7. **가로 20 세로 20**로 하나의 tilemap 생성
+7. **가로 40 세로 40**로 하나의 tilemap 생성(주의! 타일의 좌표가 (0,0)이 되도록)
 * ![image](https://user-images.githubusercontent.com/50050003/215071787-5534cf2f-08ac-4cbd-9db1-33d2509cfd82.png)
 
 * 무한 맵처럼 보이기 위한 작업
