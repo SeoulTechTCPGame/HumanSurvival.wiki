@@ -17,7 +17,7 @@
 5. 프로젝트창 우클릭 >> "2D" >> "Tiles Palette"에 이미지 지정
 * ![image](https://user-images.githubusercontent.com/50050003/215070303-1bf38454-3191-4d9b-9c4e-ee0329267ef2.png)
 6. 배경에 편하게 그리기 위해 "Line Brash"로 설정 
-* ![image](https://user-images.githubusercontent.com/50050003/215071328-18d0012b-8df8-4334-b91d-692207a5b15b.png)
+* ![image](https://user-images.githubusercontent.com/50050003/217528042-a7f8c62f-8d1d-4296-be39-e878a574f31a.png)
 7. **가로 40 세로 40**로 하나의 tilemap 생성(주의! 타일의 좌표가 (0,0)이 되도록)
 * ![image](https://user-images.githubusercontent.com/50050003/215071787-5534cf2f-08ac-4cbd-9db1-33d2509cfd82.png)
 
