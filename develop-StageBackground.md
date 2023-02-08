@@ -19,8 +19,7 @@
 6. 배경에 편하게 그리기 위해 "Line Brash"로 설정 
 * ![image](https://user-images.githubusercontent.com/50050003/217528042-a7f8c62f-8d1d-4296-be39-e878a574f31a.png)
 7. **가로 40 세로 40**로 하나의 tilemap 생성(주의! 타일의 좌표가 (0,0)이 되도록)
-* ![Uploading image.png…]()
-
+* ![image](https://user-images.githubusercontent.com/50050003/217528938-a39c7ae9-bc78-4a22-a563-88896b17135a.png)
 
 ### 무한 맵처럼 보이기 위한 작업
 1. "Tilemap"의 "Tilemap collider 2D"를 추가하고 "Used By Composite"을 체크
@@ -30,8 +29,9 @@
 3. "Tilemap"에 "Ground"태크
 4. 프리팹 "player" 내부에 "Area"라는 빈 오브젝트 생성하고 태크를 "Area"
 5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**와 IsTriggger도 체크
+* ![image](https://user-images.githubusercontent.com/50050003/216032609-9434317d-1812-4d42-b520-2be6bb8d2d93.png)
 
-![image](https://user-images.githubusercontent.com/50050003/216032609-9434317d-1812-4d42-b520-2be6bb8d2d93.png)
+### 파괴 가능 오브젝트
 
 * 아래 스크립트를 Tilemap에 적용 후 복제후 적절히 배치
 ## 스크립트
