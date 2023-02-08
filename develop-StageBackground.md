@@ -6,7 +6,7 @@
 * "Fantasy Environment and Animated Characters"의 타일만 사용
 
 ## 세팅
-* "Rule Tile" 조작법
+### "Rule Tile" 조작법
 1. 인스펙터 창에서 "Number of Tiling Rules"에 원하는 숫자 대입
 * ![image](https://user-images.githubusercontent.com/50050003/215066435-09e0b674-edcb-4c94-b087-03a2f6e76a25.png)
 2. 랜덤 조작을 위해 "output"을 "random"으로 변경
@@ -19,13 +19,14 @@
 6. 배경에 편하게 그리기 위해 "Line Brash"로 설정 
 * ![image](https://user-images.githubusercontent.com/50050003/217528042-a7f8c62f-8d1d-4296-be39-e878a574f31a.png)
 7. **가로 40 세로 40**로 하나의 tilemap 생성(주의! 타일의 좌표가 (0,0)이 되도록)
-* ![image](https://user-images.githubusercontent.com/50050003/215071787-5534cf2f-08ac-4cbd-9db1-33d2509cfd82.png)
+* ![Uploading image.png…]()
 
-* 무한 맵처럼 보이기 위한 작업
+
+### 무한 맵처럼 보이기 위한 작업
 1. "Tilemap"의 "Tilemap collider 2D"를 추가하고 "Used By Composite"을 체크
 * ![image](https://user-images.githubusercontent.com/50050003/215073077-e2246d44-4995-40bc-b786-6068dd296794.png)
 2. "Composite collider 2D"추가를 추가하고 "Is Trigger" 체크(바닥과 캐릭터간의 상호작용을 막기 위해) 그리고 자동으로 생성된 "Rigidbody 2D"의 "Body Type"을 "Static" 혹은 "Kinematic"으로 변경(타일이 움직이면 안돼니까)
-![image](https://user-images.githubusercontent.com/50050003/215073393-1ab200d6-d58f-4bc9-ab7f-9cbcb5254f2b.png)
+* ![image](https://user-images.githubusercontent.com/50050003/215073393-1ab200d6-d58f-4bc9-ab7f-9cbcb5254f2b.png)
 3. "Tilemap"에 "Ground"태크
 4. 프리팹 "player" 내부에 "Area"라는 빈 오브젝트 생성하고 태크를 "Area"
 5. "Area"에 "Box Collider 2D"추가 후 **사이즈를 Greound와 동일하게 설정**와 IsTriggger도 체크
