@@ -25,12 +25,13 @@ Welcome to the HumanSurvival wiki!
 * [강화 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EA%B0%95%ED%99%94-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 * [실제 스테이지 디자인](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%8B%A4%EC%A0%9C-%EA%B2%8C%EC%9E%84-%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80)
 * [몬스터](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%AA%AC%EC%8A%A4%ED%84%B0)
+
 ## Document
 * [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
 * [기획서](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%B1%80%ED%8C%8C%EC%9D%B4%EC%96%B4-%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C-%EA%B8%B0%ED%9A%8D%EC%84%9C)
+
 ## Reference
 * [Git](https://github.com/SUST22Unity/HumanSurvival/wiki/Git-reference-link)
 * [Unity](https://github.com/SUST22Unity/HumanSurvival/wiki/Unity)
 * [GUI](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%9C%A0%EB%8B%88%ED%8B%B0-GUI)
 * [참고영상](https://github.com/SUST22Unity/HumanSurvival/discussions/68)
-* [Merge](https://velog.io/@ooooorobo/SourceTree에서-Unity-씬-프리팹-병합을-위한-UnityYAMLMerge-설정)
