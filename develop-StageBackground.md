@@ -32,6 +32,12 @@
 * ![image](https://user-images.githubusercontent.com/50050003/216032609-9434317d-1812-4d42-b520-2be6bb8d2d93.png)
 
 ### 파괴 가능 오브젝트
+1. 프리팹을 만들기 전에 계층창 우클릭 후 "2D Object" > "Sprites" > "square"를 만든다.
+2. 해당 "square Renderer"의 파괴 가능한 오브젝트 이미지 지정
+3. Box Collider 2D를 적용 후 "Edit Collider"로 히트 박스 지정
+4. Rigidbody 2D를 적용 후 "Body Type"을 "Static"으로 지정하여 움직이지 못하도록 한다.
+5. 프리팹을 한다.
+![image](https://user-images.githubusercontent.com/50050003/217530337-d5e0f109-2d14-48aa-98c2-cc1a6d88a810.png)
 
 * 아래 스크립트를 Tilemap에 적용 후 복제후 적절히 배치
 ## 스크립트
