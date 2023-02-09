@@ -18,18 +18,21 @@
   
 ## levelOneWeaponPreprocessing  
 ![image](https://user-images.githubusercontent.com/86285421/217819726-5c162a3f-81dc-4da6-bf41-fce8f22858b3.png)  
+무기 획득시 적용되는 기본 무기 스탯값들을 전처리하는 함수  
 defaultWeaponStats[무기 index, 스탯 index] = 기초 스탯 값  
 Constants.X는 -1f를, Constants.INF는 1e10f를 의미하는 상수.  
   
   
 ## weaponUpgradePreprocessing  
 ![image](https://user-images.githubusercontent.com/86285421/217820360-d318c409-ca48-41a7-b544-6916f1afae60.png)  
+무기 종류별로 레벨업함에 따라 올라가는 무기 스텟값을 전처리하는 함수  
 WeaponUpgrade[무기 index][무기 level(레벨업 후)] = 해당 레벨에 올라가는 List< Tuple<스탯 index, 올라가는 수치>>를 반환, 한 번의 레벨업으로 여러 스탯이 올라가는 장비가 있기에 List를 하나 더 붙여주었음  
 0레벨은 없고 1레벨에는 업그레이드를 하지 않으므로 더미 값을 넣어주었음  
   
   
 ## AccessoryUpgradePreprocessing  
 ![image](https://user-images.githubusercontent.com/86285421/217822358-90271bcf-f803-48b1-a208-015338657131.png)  
+위 함수의 액세서리 버전  
 위의 weaponUpgrade의 경우와 동일하나 1레벨 때의 기본 값과 업그레이드 시 올라가는 방식이 같아서 Upgrade하나로 처리함. 때문에 1레벨부터 적용되므로 0레벨에만 더미 값을 넣어주었음.  
   
   
