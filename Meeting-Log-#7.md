@@ -4,6 +4,7 @@
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
 - 학기 시작 중 스케줄 변경으로 인해 회의 시간 변경이 가능하니 확인할 것
+- 유니티 작업
 
 # In Progress
 
