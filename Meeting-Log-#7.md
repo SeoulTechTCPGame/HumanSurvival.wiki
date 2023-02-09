@@ -3,7 +3,7 @@
 - Merge 여부 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
-
+- 학기 시작 중 스케줄 변경으로 인한 모임 시간 변경 확인
 
 # In Progress
 
