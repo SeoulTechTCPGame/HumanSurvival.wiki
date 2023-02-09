@@ -12,7 +12,7 @@
 * [폰트](#폰트)
 
 ## 완성본
-<img src="https://user-images.githubusercontent.com/102153681/216274539-e5131ae8-1a12-436b-8917-94c19b84fe71.png" width = "400">
+<img src="https://user-images.githubusercontent.com/102153681/217698720-be46f877-8f8d-42df-9135-e54108433c33.png"  width="900">
 
 ## BackGround
 - 배경화면
