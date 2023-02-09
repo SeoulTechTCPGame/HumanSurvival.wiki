@@ -3,7 +3,7 @@
 * [유니티 모든 함수](https://docs.unity3d.com/Manual/index.html)
 * [유니티 협업 전 주의사항](https://github.com/SUST22Unity/HumanSurvival/files/10382243/Albatross-Programming-Unity-Unity_9.pdf)
 * [구매한 에셋 공유하기](https://github.com/SUST22Unity/HumanSurvival/wiki/%EA%B5%AC%EB%A7%A4%ED%95%9C-%EC%97%90%EC%85%8B-%EA%B3%B5%EC%9C%A0%ED%95%98%EA%B8%B0)
-
+* [유니티 start와 Awake 차이](https://kukuta.tistory.com/406)
 ***
 
 
