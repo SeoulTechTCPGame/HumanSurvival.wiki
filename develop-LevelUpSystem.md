@@ -8,6 +8,7 @@
 - [UpdateLuck](#UpdateLuck)
 - [LevelUp](#LevelUp)
 - [RandomPickUp](#RandomPickUp)
+- [ApplyItem](#ApplyItem)
 
 
 ## Summary  
@@ -50,16 +51,28 @@ stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣
 - getPossibleChoice: 소지 장비 수가 최대치에 도달했는지 아닌지에 따라 뽑을 수 있는 최대 장비의 개수를 참조 변수에 대입해줌.  
 
 ![image](https://user-images.githubusercontent.com/86285421/217738447-7029a715-4ba6-4da6-b0b2-9bc92bfb90f0.png)  
-- 현재 luck수치를 확률로 3개를 뽑을 수 있는지 4개를 뽑을 수 있는지를 반환해주는 함수.  
+- getChoice: 현재 luck수치를 확률로 3개를 뽑을 수 있는지 4개를 뽑을 수 있는지를 반환해주는 함수.  
   - 위의 두 함수에서 얻은 값을 기반으로 최대 몇 개를 뽑아야하는지를 maxChoice에 대입해줌  
   - 0개일 경우 반환 값에 골드, 회복을 넣어줌  
 
 ![image](https://user-images.githubusercontent.com/86285421/217738345-65eed07f-e5fb-4527-8c57-6eeee0168f0c.png)  
--     
+-  getOnePickUp: 현재 뽑을 수 있는 장비의 개수와 이미 뽑힌 장비들의 List<index>를 넘겨주어 랜덤 장비 한개를 반환하는 함수이다. (반환 값의 의미는 주석 참고)  
+  ![image](https://user-images.githubusercontent.com/86285421/217741935-7f13e874-89ab-4dae-88d5-b9c728ee6c04.png)  
+getPickType: 뽑을 수 있는 장비 수를 기반으로 무기와 악세서리 중 어떤 타입을 뽑을 것인지를 반환하는 함수, 둘다 뽑을 수 있다면 50% 확률로 랜덤 선택  
+  ![image](https://user-images.githubusercontent.com/86285421/217742624-5eccb7cd-5855-470d-89b1-4b3d6964aca0.png)  
+getWeaponRandomPick: 이미 뽑힌 장비 리스트를 넘겨주어 해당 리스트에 속하지 않은 장비를 하나 뽑아서 index를 반환하는 함수  
 
+mTransWeaponIndex는 배열에 해당 장비의 index를 넘겨주면 현재 가지고 있는 장비목록(Weapons, Accessories)에서의 index번호를 반환, 없다면 -1를 반환하는 배열이다. 
+-1를 반환한다면 가지고 있지 않는 장비이므로 new/ old를 구분하는 데 사용할 수 있다.  
+이후 뽑힌 장비의 종류에 따라 possibleWeapon(Accessory)Choice의 값을 줄여준다.
+
+    
+  
+## ApplyItem  
+선택지에서 유저가 고른 pickUp을 받아서 적용하는 함수. 새로 얻은 장비의 경우 getWeapon/Accessory를, 이미 있는 장비의 경우는 UpgradeWeapon/Acc.. 함수를 호출한다.  
+applyEtc함수는 회복, 돈 관련 처리를 맡는다.  
   
   
-## 4  
 
 
 ## reference  
