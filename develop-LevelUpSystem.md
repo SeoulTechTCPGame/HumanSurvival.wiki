@@ -1,6 +1,6 @@
 # 주인공 레벨업 기능 관리  
 경험치 획득 -> 레벨업 발생시 시간 멈추고 스킬 선택화면 등장 -> 선택, 스킬 갱신 후 게임 재개  
-
+++ 여기서 말하는 "장비"라 함은 무기와 악세서리를 총칭하는 말입니다.  
 
 ## 목차
 - [Summary](#Summary)
@@ -38,21 +38,23 @@ stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣
 ![image](https://user-images.githubusercontent.com/86285421/217736529-1b3e8ce4-88b6-405b-adf7-a2b60ee9d3a5.png)  
 1. character의 level을 1 더해줌
 2. RandomPickUp()함수를 통해 현재 뽑힌 장비 목록을 받아옴
-    - pickUps는 List<Tuple<int, int, int>>로 Tuple 내의 각 int들의 의미는 < 0: 무기/ 1: 악세, 무기/ 악세의 index 번호, 0: new/ 1:old >를 의미함
+    - pickUps는 List<Tuple<int, int, int>>로 Tuple 내의 각 int들의 의미는 < 0: 무기/ 1: 악세/ 2: 기타(돈, 회복), 해당 종류의 index 번호, 0: new/ 1:old >를 의미함
 3. ...LoadLevelUpUI() 함수에 뽑힌 목록들과 현재 스탯, 보유 무기/ 악세를 넘겨주어 레벨업 UI를 표시
   
   
   
 ## RandomPickUp  
 ![image](https://user-images.githubusercontent.com/86285421/217736211-445d6ed8-0f52-472e-b98e-98cd2185ed04.png)  
-  
-1. getPossibleChoice  
+    
 ![image](https://user-images.githubusercontent.com/86285421/217738075-4a1ec659-db83-487f-ac11-e4499bf28543.png)  
-1.    
+1. getPossibleChoice: 소지 장비 수가 최대치에 도달했는지 아닌지에 따라 뽑을 수 있는 최대 장비의 개수를 참조 변수에 대입해줌. 
 ![image](https://user-images.githubusercontent.com/86285421/217738447-7029a715-4ba6-4da6-b0b2-9bc92bfb90f0.png)  
-1.  
+1. 현재 luck수치를 확률로 3개를 뽑을 수 있는지 4개를 뽑을 수 있는지를 반환해주는 함수.  
+  
+- 위의 두 함수에서 얻은 값을 기반으로 최대 몇 개를 뽑아야하는지를 maxChoice에 대입해줌
+- 0개일 경우 반환 값에 골드, 회복을 넣어줌  
 ![image](https://user-images.githubusercontent.com/86285421/217738345-65eed07f-e5fb-4527-8c57-6eeee0168f0c.png)  
-
+1.   
 
   
   
