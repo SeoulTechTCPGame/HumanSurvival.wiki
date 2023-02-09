@@ -1,6 +1,7 @@
 # 주인공 레벨업 기능 관리  
 경험치 획득 -> 레벨업 발생시 시간 멈추고 스킬 선택화면 등장 -> 선택, 스킬 갱신 후 게임 재개  
 ++ 여기서 말하는 "장비"라 함은 무기와 악세서리를 총칭하는 말입니다.  
+뽑기에 사용된 RandomPicker 클래스는 다른 분의 코드를 가져와서 사용했습니다, 자세한 사용법은 참조 부분에 링크로 남겨놓았습니다.  
 
 ## 목차
 - [Summary](#Summary)
@@ -9,7 +10,7 @@
 - [LevelUp](#LevelUp)
 - [RandomPickUp](#RandomPickUp)
 - [ApplyItem](#ApplyItem)
-
+- [참조](#reference)
 
 ## Summary  
 1. 레벨업  
@@ -82,5 +83,6 @@ applyEtc함수는 회복, 돈 관련 처리를 맡는다.
 ## reference  
 [UI창을 제일 위로](https://onecoke.tistory.com/entry/Unity3D-World-Space-%EC%83%81%EC%9D%98-UI%EB%A5%BC-%ED%99%94%EB%A9%B4%EC%9D%98-%EA%B0%80%EC%9E%A5-%EC%9C%84%EC%97%90-%EA%B7%B8%EB%A6%AC%EA%B8%B0)  
 [2차원 배열을 inspector창에서](https://dooding.tistory.com/23)  
+[가중치 랜덤 뽑기](https://rito15.github.io/posts/unity-toy-weighted-random-picker/)
 
   
