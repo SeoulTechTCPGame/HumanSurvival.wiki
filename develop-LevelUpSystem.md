@@ -31,6 +31,7 @@ stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣
 ## UpdateLuck  
 ![image](https://user-images.githubusercontent.com/86285421/217735610-7678a08a-408f-4f94-a1b1-f82483dc833a.png)  
 ![image](https://user-images.githubusercontent.com/86285421/217735562-578c5c21-af14-4919-bda6-af59b6e10932.png)  
+- 먼저 뽑기 목록을 초기화  
 - 소지 장비 수가 최대치에 도달했다면 뽑기 목록에 가지고 있는 장비 중 마스터 하지 않은 장비만 넣어줌
 - 최대치에 도달하지 않았다면 마스터한 장비를 제외한 모든 장비들을 넣어줌  
 
