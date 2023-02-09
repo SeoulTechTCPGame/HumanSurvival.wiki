@@ -6,6 +6,8 @@
 - [Summary](#Summary)
 - [Stat](#Stat)
 - [UpdateLuck](#UpdateLuck)
+- [LevelUp](#LevelUp)
+- [RandomPickUp](#RandomPickUp)
 
 
 ## Summary  
@@ -26,12 +28,32 @@ stat들을 하나하나 변수로 관리하기는 힘드므로 int 배열에 넣
 
 
 ## UpdateLuck  
-![image](https://user-images.githubusercontent.com/86285421/215043463-6588e82d-f44b-410c-8da2-90dce6eee499.png)  
-현재 게임에서 luck 값이 변경될 시 weapon, passive 랜덤 뽑기에 쓰이는 확률값을 갱신해준다.
-
+![image](https://user-images.githubusercontent.com/86285421/217735610-7678a08a-408f-4f94-a1b1-f82483dc833a.png)  
+![image](https://user-images.githubusercontent.com/86285421/217735562-578c5c21-af14-4919-bda6-af59b6e10932.png)  
+- 소지 장비 수가 최대치에 도달했다면 뽑기 목록에 가지고 있는 장비 중 마스터 하지 않은 장비만 넣어줌
+- 최대치에 도달하지 않았다면 마스터한 장비를 제외한 모든 장비들을 넣어줌  
 
   
-## 3  
+## LevelUp  
+![image](https://user-images.githubusercontent.com/86285421/217736529-1b3e8ce4-88b6-405b-adf7-a2b60ee9d3a5.png)  
+1. character의 level을 1 더해줌
+2. RandomPickUp()함수를 통해 현재 뽑힌 장비 목록을 받아옴
+    - pickUps는 List<Tuple<int, int, int>>로 Tuple 내의 각 int들의 의미는 < 0: 무기/ 1: 악세, 무기/ 악세의 index 번호, 0: new/ 1:old >를 의미함
+3. ...LoadLevelUpUI() 함수에 뽑힌 목록들과 현재 스탯, 보유 무기/ 악세를 넘겨주어 레벨업 UI를 표시
+  
+  
+  
+## RandomPickUp  
+![image](https://user-images.githubusercontent.com/86285421/217736211-445d6ed8-0f52-472e-b98e-98cd2185ed04.png)  
+  
+1. getPossibleChoice  
+![image](https://user-images.githubusercontent.com/86285421/217738075-4a1ec659-db83-487f-ac11-e4499bf28543.png)  
+1.    
+![image](https://user-images.githubusercontent.com/86285421/217738447-7029a715-4ba6-4da6-b0b2-9bc92bfb90f0.png)  
+1.  
+![image](https://user-images.githubusercontent.com/86285421/217738345-65eed07f-e5fb-4527-8c57-6eeee0168f0c.png)  
+
+
   
   
 ## 4  
