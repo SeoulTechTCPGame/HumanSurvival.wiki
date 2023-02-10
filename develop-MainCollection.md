@@ -2,7 +2,7 @@
 
 ## 준비
 * [BackGround](#BackGround)
-* [ID](#ID)
+* ~~[ID](#ID)~~ : 추후 논의를 통해 삭제 결정
 * [Collection](#Collection)
 * [Item](#Item)
 * [Explain](#Explain)
