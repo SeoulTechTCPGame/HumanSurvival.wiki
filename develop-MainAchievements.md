@@ -2,7 +2,7 @@
 
 ## 준비
 * [BackGround](#BackGround)
-* ~~[ID](#ID)~~ : 추후 회의를 통해 삭제 결정
+* ~~[ID](#ID)~~ : 회의를 통해 삭제 결정
 * [ButtonHide](#ButtonHide)
 * [Achievement](#Achievement)
 * [Explain](#Explain)
