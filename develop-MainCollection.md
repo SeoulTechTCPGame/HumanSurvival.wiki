@@ -185,6 +185,8 @@ Vertex Color : White
 - User가 가지고 있는 돈의 양 출력
 <img src="https://user-images.githubusercontent.com/102153681/216552642-5e4d5760-af3e-42fc-89f3-eb8a0b62837f.png"  width="110">
 
+Hierarchy에서 MoneyBG안에 MoneyIcon, Money를 넣는다.
+
 #### MoneyBG
 - money의 배경화면    
 
