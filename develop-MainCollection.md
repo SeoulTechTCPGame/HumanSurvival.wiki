@@ -45,6 +45,8 @@ Vertex Color : Black
 
 <img src="https://user-images.githubusercontent.com/102153681/216615699-c0cc36a2-f4ad-4c70-b2f4-ddf44c749b63.PNG" width="400">
 
+Hierarchy에서 CollectionBG안에 Collection, Scroll View, ExplainBG를 넣는다.
+
 #### CollectionBG
 - 컬렉션 배경
 
