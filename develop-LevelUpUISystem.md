@@ -1,12 +1,56 @@
 # 레벨업 UI 시스템을 관리  
+![image](https://user-images.githubusercontent.com/86285421/218261391-14baddfd-75f5-497d-ad77-e5ea12d631b5.png)  
+레벨업 UI는 총 3개로 나뉜다. 소지한 장비와 장비의 레벨을 나타내는 ItemUI, 현재 스탯을 보여주는 StatUI, 뽑기 목록을 보여주는 PickUpUI  
   
   
 ## 목차
-- [Summary](#Summary)  
+- [Summary](#Summary)
+- [Start + UnloadLevelUpUI](#Start_UnloadLevelUpUI)  
+- [LoadLevelUpUI](#LoadLevelUpUI)
+- [SetPickUpUI](#SetPickUpUI)
+- [](#)
   
   
   
 ## Summary  
+1. ItemUI: 유저의 무기, 악세서리를 받아와서 현재 레벨과 함께 이미지로 출력  
+1. StatUI: 유저의 Stat 데이터를 받아와서 텍스트로 출력  
+1. PickUpUI: 뽑기 목록에 들어갈 장비 데이터들을 받아와서 유저가 선택할 수 있도록 버튼으로 출력  
+1. 위의 레벨업 UI들 등장할 때 애니메이션 추가(여기부터 미완)  
+1. 일시정지  
+1. 인게임 약간 암전  
   
   
+## Start_UnloadLevelUpUI  
+![image](https://user-images.githubusercontent.com/86285421/218260566-d7c085ea-bed9-4252-9e21-3530616fb691.png)  
+![image](https://user-images.githubusercontent.com/86285421/218260575-20bb73d2-3dd5-4543-9ecf-deaee8d43143.png)  
+![image](https://user-images.githubusercontent.com/86285421/218260383-261f05fa-2848-46cd-9861-a9b455c49410.png)  
+레벨업 할 때만 보여야하는 UI이므로 비활성화 처리를 미리 해줍니다, 추가로 나중에 활성화 했을 때 모든 세부 UI들(위의 이미지의 레벨을 나타내는 이미지 참고)이 활성화되면 안 되므로 해당 세부 UI들도 추가로 비활성해 해줍니다.  
+  - ![image](https://user-images.githubusercontent.com/86285421/218260586-39210642-6c94-4246-8ebe-2853bb77c6d7.png) 
+  - ![image](https://user-images.githubusercontent.com/86285421/218260206-bbe8f355-962e-4fc5-9629-b1f96e304fc6.png)  
+  - Image들은 .enabled = false로, GameObject들은 .SetActive(false)로 비활성화 처리를 해주었습니다.  
+
+  
+  
+## LoadLevelUpUI  
+![image](https://user-images.githubusercontent.com/86285421/218260666-62495da0-a705-4607-8ba8-4c5f71a3b25b.png)  
+LoadLevelUpUI: 레벨업 했을 경우 호출되는 함수로 캐릭터의 스탯, 랜덤 뽑기로 추출된 아이템들, 캐릭터 소지 장비들을 넘겨 받아서 UI에 표시한다.  
+뽑기 목록을 클래스 변수로 따로 저장하는 이유는(mPickUps 부분) 이후에 유저가 선택한 레벨업 보상을 적용할 때 사용하기 위해서이다. (ClickPickButton에서 설명)  
+
+  
+    
+## SetPickUpUI  
+![image](https://user-images.githubusercontent.com/86285421/218260917-02784fae-b29c-4f99-b29a-de9d3f8f6650.png)  
+![image](https://user-images.githubusercontent.com/86285421/218261494-6721df42-4073-4c81-9c08-e73d4df6ecae.png)
+![제목 없음](https://user-images.githubusercontent.com/86285421/218261721-9c44b50e-0018-4125-8fde-7fe4381fda32.png)  
+각 버튼마다 해당하는 뽑기로 나온 아이템을 배치해주는 함수이다.  (pickUp의 각 Tuple은 <Item type, Item index, 0: new/ 1: old>를 의미한다.
+해당 아이템의 이미지, 이름, 설명, New를 연결해준다.  
+  - ![image](https://user-images.githubusercontent.com/86285421/218262054-d7f38cc6-a35b-4c4b-89e2-480b9ee0ce6f.png)  
+  - transPickIndexToEnumString: 장비 타입(무기, 악세, 기타)와 해당 타입의 index번호를 받아서 아이템의 이름을 반환해주는 함수이다. index 번호를 Enums의 해당 타입으로 캐스팅한 후 .ToString으로 해당하는 장비의 이름을 호출  
+
+
+  
+  
+
+
 - 작성중
