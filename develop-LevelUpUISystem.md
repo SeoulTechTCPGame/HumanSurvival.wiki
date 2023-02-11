@@ -1,6 +1,9 @@
 # 레벨업 UI 시스템을 관리  
 ![image](https://user-images.githubusercontent.com/86285421/218261391-14baddfd-75f5-497d-ad77-e5ea12d631b5.png)  
-레벨업 UI는 총 3개로 나뉜다. 소지한 장비와 장비의 레벨을 나타내는 ItemUI, 현재 스탯을 보여주는 StatUI, 뽑기 목록을 보여주는 PickUpUI  
+레벨업 UI는 총 3개로 나뉜다. 
+1. 소지한 장비와 장비의 레벨을 나타내는 ItemUI
+1. 현재 스탯을 보여주는 StatUI
+1. 뽑기 목록을 보여주는 PickUpUI  
   
   
 ## 목차
