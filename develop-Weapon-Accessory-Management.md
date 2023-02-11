@@ -8,6 +8,9 @@
 - [무기 업그레이드 수치들 전처리](#weaponUpgradePreprocessing)
 - [악세서리 업그레이드 수치들 전처리](#AccessoryUpgradePreprocessing) 
 - [GetWeapon](#GetWeapon) 
+- [UpgradeWeapon](#UpgradeWeapon)
+- [GetAccessory](#GetAccessory)
+- [UpgradeAcceesory](#UpgradeAcceesory)
 
 
   
@@ -42,6 +45,23 @@ WeaponUpgrade[무기 index][무기 level(레벨업 후)] = 해당 레벨에 올�
 획득한 무기의 index가 가지고있는 Weapons(Weapon 리스트)의 몇 번째 index에 있는지를 넣어줌(없는 장비라면 -1가 기본 값)
 WeaponSetting()은 Weapon이 생성될 때 처리해야 하는 과정을 맡은 함수, 생성자를 사용하지 않은 이유는 유니티는 : MonoBehaviour가 붙은 클래스를 new로 생성하면 안되기에 Player 오브젝트에 Component로 생성된 Weapon을 붙여주고 생성자 역할을 해줄 함수를 따로 만들었음  
 새로 무기가 추가됨에 따라 뽑기 테이블 수정이 필요해져서 UpdateWeaponPickUpList 함수를 호출함
+  
+  
+## UpgradeWeapon  
+![image](https://user-images.githubusercontent.com/86285421/218244612-983e34ea-130d-41bf-823d-8f907bfc6186.png)  
+Weapon 클래스의 Upgrade함수를 호출한다, 마스터했다면 마스터한 무기 리스트에 해당 무기의 index를 추가해주고 무기 뽑기 테이블을 수정한다.  
+  - ![image](https://user-images.githubusercontent.com/86285421/218244649-a1493892-5873-42ac-9459-7f965adf2d8d.png)  
+무기 레벨을 높여주며 증가하는 스텟들을 적용해주는 함수, 해당 업그레이드로 무기가 최대 레벨에 도달한다면 true를 반환, 아니라면 false 반환.  
+  
+  
+## GetAccessory  
+![image](https://user-images.githubusercontent.com/86285421/218244924-a5c91282-d0e5-4265-81f7-29dc7f646f44.png)  
+GetWeapon 의 악세서리 버전  
+  
+  
+## UpgradeAcceesory  
+![image](https://user-images.githubusercontent.com/86285421/218244933-a60273ca-10e5-4117-8819-74c8f71bbd62.png)  
+UpgradeWeapon의 악세서리 버전  
 
-- 작성중
-
+  
+  
