@@ -13,7 +13,7 @@
 - 카메라가 player를 따라다니게 하는 기능
 
 #### Script
-```
+```cs
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -45,7 +45,7 @@ public class CamController : MonoBehaviour
 - 피격 등 데미지를 입으면 체력바가 줄어드는 기능
 
 #### Script
-```
+```cs
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -84,7 +84,7 @@ UI - Slider를 선택한다.
 Hierarchy에서 Slider를 Health로 이름을 바꾸고 Handle Slide Area를 지운다.
 
 #### Script
-```
+```cs
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
