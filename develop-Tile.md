@@ -37,7 +37,7 @@
 3. Box Collider 2D를 적용 후 "Edit Collider"로 히트 박스 지정
 4. Rigidbody 2D를 적용 후 "Body Type"을 "Static"으로 지정하여 움직이지 못하도록 한다.
 5. 프리팹을 한다.
-![image](https://user-images.githubusercontent.com/50050003/217530337-d5e0f109-2d14-48aa-98c2-cc1a6d88a810.png)
+* ![image](https://user-images.githubusercontent.com/50050003/217530337-d5e0f109-2d14-48aa-98c2-cc1a6d88a810.png)
 
 * 아래 스크립트를 Tilemap에 적용 후 복제후 적절히 배치
 ## 스크립트
