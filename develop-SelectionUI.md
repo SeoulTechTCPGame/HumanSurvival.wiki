@@ -104,6 +104,7 @@ public class CharacterInfo : MonoBehaviour, IPointerEnterHandler
 ### 세팅
 * CharacterSelectionUI을 복사 붙여 놓기 하여 StageSelectionUI에 필요한 부분 빼고 삭제한다.(Content내부와 Explain)
 
+![image](https://user-images.githubusercontent.com/50050003/218304821-317d7204-0875-4d3a-b2db-4703ca756088.png)
 
 ### 스크립트
 <pre>
