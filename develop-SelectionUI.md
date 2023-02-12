@@ -1,6 +1,7 @@
 # 준비
 * [유혁진-develop MainCollection의 Collection 참고 바람](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 * 씬 로드 연결
+* 주의!: 버튼 안에 캐릭터&스테이지 이미지 설정이 따로 있다.
 
 # CharacterSelectionUI
 ## 세팅
