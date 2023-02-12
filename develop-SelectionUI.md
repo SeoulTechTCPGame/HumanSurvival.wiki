@@ -133,7 +133,17 @@ public class CharacterInfo : MonoBehaviour, IPointerEnterHandler
 ## 세팅
 * CharacterSelectionUI을 복사 붙여 놓기 하여 StageSelectionUI에 필요한 부분 빼고 삭제하고(Content내부와 Explain) 알맞게 조정한다.
 ### Content 내부
-
+1. Stage라는 버튼을 생성
+2. 이미지 적용
+3. 스크립트 적용 후 변수와 매칭
+* ![image](https://user-images.githubusercontent.com/50050003/218305590-992c9679-2562-4b59-818b-bd54c2b0ecb4.png)  * M Character는 캐릭터 번호
+  * M Stage는 스테이지 번호
+  * M Stage Name은 스테이지 이름
+  * M Stage Explain은 스테이지 설명
+  * 그 외 모든 것은 계층창의 StageInfo와 매칭
+4. Contents에 적용된 Grid Layout Group 아래와 같이 변경
+* ![image](https://user-images.githubusercontent.com/50050003/218305651-4607aa0e-dc3b-42b0-9872-c4d5c54f1a05.png)
+5. Stage 복사 후 이미지 알맞게 배정
 ### Stage Info
 * ![image](https://user-images.githubusercontent.com/50050003/218304821-317d7204-0875-4d3a-b2db-4703ca756088.png)
 
