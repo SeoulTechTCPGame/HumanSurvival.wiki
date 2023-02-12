@@ -5,7 +5,6 @@
 
 ### 스크립트
 <pre>
-<script>
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
@@ -96,13 +95,11 @@ public class CharacterInfo : MonoBehaviour, IPointerEnterHandler
     }
 }
 </pre>
-</script>
 
 ## StageSelectionUI
 
 ### 스크립트
 <pre>
-<scipt>
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
@@ -156,7 +153,6 @@ public class StageInfo : MonoBehaviour, IPointerEnterHandler
         mStageExperienceBonus.text = "Experience Bonus " + this.mExperienceBonus.ToString() + "%";
     }
 }
-</script>
 </pre>
 
 ## 참고자료
