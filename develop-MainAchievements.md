@@ -287,7 +287,7 @@ Font Size : 40
 
 #### AchiInfo
 - [Achi](#Achi)에서 마우스를 올리면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
-```
+```cs
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -351,7 +351,7 @@ public class AchiInfo : MonoBehaviour, IPointerEnterHandler // 마우스 포인�
 
 #### UserAchi
 - [AchiName](#AchiName)과 [MoneyText](#MoneyText)를 [UserInfo](#UserInfo)클래스에서 정보를 가져와 출력하는 기능
-```
+```cs
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -393,7 +393,7 @@ public class UserAchi : MonoBehaviour
 
 #### UserInfo
 - static class로 유저가 가진 돈과 얻은 아이템, 얻은 업적을 저장하는 기능을 한다.
-```
+```cs
 public static class UserInfo
 {
     public static int money;
@@ -407,7 +407,7 @@ public static class UserInfo
 #### ToBack
 - SceneChange() 함수   
 MainScreen으로 돌아가는 기능
-```
+```cs
 public void SceneChange()
     {
         SceneManager.LoadScene("MainScreen");
