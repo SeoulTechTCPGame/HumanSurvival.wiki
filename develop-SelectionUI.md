@@ -3,6 +3,7 @@
 
 ## CharacterSelectionUI
 ### 세팅
+* MainCollection을 복사 붙여 놓기 하여 CharacterSelectionUI에 필요한 부분 빼고 삭제한다.
 
 ### 스크립트
 <pre>
