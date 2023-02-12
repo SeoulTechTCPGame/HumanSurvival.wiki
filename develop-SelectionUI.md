@@ -1,13 +1,42 @@
-## 준비
+# 준비
 * [유혁진-develop MainCollection의 Collection 참고 바람](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
+* 씬 로드 연결
 
-## CharacterSelectionUI
-### 세팅
-* MainCollection을 복사 붙여 놓기 하여 CharacterSelectionUI에 필요한 부분 빼고 삭제한다.(Content내부)
+# CharacterSelectionUI
+## 세팅
+* MainCollection을 복사 붙여 놓기 하여 CharacterSelectionUI에 필요한 부분 빼고 삭제하고(Content내부) 알맞게 조정한다.
+### Content 내부
+1. Character라는 버튼을 생성
+2. 이미지 적용
+* ![image](https://user-images.githubusercontent.com/50050003/218305017-ec594ce5-ac8c-46e4-be92-db69f4c16e59.png)
+  * Target Graphic: 바꿀 이미지
+  * Highlighted Sprite: 마우스 위에 올 경우 하이라이트 될 스프라이트
+  * Pressed Sprite: 눌렀을 때 바뀔 스프라이트
+  * Selected Sprite: 선택되었을 때의 스프라이트
+  * Disabled Sprite: 다른 것을 선택을 하여 선택이 풀리거나 위 상황 외의 모든 상황
+3. 스크립트 적용 후 변수와 매칭
+* ![image](https://user-images.githubusercontent.com/50050003/218305151-3f399ee5-d2d8-4617-a969-189768a86dfa.png)
+  * M Character는 캐릭터 번호
+  * M Info Image는 정보창의 뜰 이미지 뛰우기
+  * M Button Image는 버튼의 이미지 가져오기
+  * M Character Name는 정보창의 뜰 이름
+  * M Character Explain는 정보창의 뜰 설명
+  * 그 외 모든 것은 계층창의 CharacterInfo와 매칭
+4. Contents에 적용된 Grid Layout Group 아래와 같이 변경
+* ![image](https://user-images.githubusercontent.com/50050003/218305328-c72ff894-2092-49f1-954c-7c93f49e33fe.png)
+  * Cell Size: 한 칸 당 크기
+  * Spacing: 칸과 칸 사이의 간격
+  * Start Corner: 시작 지점
+  * Start Axis: x축으로 시작할 지 y축으로 시작할 지 결정
+  * child Alignment: 
+  * Constraint: 
+  * Constraint Count: 최대 몇 개까지 한 줄에 넣을 지
+5. character 복사 후 이미지 알맞게 배정
 
-![image](https://user-images.githubusercontent.com/50050003/218304674-68182bab-8f8a-4483-b180-ae03c2b04814.png)
+### Character Info
+* ![image](https://user-images.githubusercontent.com/50050003/218304674-68182bab-8f8a-4483-b180-ae03c2b04814.png)
 
-### 스크립트
+## 스크립트
 <pre>
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -100,13 +129,15 @@ public class CharacterInfo : MonoBehaviour, IPointerEnterHandler
 }
 </pre>
 
-## StageSelectionUI
-### 세팅
-* CharacterSelectionUI을 복사 붙여 놓기 하여 StageSelectionUI에 필요한 부분 빼고 삭제한다.(Content내부와 Explain)
+# StageSelectionUI
+## 세팅
+* CharacterSelectionUI을 복사 붙여 놓기 하여 StageSelectionUI에 필요한 부분 빼고 삭제하고(Content내부와 Explain) 알맞게 조정한다.
+### Content 내부
 
-![image](https://user-images.githubusercontent.com/50050003/218304821-317d7204-0875-4d3a-b2db-4703ca756088.png)
+### Stage Info
+* ![image](https://user-images.githubusercontent.com/50050003/218304821-317d7204-0875-4d3a-b2db-4703ca756088.png)
 
-### 스크립트
+## 스크립트
 <pre>
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
@@ -163,6 +194,6 @@ public class StageInfo : MonoBehaviour, IPointerEnterHandler
 }
 </pre>
 
-## 참고자료
+# 참고자료
 - [유니티 유용한 함수](https://supersoftware.tistory.com/entry/%EC%9C%A0%EB%8B%88%ED%8B%B0-%EC%9C%A0%EC%9A%A9%ED%95%9C-%ED%95%A8%EC%88%98%EB%93%A4)
 - [SerializeField에 대하여](https://luv-n-interest.tistory.com/352)
