@@ -2,6 +2,7 @@
 * [유혁진-develop MainCollection의 Collection 참고 바람](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 
 ## CharacterSelectionUI
+### 세팅
 
 ### 스크립트
 <pre>
@@ -97,6 +98,7 @@ public class CharacterInfo : MonoBehaviour, IPointerEnterHandler
 </pre>
 
 ## StageSelectionUI
+### 세팅
 
 ### 스크립트
 <pre>
