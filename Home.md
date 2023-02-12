@@ -13,6 +13,9 @@ Welcome to the HumanSurvival wiki!
 * [Meeting Log #1](https://github.com/SUST22Unity/HumanSurvival/wiki/MeetingLog-%231)
 * [Meeting Log #2](https://github.com/SUST22Unity/HumanSurvival/wiki/Designer-Meeting-Log-%232)
 
+## Develop Team Meeting Log
+* [Meeting Log #1]
+
 ## Design
 
 
