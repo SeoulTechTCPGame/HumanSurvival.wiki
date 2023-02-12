@@ -1,1 +1,0 @@
-* [유니티 팝업 UI](https://rito15.github.io/posts/popup-ui-management-system/)
