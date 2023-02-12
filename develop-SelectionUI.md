@@ -3,7 +3,9 @@
 
 ## CharacterSelectionUI
 ### 세팅
-* MainCollection을 복사 붙여 놓기 하여 CharacterSelectionUI에 필요한 부분 빼고 삭제한다.
+* MainCollection을 복사 붙여 놓기 하여 CharacterSelectionUI에 필요한 부분 빼고 삭제한다.(Content내부)
+
+![image](https://user-images.githubusercontent.com/50050003/218304674-68182bab-8f8a-4483-b180-ae03c2b04814.png)
 
 ### 스크립트
 <pre>
@@ -100,6 +102,8 @@ public class CharacterInfo : MonoBehaviour, IPointerEnterHandler
 
 ## StageSelectionUI
 ### 세팅
+* CharacterSelectionUI을 복사 붙여 놓기 하여 StageSelectionUI에 필요한 부분 빼고 삭제한다.(Content내부와 Explain)
+
 
 ### 스크립트
 <pre>
