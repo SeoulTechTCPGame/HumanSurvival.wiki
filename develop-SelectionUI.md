@@ -28,13 +28,13 @@
   * Spacing: 칸과 칸 사이의 간격
   * Start Corner: 시작 지점
   * Start Axis: x축으로 시작할 지 y축으로 시작할 지 결정
-  * child Alignment: 
-  * Constraint: 
+  * child Alignment: 사용 가능한 공간을 전부 사용하지 않는 경우, 사용할 방법 선택
+  * Constraint: 행렬 수 제한
   * Constraint Count: 최대 몇 개까지 한 줄에 넣을 지
 5. character 복사 후 이미지 알맞게 배정
 
 ### Character Info
-* ![image](https://user-images.githubusercontent.com/50050003/218304674-68182bab-8f8a-4483-b180-ae03c2b04814.png)
+* ![image](https://user-images.githubusercontent.com/50050003/218305513-d086ae32-ecc9-432a-98c7-35c19ee5da4c.png)
 
 ## 스크립트
 <pre>
