@@ -1,4 +1,4 @@
-# Bug Fix
+# Fixed multiple scene loading bug
 
 ## 준비
 * [씬 로드시 충돌 발생 해결](#SceneLoadBug)
