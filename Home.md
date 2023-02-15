@@ -30,7 +30,7 @@ Welcome to the HumanSurvival wiki!
 * [맵 스테이지 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%A7%B5-%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 * [강화 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EA%B0%95%ED%99%94-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 * [실제 스테이지 디자인](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%8B%A4%EC%A0%9C-%EA%B2%8C%EC%9E%84-%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80)
-* [몬스터 별 수치](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%AA%AC%EC%8A%A4%ED%84%B0)
+* [몬스터 별 수치](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%AA%AC%EC%8A%A4%ED%84%B0-%EB%B3%84-%EC%88%98%EC%B9%98)
 
 ## Document
 * [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
