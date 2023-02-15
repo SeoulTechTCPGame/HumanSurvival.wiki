@@ -12,6 +12,7 @@
 # In Progress
 ## 전체
 - 몬스터 에셋 [Pixel Mobs](https://assetstore.unity.com/packages/2d/characters/pixel-mobs-54995)로 결정
+- 현재 개발 진행 상황 및 버그
 - 개강 이슈로 회의 날짜 변경을 위한 시간 맞추기
   - 오성혁, 박지훈, 전영주, 이상욱은 화/금/토 가능
 
