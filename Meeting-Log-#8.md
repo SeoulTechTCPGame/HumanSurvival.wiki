@@ -3,6 +3,7 @@
 - Merge 여부 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
+- 목표 테스트 빌드(밸런싱, 버그 수정 및 개선 후 추가 사항 확인)
 
 # In Progress
 
