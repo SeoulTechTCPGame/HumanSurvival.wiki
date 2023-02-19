@@ -18,6 +18,8 @@ TODO: 아이템 이미지들을 연결할 필요가 있음(WeaponImages, Accesso
 - [SetPickUpUI](#SetPickUpUI)
 - [SetStatUI](#StatStatUI)
 - [SetItemUI](#SetItemUI)
+- [ClickPickButton](#ClickPickButton)
+- [GamePause_Resume](#GamePause_Resume)
   
   
   
@@ -71,8 +73,20 @@ StatVarText에 character의 Stat값들을 한 줄씩 스트링 형식으로 저�
 ![image](https://user-images.githubusercontent.com/86285421/219938794-586d7df5-0c74-4ec5-b456-bf3bc5dd2b3b.png)  
 (SetAccessoryUI도 위의 Weapon과 동일)  
 해당 장비의 이미지를 연결한 후 현재 레벨까지 MiniLevelImage[1]을, 아직 채우지 못한 레벨은 MaxLevel까지 Mini...[0]으로 연결해준다.
-
-
-
   
-작성중
+  
+## ClickPickButton  
+![image](https://user-images.githubusercontent.com/86285421/219939738-d3cb2db3-3958-46c6-88e2-42b62e677675.png)  
+각 PickUp 버튼마다 index가 할당되어있음(버튼마다 index를 변수로 갖는 스크립트를 연결해놓음, PickButton.cs), 해당 index는 mPickUps에 들어있는 아이템의 index와 동일하므로 버튼의 index를 mPickUps에 넣어주면 선택된 아이템을 선별할 수 있게된다.  
+클릭된 버튼의 index는 EventSystem.current.currentSelectedGameObject를 통해 가장 최근에 클릭된 오브젝트를 가져오는 방식으로 가져와준다.  
+이후 장비 획득에 따른 뽑기 테이블 갱신을 진행해준 후 일시정지한 게임을 재개해준다.  
+  
+  
+## GamePause_Resume  
+![image](https://user-images.githubusercontent.com/86285421/219939958-600fdf57-c72d-4d01-b7ad-7aed329629ec.png)  
+GameManager.cs에 작성한 함수, timeScale을 0, 1로 변경해줌에 따라 일반적인 시간 관련 변수가 들어간 update들을 모두 업데이트 해줄 수 있다. 관련 자료는 아래의 reference의 링크를 참조  
+  
+  
+## reference  
+[Unity GamePause](https://gamedevbeginner.com/the-right-way-to-pause-the-game-in-unity/)  
+  
