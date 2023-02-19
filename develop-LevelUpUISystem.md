@@ -5,6 +5,10 @@
 1. 현재 스탯을 보여주는 StatUI
 1. 뽑기 목록을 보여주는 PickUpUI  
 + tempLevelUp은 아직 경험치에 의한 레벨업이 연결되지 않았기에 임시로 레벨업 시키는 버튼을 만들어 놓은 것입니다.  
+
+TODO: 아이템 이미지들을 연결할 필요가 있음(WeaponImages, AccessoryImages, EtcImages)  
+![image](https://user-images.githubusercontent.com/86285421/219937729-0a979c55-2f5f-4949-a152-dc99394388a1.png)  
+(Hierarchy의 LevelUpUI의 Inspector창)
   
   
 ## 목차
@@ -49,6 +53,8 @@ LoadLevelUpUI: 레벨업 했을 경우 호출되는 함수로 캐릭터의 스�
 ![제목 없음](https://user-images.githubusercontent.com/86285421/218261721-9c44b50e-0018-4125-8fde-7fe4381fda32.png)  
 각 버튼마다 해당하는 뽑기로 나온 아이템을 배치해주는 함수이다.  (pickUp의 각 Tuple은 <Item type, Item index, 0: new/ 1: old>를 의미한다.
 해당 아이템의 이미지, 이름, 설명, New를 연결해준다.  
+  - ![image](https://user-images.githubusercontent.com/86285421/219937617-27637349-6bad-48c8-b941-ec3e5dff9796.png)  
+  - getSprites: pickUp의 Type(item1)을 넣어주면 해당 타입의 이미지 배열을 반환해주는 함수
   - ![image](https://user-images.githubusercontent.com/86285421/218262054-d7f38cc6-a35b-4c4b-89e2-480b9ee0ce6f.png)  
   - transPickIndexToEnumString: 장비 타입(무기, 악세, 기타)와 해당 타입의 index번호를 받아서 아이템의 이름을 반환해주는 함수이다. index 번호를 Enums의 해당 타입으로 캐스팅한 후 .ToString으로 해당하는 장비의 이름을 호출  
 
