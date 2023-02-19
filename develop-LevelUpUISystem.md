@@ -16,7 +16,8 @@ TODO: 아이템 이미지들을 연결할 필요가 있음(WeaponImages, Accesso
 - [Start + UnloadLevelUpUI](#Start_UnloadLevelUpUI)  
 - [LoadLevelUpUI](#LoadLevelUpUI)
 - [SetPickUpUI](#SetPickUpUI)
-- [작성중](#)
+- [SetStatUI](#StatStatUI)
+- [SetItemUI](#SetItemUI)
   
   
   
@@ -57,10 +58,20 @@ LoadLevelUpUI: 레벨업 했을 경우 호출되는 함수로 캐릭터의 스�
   - getSprites: pickUp의 Type(item1)을 넣어주면 해당 타입의 이미지 배열을 반환해주는 함수
   - ![image](https://user-images.githubusercontent.com/86285421/218262054-d7f38cc6-a35b-4c4b-89e2-480b9ee0ce6f.png)  
   - transPickIndexToEnumString: 장비 타입(무기, 악세, 기타)와 해당 타입의 index번호를 받아서 아이템의 이름을 반환해주는 함수이다. index 번호를 Enums의 해당 타입으로 캐스팅한 후 .ToString으로 해당하는 장비의 이름을 호출  
+  
+  
+## SetStatUI  
+![image](https://user-images.githubusercontent.com/86285421/219937836-d7193ab4-8d30-4a22-82e6-94f0510424de.png)  
+![image](https://user-images.githubusercontent.com/86285421/219938589-7f6f930d-0e0f-46e5-bf77-4f647a6a4271.png)  
+StatVarText에 character의 Stat값들을 한 줄씩 스트링 형식으로 저장해줍니다. (스탯 값이 0인 경우는 '-'로 예외처리)  
+  
+  
+## SetItemUI  
+![image](https://user-images.githubusercontent.com/86285421/219937955-b7db4e1a-c56b-45d8-b14f-f2ab3bd6b253.png)  
+![image](https://user-images.githubusercontent.com/86285421/219938794-586d7df5-0c74-4ec5-b456-bf3bc5dd2b3b.png)  
+(SetAccessoryUI도 위의 Weapon과 동일)  
+해당 장비의 이미지를 연결한 후 현재 레벨까지 MiniLevelImage[1]을, 아직 채우지 못한 레벨은 MaxLevel까지 Mini...[0]으로 연결해준다.
+
 
 
   
-  
-
-
-- 작성중
