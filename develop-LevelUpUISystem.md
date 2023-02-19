@@ -20,6 +20,7 @@ TODO: 아이템 이미지들을 연결할 필요가 있음(WeaponImages, Accesso
 - [SetItemUI](#SetItemUI)
 - [ClickPickButton](#ClickPickButton)
 - [GamePause_Resume](#GamePause_Resume)
+- [UIEffect](#UIEffect)
 - [Reference](#reference)
   
   
@@ -90,6 +91,19 @@ StatVarText에 character의 Stat값들을 한 줄씩 스트링 형식으로 저�
 ## GamePause_Resume  
 ![image](https://user-images.githubusercontent.com/86285421/219939958-600fdf57-c72d-4d01-b7ad-7aed329629ec.png)  
 GameManager.cs에 작성한 함수, timeScale을 0, 1로 변경해줌에 따라 일반적인 시간 관련 변수가 들어간 update들을 모두 업데이트 해줄 수 있다. 관련 자료는 아래의 reference의 링크를 참조  
+  
+  
+## UIEffect  
+LevelUpUI 등장 시 연출  
+![image](https://user-images.githubusercontent.com/86285421/219942521-2011d4d6-7bcf-432b-840a-8a7475d153f9.png)  
+IsOnLevelUp은 레벨업 UI가 나와있는 경우에만 true인 변수  
+mRotSpeed는 PickUpUI 등장시 회전하는 속도  
+mTime은 PickUpUI, StatUI, ItemUI 등장시 Scale 조정에 사용하는 변수 (0 부터 1까지 선형 증가함)
+![image](https://user-images.githubusercontent.com/86285421/219942544-e563c9a8-7fd5-45fd-9fef-2adc0ae30cb1.png)  
+PickUpUI는 회전과 크기 조정을 동시에하고 남은 두 UI는 크기조정만 해준다.  
+mTime이 1이 되었다는 건 UI들이 제자리를 찾아갔다는 뜻이므로 해당 함수가 호출이 되지 않도록 if문에 mTime < 0.99f를 추가해주었다.  
+추가로 PickUpUI도 mTime이 1이 될 때 rotation이 (0, 0, 0)이 될 수 있도록 마지막에 if문을 넣어주었다.  
+
   
   
 ## reference  
