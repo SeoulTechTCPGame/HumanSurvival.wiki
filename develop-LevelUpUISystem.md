@@ -73,7 +73,11 @@ StatVarText에 character의 Stat값들을 한 줄씩 스트링 형식으로 저�
 ![image](https://user-images.githubusercontent.com/86285421/219937955-b7db4e1a-c56b-45d8-b14f-f2ab3bd6b253.png)  
 ![image](https://user-images.githubusercontent.com/86285421/219938794-586d7df5-0c74-4ec5-b456-bf3bc5dd2b3b.png)  
 (SetAccessoryUI도 위의 Weapon과 동일)  
-해당 장비의 이미지를 연결한 후 현재 레벨까지 MiniLevelImage[1]을, 아직 채우지 못한 레벨은 MaxLevel까지 Mini...[0]으로 연결해준다.
+해당 장비의 이미지를 연결한 후 현재 레벨까지 MiniLevelImage[1]을, 아직 채우지 못한 레벨은 MaxLevel까지 Mini...[0]으로 연결해준다.  
+![image](https://user-images.githubusercontent.com/86285421/219940926-9c81a7a3-48d7-4ca7-8fd9-870d2ff99120.png)  
+위처럼 Unity Inspector 창에서 2차원 이상의 배열을 표시하기 위해서는 아래 사진에서 처럼 클래스 외부에 1차원으로 사용할 배열 타입을 새로운 class로 선언해주고 내부에서 해당 타입을 사용해 배열을 선언해주면 된다. 외부에 새로운 타입 선언 시에 [System.Serializable]을 붙여주어야 한다.  
+![image](https://user-images.githubusercontent.com/86285421/219940893-eba3f19d-8104-45f3-9589-296b134a984b.png)  
+  
   
   
 ## ClickPickButton  
