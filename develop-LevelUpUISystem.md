@@ -101,6 +101,7 @@ mRotSpeed는 PickUpUI 등장시 회전하는 속도
 mTime은 PickUpUI, StatUI, ItemUI 등장시 Scale 조정에 사용하는 변수 (0 부터 1까지 선형 증가함)
 ![image](https://user-images.githubusercontent.com/86285421/219942544-e563c9a8-7fd5-45fd-9fef-2adc0ae30cb1.png)  
 PickUpUI는 회전과 크기 조정을 동시에하고 남은 두 UI는 크기조정만 해준다.  
+Time.deltaTime 대신 Time.unscaledDeltaTime를 사용한 이유는 현재 UI가 나오며 일시정지(TimeScale=0)인 상태이기에 해당 TimeScale에 영향을 받지 않는 변수를 사용해줌(자세한 내용은 reference 참조)  
 mTime이 1이 되었다는 건 UI들이 제자리를 찾아갔다는 뜻이므로 해당 함수가 호출이 되지 않도록 if문에 mTime < 0.99f를 추가해주었다.  
 추가로 PickUpUI도 mTime이 1이 될 때 rotation이 (0, 0, 0)이 될 수 있도록 마지막에 if문을 넣어주었다.  
 
