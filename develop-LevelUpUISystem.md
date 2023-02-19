@@ -75,3 +75,4 @@ StatVarText에 character의 Stat값들을 한 줄씩 스트링 형식으로 저�
 
 
   
+작성중
