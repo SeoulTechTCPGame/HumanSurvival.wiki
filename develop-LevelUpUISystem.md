@@ -21,7 +21,7 @@ TODO: 아이템 이미지들을 연결할 필요가 있음(WeaponImages, Accesso
 - [ClickPickButton](#ClickPickButton)
 - [GamePause_Resume](#GamePause_Resume)
 - [UIEffect](#UIEffect)
-- [BG 암전](# BG암전)
+- [BG 암전](#Darken-BG)
 - [Reference](#reference)
   
   
@@ -107,7 +107,7 @@ mTime이 1이 되었다는 건 UI들이 제자리를 찾아갔다는 뜻이므�
 
   
   
-## BG암전  
+## Darken BG  
 LevelUpUI가 나오며 뒤에서 진행중이던 게임이 전체적으로 어두워져야함, 이를 투명도가 있는 검은 배경을 LevelUpUI등장 시에 출현 시키고 끝날 때 사라지게 만든다. (SetActive 함수 사용)  
   
   
