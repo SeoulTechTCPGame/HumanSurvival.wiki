@@ -21,6 +21,7 @@ TODO: 아이템 이미지들을 연결할 필요가 있음(WeaponImages, Accesso
 - [ClickPickButton](#ClickPickButton)
 - [GamePause_Resume](#GamePause_Resume)
 - [UIEffect](#UIEffect)
+- [BG 암전](# BG암전)
 - [Reference](#reference)
   
   
@@ -104,6 +105,11 @@ Time.deltaTime 대신 Time.unscaledDeltaTime를 사용한 이유는 현재 UI가
 mTime이 1이 되었다는 건 UI들이 제자리를 찾아갔다는 뜻이므로 해당 함수가 호출이 되지 않도록 if문에 mTime < 0.99f를 추가해주었다.  
 추가로 PickUpUI도 mTime이 1이 될 때 rotation이 (0, 0, 0)이 될 수 있도록 마지막에 if문을 넣어주었다.  
 
+  
+  
+## BG암전  
+LevelUpUI가 나오며 뒤에서 진행중이던 게임이 전체적으로 어두워져야함, 이를 투명도가 있는 검은 배경을 LevelUpUI등장 시에 출현 시키고 끝날 때 사라지게 만든다. (SetActive 함수 사용)  
+  
   
   
 ## reference  
