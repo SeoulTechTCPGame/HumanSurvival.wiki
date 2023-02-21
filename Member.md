@@ -20,6 +20,7 @@
 - [develop-EnemySpawn/Movement](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Enemy-Spawn,-Movement)
 - [develop-EnemyDead](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Enemy-Dead)
 - [develop-DropSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Drop-System)
+- [develop-DropSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Drop-System)   
 
 # [유혁진](https://github.com/yhj0329)
 - [develop-MainCollection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
