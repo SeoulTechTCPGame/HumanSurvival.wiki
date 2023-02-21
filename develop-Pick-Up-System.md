@@ -36,3 +36,18 @@ public class PlayerCollector : MonoBehaviour
     }
 }
 ```
+
+***
+## hp pickup
+```cs
+ public void RestoreHealth(float amount)
+    {
+        if(currentHealth< (int)Enums.Stat.MaxHealth)
+        { 
+            currentHealth += amount;
+            if (currentHealth > (int)Enums.Stat.MaxHealth) currentHealth = (int)Enums.Stat.MaxHealth;
+
+        }
+       
+    }
+```
