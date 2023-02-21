@@ -9,11 +9,19 @@
 - 테스트 씬
 
 # In Progress
+* 성혁:
+* 혁진: 인게임 pasue시 캐릭터 움직임 멈춤 구현
+* 지훈: 인게임 pasue 구현
+* 영주: drop system, enemy data 구현
 
+* 4월 중으로 테스트 빌드, 개선 등 계획
 
 # To Do
-
-
+* 기획팀: 게임 아이콘 제작, Readme.md 작성, todo list 갱신
+* 성혁: 저번주 차 이어서
+* 혁진: 마늘 무기 구현
+* 지훈: 게임 저장. 게임 데이터 json화
+* 영주: 게임 오버, 픽업 시스템 마무리
 ***
 # Participants
 * [seong0929](https://github.com/seong0929)
