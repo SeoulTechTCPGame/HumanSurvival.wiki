@@ -27,6 +27,7 @@
 - [develop-MainCollection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 - [develop-MainAchievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainAchievements)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
+- [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [Fixed multiple scene loading bug](https://github.com/SUST22Unity/HumanSurvival/wiki/Fixed-multiple-scene-loading-bug)
 
 # [이상욱](https://github.com/az0t0)
