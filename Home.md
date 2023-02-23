@@ -33,6 +33,7 @@ Welcome to the HumanSurvival wiki!
 * [실제 스테이지 디자인](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%8B%A4%EC%A0%9C-%EA%B2%8C%EC%9E%84-%EC%8A%A4%ED%85%8C%EC%9D%B4%EC%A7%80)
 * [몬스터 별 수치](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%AA%AC%EC%8A%A4%ED%84%B0-%EB%B3%84-%EC%88%98%EC%B9%98)
 * [캐릭터 종류별 특징](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%BA%90%EB%A6%AD%ED%84%B0-%EC%A2%85%EB%A5%98)
+* [잠금 해제 및 컬렉션 리스트](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%9E%A0%EA%B8%88-%ED%95%B4%EC%A0%9C-%EB%B0%8F-%EC%BB%AC%EB%A0%89%EC%85%98-%EB%A6%AC%EC%8A%A4%ED%8A%B8)
 
 ## Document
 * [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
