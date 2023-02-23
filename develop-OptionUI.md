@@ -67,9 +67,9 @@ Fill 세팅
 #### QuitButton
 
 ## Script
-- Esc를 누르면 OptionUI가 실행되는 기능
-- Items, Stat 업데이트해서 표시하는 기능
-- 버튼이 실행시킬 함수 내장
+- ESC를 누르면 OptionUI가 실행되는 기능
+- Items, Stat 업데이트해서 표시하는 기능 (박지훈님의 [Wiki](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-LevelUpUISystem) 참조)
+- BackButton이 실행시킬 함수 내장
 
 #### OptionUIManager
 
@@ -85,29 +85,29 @@ using UnityEngine.UI;
 
 public class OptionUIManager : MonoBehaviour
 {
-    [SerializeField] MiniLevels[] WeaponLevelsUI;
-    [SerializeField] Image[] OwnWeaponImages;
-    [SerializeField] MiniLevels[] AccessoryLevelsUI;
-    [SerializeField] Image[] OwnAccessoryImages;
+    [SerializeField] MiniLevels[] WeaponLevelsUI; // UI에 무기 레벨 표시하는 이미지
+    [SerializeField] Image[] OwnWeaponImages; // UI에 들어갈 무기 이미지
+    [SerializeField] MiniLevels[] AccessoryLevelsUI; // UI에 장신구 레벨 표시하는 이미지
+    [SerializeField] Image[] OwnAccessoryImages; // UI에 들어갈 장신구 이미지
 
-    [SerializeField] GameObject ItemUI;
-    [SerializeField] GameObject StatUI;
-    [SerializeField] GameObject OptionPage1UI;
-    [SerializeField] GameObject OptionPage2UI;
-    [SerializeField] GameObject OptionButtonUI;
-    [SerializeField] GameObject BackButtonUI;
-    [SerializeField] GameObject QuitButtonUI;
-    [SerializeField] GameObject player;
+    [SerializeField] GameObject ItemUI; // 무기와 장신구 UI
+    [SerializeField] GameObject StatUI; // player의 stat UI
+    [SerializeField] GameObject OptionPage1UI; // OptionPage1
+    [SerializeField] GameObject OptionPage2UI; // OptionPage2
+    [SerializeField] GameObject OptionButtonUI; // OptionUI 나오게 하는 버튼
+    [SerializeField] GameObject BackButtonUI; // 게임으로 돌아가게 하는 버튼
+    [SerializeField] GameObject QuitButtonUI; // 게임을 종료하게 하는 버튼
+    [SerializeField] GameObject player; // player 객체
 
-    [SerializeField] TextMeshProUGUI StatVarText;
+    [SerializeField] TextMeshProUGUI StatVarText; // stat에 들어가는 text
 
-    [SerializeField] Sprite[] WeaponImages;
-    [SerializeField] Sprite[] AccessoryImages;
+    [SerializeField] Sprite[] WeaponImages; // 무기 이미지
+    [SerializeField] Sprite[] AccessoryImages; // 장신구 이미지
     [SerializeField] Sprite[] EtcImages;
-    [SerializeField] Sprite[] MiniLevelImages;
+    [SerializeField] Sprite[] MiniLevelImages; // 무기 레벨을 알려주는 이미지
 
     // Start is called before the first frame update
-    void Start()
+    void Start() // 시작할 때 OptionUI를 안보이게 처리
     {
         ItemUI.SetActive(false);
         StatUI.SetActive(false);
@@ -122,41 +122,42 @@ public class OptionUIManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(Input.GetKeyDown(KeyCode.Escape))
+        if(Input.GetKeyDown(KeyCode.Escape)) // ESC키를 누르면 OptionUI를 보이게하는 기능
         {
-            var weapons = player.GetComponent<Character>().Weapons;
-            var accessories = player.GetComponent<Character>().Accessories;
-            var characterStats = player.GetComponent<Character>().CharacterStats;
-            Time.timeScale = 0f;
-            ItemUI.SetActive(true);
+            var weapons = player.GetComponent<Character>().Weapons; // SetItemUI에 들어갈 weapons를 가져옴
+            var accessories = player.GetComponent<Character>().Accessories; // SetItemUI에 들어갈 accessories를 가져옴
+            var characterStats = player.GetComponent<Character>().CharacterStats; // SetStatUI에 들어갈 characterStats를 가져옴
+            Time.timeScale = 0f; // 게임 시간을 멈추는 기능
+            ItemUI.SetActive(true); // 아래 SetActive 모두 OptionUI를 보이게 하는 기능
             StatUI.SetActive(true);
             OptionButtonUI.SetActive(true);
             BackButtonUI.SetActive(true);
             SetItemUI(weapons, accessories);
             SetStatUI(characterStats);
-            player.GetComponent<PlayerMovement>().enabled = false;
+            player.GetComponent<PlayerMovement>().enabled = false; // 마우스 이벤트를 감지하여 캐릭터가 움직이는 것을 방지하고자 
+                                                                   // PlayerMovement를 잠시 해제(그래야 캐릭터 안움직임)
         }
         
     }
 
-    public void Resume()
+    public void Resume() // [BackButton](#BackButton)을 누르면 실행되는 기능, 계속하기 기능
     {
-        if(EventSystem.current.IsPointerOverGameObject())
+        if(EventSystem.current.IsPointerOverGameObject()) // 마우스 클릭이 해당 Canvas, 즉 OptionUI를 잘 클릭했는지 확인하는 if문
         {  
-            ItemUI.SetActive(false);
+            ItemUI.SetActive(false); // 아래 SetActive 모두 OptionUI를 안보이게 하는 기능
             StatUI.SetActive(false);
             OptionPage1UI.SetActive(false);
             OptionPage2UI.SetActive(false);
             OptionButtonUI.SetActive(false);
             BackButtonUI.SetActive(false);
             QuitButtonUI.SetActive(false);
-            Time.timeScale = 1f;
-            player.GetComponent<PlayerMovement>().enabled = true;
+            Time.timeScale = 1f; // 게임 재개하는 기능
+            player.GetComponent<PlayerMovement>().enabled = true; // 잠시 해제했던 PlayerMovement를 다시 실행시키는 기능(그래야 캐릭터가 다시 움직임)
         }
         
     }
 
-    public void UnSetItemUI()
+    public void UnSetItemUI() // 미리 설정해둔 무기, 장신구를 안보이게 하는 기능
     {
         foreach (var image in OwnWeaponImages)
         {
@@ -182,7 +183,7 @@ public class OptionUIManager : MonoBehaviour
         }
     }
 
-    public void SetStatUI(float[] characterStats)
+    public void SetStatUI(float[] characterStats) // 캐릭터 스텟을 업데이트해서 보여주는 기능
     {
         StatVarText.text =
             ((int)characterStats[(int)Enums.Stat.MaxHealth] == 0 ? "-" : ((int)characterStats[(int)Enums.Stat.MaxHealth]).ToString()) + "\n" +
@@ -206,13 +207,13 @@ public class OptionUIManager : MonoBehaviour
             ((int)characterStats[(int)Enums.Stat.Banish] == 0 ? "-" : ((int)characterStats[(int)Enums.Stat.Banish]).ToString());
     }
 
-    public void SetItemUI(List<Weapon> weapons, List<Accessory> accessories)
+    public void SetItemUI(List<Weapon> weapons, List<Accessory> accessories) // 보유하고 있는 무기, 장신구를 보여주는 기능
     {
         SetWeaponUI(weapons);
         SetAccessoryUI(accessories);
     }
 
-    private void SetWeaponUI(List<Weapon> weapons)
+    private void SetWeaponUI(List<Weapon> weapons) // 보유하고 있는 무기를 보여주는 기능
     {
         for (int i = 0; i < weapons.Count; i++)
         {
@@ -233,7 +234,7 @@ public class OptionUIManager : MonoBehaviour
         }
     }
 
-    private void SetAccessoryUI(List<Accessory> accessories)
+    private void SetAccessoryUI(List<Accessory> accessories) // 보유하고 있는 장신구를 보여주는 기능
     {
         for (int i = 0; i < accessories.Count; i++)
         {
