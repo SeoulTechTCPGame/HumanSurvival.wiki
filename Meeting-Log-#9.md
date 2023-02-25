@@ -3,6 +3,7 @@
 - Merge 여부 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
+- 개발 문서 갱신
 
 # In Progress
 
