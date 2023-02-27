@@ -9,11 +9,11 @@ public interface IDamageable
 
 ```
 2. Character.cs와 Enemy.cs에서 인터페이스 상속 후 오버라이드 함수 작성
-=> 이후 무기 클래스에서 적에게 ApplyDamage할 때 
-```cs
-IDamageable e= coll.GetComponent<IDamagealbe>();
-e.TakeDamage(무기공격력)```   
-와 같이 사용 가능   
+=> 이후 무기 클래스에서 적에게 ApplyDamage할 때 아래와 같이 사용 가능. 적과 맵 오브젝트 둘다 적용하는 코드   
+
+![image](https://user-images.githubusercontent.com/69620036/221471487-8a399d5c-ba34-46c3-865f-67dcb9d87249.png)
+   
+
 2.1 이전 코드의  OnTriggerEnter2D에서 무기 태그를 확인하고 무기의 공격력을 가져오는 작업이 필요 없음!
 ```cs
     void OnCollisionStay2D(Collider2D col)
