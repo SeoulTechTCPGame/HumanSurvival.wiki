@@ -22,7 +22,7 @@
 - [develop-DropSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Drop-System)
 - [develop-PickUpSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Pick-Up-System)   
 - [develop-EnemyData](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Enemy-Data)
-- [develop-Damageable interface](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Damagealbe-interface)
+- [develop-Damageable interface](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Damageable-interface)
 # [유혁진](https://github.com/yhj0329)
 - [develop-MainCollection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 - [develop-MainAchievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainAchievements)
