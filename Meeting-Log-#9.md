@@ -5,6 +5,7 @@
 - to do list에서 개발자가 개발할 부분 가져가기
 - 개발 문서 갱신
 - Character.cs 코드 리팩토링
+- Script>Menu 의 SceneChange 스크립트(To~)합치기  
 
 # In Progress
 
