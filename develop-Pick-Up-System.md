@@ -37,7 +37,7 @@ public class PlayerCollector : MonoBehaviour
 ```
 
 ***
-[character.cs]
+
 ## hp pickup
 ```cs
 //[character.cs]
