@@ -1,4 +1,4 @@
-## Game Over
+## Game Over Panel
 
 1. 캐릭터의 체력이 0보다 작거나 같으면 GameOver가 된다.
 [Character.cs]
@@ -41,4 +41,40 @@ public void GameOverPanelUp()
 
 3. GameResultScene 생성 후 File>Build Settings에 씬 추가   
 ![image](https://user-images.githubusercontent.com/69620036/221548814-32d50df1-ad69-4470-b11b-c986e5d75423.png)
+
+
+***
+## Game Result Scene
+![image](https://user-images.githubusercontent.com/69620036/222670701-8f3cc581-4013-4c07-8226-d4b4e6275227.png)
+![image](https://user-images.githubusercontent.com/69620036/222670867-70b138e8-8df6-4c46-ad6c-c0e09a28ad36.png)
+```cs
+public class GameResult : MonoBehaviour
+{
+    [SerializeField] TMP_Text map=null;
+    [SerializeField]TMP_Text  time=null;
+    float gameTime;
+    [SerializeField] TMP_Text coin=null;
+   [SerializeField] TMP_Text level=null;
+    [SerializeField] TMP_Text kill =null;
+    
+    Weapon weapon;
+    int Weaponname;
+    int Weaponlevel;
+    int Weapondamage;
+    int WeapondamagePerSec;
+
+    void Start()
+    {
+        level.text = string.Format("{0}",GameManager.instance.level);
+        kill.text =string.Format( "{0}",GameManager.instance.kill);
+        coin.text = string.Format("{0}",GameManager.instance.coin);
+        gameTime = GameManager.instance.gameTime;
+        float seconds = Mathf.Floor(gameTime % 60);
+        float minutes = Mathf.Floor(gameTime / 60);
+        time.text = string.Format("{0:00}:{1:00}", minutes, seconds);
+          
+    }
+   
+```
+![image](https://user-images.githubusercontent.com/69620036/222670785-6355a192-58be-46df-9424-70101dabb70a.png)
 
