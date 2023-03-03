@@ -10,6 +10,7 @@
 # In Progress
 
 # To Do
+- 다음 개발자 회의 meta
 
 ***
 # Participants
