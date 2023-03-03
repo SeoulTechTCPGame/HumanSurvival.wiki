@@ -30,7 +30,6 @@ public class PlayerCollector : MonoBehaviour
 
     private void OnTriggerEnter2D(Collider2D col)
     {
-        //아직은 오브젝트 끼리 구별 ㄴㄴ
         if (col.gameObject.TryGetComponent(out ICollectible collectible))
             collectible.Collect();
     }
@@ -38,8 +37,10 @@ public class PlayerCollector : MonoBehaviour
 ```
 
 ***
+[character.cs]
 ## hp pickup
 ```cs
+//[character.cs]
  public void RestoreHealth(float amount)
     {
         if(currentHealth< (int)Enums.Stat.MaxHealth)
@@ -49,5 +50,20 @@ public class PlayerCollector : MonoBehaviour
 
         }
        
+    }
+```
+## exp pickup
+```cs
+//[character.cs]
+public void GetExp(int exp)
+    {
+        mExp += exp;
+        while (mExp >= mMaxExp)
+        {
+            mExp -= mMaxExp;
+            mMaxExp += Constants.DeltaExp;
+            LevelUp();
+        }
+        Debug.Log(mExp);
     }
 ```
