@@ -45,7 +45,10 @@ public void GameOverPanelUp()
 
 ***
 ## Game Result Scene
-![image](https://user-images.githubusercontent.com/69620036/222670701-8f3cc581-4013-4c07-8226-d4b4e6275227.png)
+![image](https://user-images.githubusercontent.com/69620036/222670701-8f3cc581-4013-4c07-8226-d4b4e6275227.png)   
+
+1. ResultUI에 스크립트 추가, SerializeField 설정   
+
 ![image](https://user-images.githubusercontent.com/69620036/222670867-70b138e8-8df6-4c46-ad6c-c0e09a28ad36.png)
 ```cs
 public class GameResult : MonoBehaviour
