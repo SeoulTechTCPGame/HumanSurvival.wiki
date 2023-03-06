@@ -1,3 +1,19 @@
+# Contents
 * 리펙토링(변수명, 함수명 확인)
 * 코드 개선
 * mate파일
+
+
+# In Progress
+
+# To Do
+
+***
+# Participants
+* [seong0929](https://github.com/seong0929)
+* [pianoop](https://github.com/pianoop)
+* [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
+* [yhj0329](https://github.com/yhj0329)
+
+# Date
+ 2023.3.10
