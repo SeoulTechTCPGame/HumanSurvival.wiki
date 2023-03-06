@@ -3,7 +3,7 @@
 - Merge 여부 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
-
+- 개발팀 회의 이후 기획팀에게 요구사항
 
 # In Progress
 
