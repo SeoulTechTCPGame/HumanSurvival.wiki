@@ -25,7 +25,8 @@
 - [develop-EnemyData](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Enemy-Data)
 - [develop-Damageable interface](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Damageable-interface)
 - [develop-GameOver](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-GameOver)
-
+- [develop-Player Health](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Player-Health)  
+- [develop-Character Select](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Character-Select)
 # [유혁진](https://github.com/yhj0329)
 - [develop-MainCollection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 - [develop-MainAchievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainAchievements)
