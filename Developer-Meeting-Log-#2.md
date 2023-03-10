@@ -5,8 +5,6 @@
 * 에셋 이름 정리
 
 # In Progress
-- 전영주-유혁진
-  - 몬스터 데미지 계산 함수 개선
 - 전영주-오성혁
   - Enemy의 Init함수 리펙토링
   - PoolManager, GaneManager wiki 설명 추가
