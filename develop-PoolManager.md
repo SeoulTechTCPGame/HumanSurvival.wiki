@@ -72,4 +72,6 @@ public class PoolManager : MonoBehaviour
 ***
 참고:   
 
-[오브젝트 풀링 설명 블로그](https://ansohxxn.github.io/unity%20lesson%202/ch10/)
+[오브젝트 풀링 설명 블로그](https://ansohxxn.github.io/unity%20lesson%202/ch10/)   
+ 
+[오브젝트 풀링 설명 블로그2](https://velog.io/@rmscjf2002/%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88-BE4-%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0-8)    
