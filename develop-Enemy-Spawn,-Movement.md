@@ -179,3 +179,8 @@ public void Init(SpawnData data)  //각각의 몬스터 데이터 설정 함수
             timer = 0;
         }
 ```
+
+***
+
+참고:
+[poolmanager](https://velog.io/@rmscjf2002/%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88-BE4-%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0-8)    
