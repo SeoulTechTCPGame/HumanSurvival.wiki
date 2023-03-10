@@ -3,6 +3,7 @@
 1-1. 추가로 박쥐 sprite를 만들었습니다. 
 2. 적 애니메이션 설정하기.
 3. 씬에 프리펩들을 저장할 배열 변수 선언 => PoolManager 생성
+3-1. [pool manager](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-PoolManager) 스크립트 작성. 
 4. 씬에 플레이어나 맵, 몬스터 재배치를 위한 스크립트인 GameManager 생성. PoolManager를 게임 전체에 사용할 수 있게 GameManager에 선언.
 5. --Enemies--에 소환 스크립트인 Enemy Spawner 추가
 
@@ -109,8 +110,3 @@ public void Init(SpawnData data)  //각각의 몬스터 데이터 설정 함수
             timer = 0;
         }
 ```
-
-***
-
-참고:
-[poolmanager](https://velog.io/@rmscjf2002/%EA%B3%A8%EB%93%9C%EB%A9%94%ED%83%88-BE4-%EB%94%B0%EB%9D%BC%ED%95%98%EA%B8%B0-8)    
