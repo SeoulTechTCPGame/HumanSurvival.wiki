@@ -3,6 +3,7 @@
 * 코드 개선
 * 불필요한 mate파일 삭제
 * 에셋 이름 정리
+// [회의 9 이후](https://github.com/SUST22Unity/HumanSurvival/wiki/Meeting-Log-%239/_edit)
 
 # In Progress
 - 전영주-오성혁
