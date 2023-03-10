@@ -8,8 +8,9 @@
 ## 드롭 시스템 구현
 ### 세팅사항
 * PoolMangager의 적 Prefabs에 DropSystem.cs 컴포넌트 추가
-* 경험치 Drops 설정
-![image](https://user-images.githubusercontent.com/69620036/220264887-be62c585-01c4-4cc0-bc54-31b3b4fe9354.png)
+* 몬스터 마다 경험치 Drops 설정   
+
+![image](https://user-images.githubusercontent.com/69620036/224252897-3268e8a1-1a3d-4a00-bf6a-a35204aef2d9.png)
 
 ### 로직:
 1. 적 object가 destroy되면 0~100중 랜덤하게 수 생성
