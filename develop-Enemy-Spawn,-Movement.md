@@ -1,11 +1,23 @@
-## 세팅 사항
+## 로직
 1. 적 sprite 준비. [에셋 스토어](https://assetstore.unity.com/packages/2d/undead-survivor-assets-pack-238068)
 1-1. 추가로 박쥐 sprite를 만들었습니다. 
 2. 적 애니메이션 설정하기.
-3. Pooling이란, 
-4. 씬에 프리펩들을 저장할 배열 변수 선언 => PoolManager 생성
-4-1. 씬에 플레이어나 맵, 몬스터 재배치를 위한 스크립트인 GameManager 생성. PoolManager를 게임 전체에 사용할 수 있게 GameManager에 선언.
+3. 씬에 프리펩들을 저장할 배열 변수 선언 => PoolManager 생성
+4. 씬에 플레이어나 맵, 몬스터 재배치를 위한 스크립트인 GameManager 생성. PoolManager를 게임 전체에 사용할 수 있게 GameManager에 선언.
 5. --Enemies--에 소환 스크립트인 Enemy Spawner 추가
+
+## PoolManager
+Instantiate와 Destroy는 생성, 삭제하면서 조각난 메모리가 계속해서 쌓이는데, 게임 도중 Garbage Collector가 실행되면 렉이 많이 걸린다. 이를 최적화하기 위해 오브젝트 풀링 사용한다.   
+미리 생성해둔 풀에서 활성화/비활성화로 사용.
+
+1. PoolManager 스크립트와 오브젝트를 생성
+2. 프리펩을 생성하여 저장할 배열 변수를 생성함. 한번에 등장가능한 개수를 고려해서 배열 할당(여기서는 몬스터 종류)
+3. Instantiate를 사용해 생성한 인스턴스를 배열에 저장해 준다.
+4. 프리펩으로 객체 생성하고 pools[]에 저장
+5. 생성하면 좌표 0,0,0에 모두 생성되므로 모두 비활성화
+6. pools에서 사용하고 싶으면  GameManager.instance.pool.Get()을 사용하여 하나 꺼내오기.
+7. 설정들 활성화, 초기화 해주기
+
 
 ## 적 만들기
 
