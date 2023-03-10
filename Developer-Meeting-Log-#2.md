@@ -10,6 +10,7 @@
 - 전영주-오성혁
   - Enemy의 Init함수 리펙토링
   - PoolManager, GaneManager wiki 설명 추가
+  - Gameover 시 필요한 데이터
 
 # To Do
 
