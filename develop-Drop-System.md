@@ -1,10 +1,22 @@
-[drop 위키](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%A3%BC%EC%9D%B8%EA%B3%B5-%EA%B2%8C%EC%9E%84-%EC%8B%9C%EC%8A%A4%ED%85%9C#%EB%93%9C%EB%9E%8D-%EA%B8%B0%EB%8A%A5)   
-
 ## 파괴 가능한 오브젝트 구현
+1. 오브젝트 생성   
+[오성혁 develop-Tile](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Tile#%ED%8C%8C%EA%B4%B4-%EA%B0%80%EB%8A%A5-%EC%98%A4%EB%B8%8C%EC%A0%9D%ED%8A%B8) 참고
+2. 프리펩에 DestructibleObject.cs와 DropSystem.cs 추가.   
+예시로 아래는 체력템을 50%확률로 드랍하고, 코인을 50% 확률로 드랍.
+![image](https://user-images.githubusercontent.com/69620036/224262175-5b7ae932-dbe7-4af5-afa6-275795282c2c.png)
 
+3. 파괴가능한 오브젝트는 IDamageable 상속=> TakeDamage 함수 오버라이딩.
+```cs
+public class DestructibleObject : MonoBehaviour,IDamageable
+{
 
-***
+   public void TakeDamage(float damage)
+    {
+        Destroy(gameObject);
+    }
 
+}
+```
 ## 드롭 시스템 구현
 ### 세팅사항
 * PoolMangager의 적 Prefabs에 DropSystem.cs 컴포넌트 추가
