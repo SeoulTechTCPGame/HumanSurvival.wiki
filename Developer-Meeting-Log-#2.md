@@ -1,7 +1,7 @@
 # Contents
 * 리펙토링(변수명, 함수명 확인)
 * 코드 개선
-* mate파일
+* 불필요한 mate파일 삭제
 * 에셋 이름 정리
 
 # In Progress
