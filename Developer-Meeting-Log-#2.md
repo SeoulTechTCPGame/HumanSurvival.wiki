@@ -12,7 +12,7 @@
   - PoolManager, GaneManager wiki 설명 추가
   - Gameover 시 필요한 데이터
 - 오성혁-전영주
-  - 캐릭터가 보유하고 있는 무기 관리 cs를 따로 만들 것
+  - 캐릭터가 보유하고 있는 무기 관리(WeaponManager) cs를 따로 만들 것
 
 # To Do
 
