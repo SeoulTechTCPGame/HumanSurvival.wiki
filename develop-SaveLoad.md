@@ -30,7 +30,7 @@ Json에서 사용한 변수의 이름과 같이 이름들을 설정해주어야 
   
 ## UserDataManager  
 Awake()에서 싱글톤 패턴 적용, DontDestroyOnLoad적용 , SavePath = Application.persistentDataPath + "/";으로 할당.  
-Start()에서 저장 파일이 있는지 확인, 없으면 위의 DefaultUserData를 불러와 새로 저장 파일 생성, 있다면 기존 파일 불러오기  
+Start()에서 저장 파일이 있는지 확인, 없으면 위의 DefaultUserData를 불러와 새로 저장 파일 생성(DataReset), 있다면 기존 파일 불러오기  
 ```cs
 public void SaveData()
 {
@@ -42,6 +42,13 @@ public void LoadData()
 {
     string data = File.ReadAllText(SavePath + "UserSaveData");
     UserInfo.instance.UserDataSet = JsonUtility.FromJson<UserData>(data);
+}
+
+public void DataReset()
+{
+    TextAsset textData = Resources.Load("GameData/DefaultUserData") as TextAsset;
+    UserInfo.instance.UserDataSet = JsonUtility.FromJson<UserData>(textData.text);
+    SaveData();
 }
 ```
 여기서 UserInfo.instance.UserDataSet은 [위의](#DefaultUserDatajson) UserData타입임
