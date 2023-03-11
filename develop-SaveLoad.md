@@ -9,7 +9,7 @@ TODO:
 ## 목차  
 - [json, DefaultUserData](#DefaultUserDatajson)
 - [UserDataManager](#UserDataManager)
-- 
+- [UserInfo](#UserInfo)
   
   
 
@@ -56,3 +56,8 @@ public void DataReset()
 }
 ```
 여기서 UserInfo.instance.UserDataSet은 [위의](#DefaultUserDatajson) UserData타입임
+  
+  
+## UserInfo  
+- #### 역할: 진행중인 게임 데이터(골드, 업적, 강화 현황 등)을 변수로 가지고 해당 정보들의 업데이트를 담당  
+
