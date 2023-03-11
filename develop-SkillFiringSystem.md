@@ -160,17 +160,6 @@ private void Attack()
 </code>
 </pre>
 
-### 추후 필요한 부분
-* 무기 콜라이더가 캐릭터와 부딪히지 않게 하기
-* 몬스터와 무기 딜 계산
-* 무기마다 벡터와 스탯 조정
-* 캐릭터마다 스탯 조정
-* 무기를 얻을 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장
-* 캐릭터 선택 후 기본 무기와 캐릭터 자동으로 이 스크립트 public변수에 대입
-* 스킬을 얻을 때마다 해당 스킬을 대입한“SkillFiringSystem”(빈 오브젝트)이 새로 등장
-* 장신구 관련 식 조정
-* 투사체 수가 복수일 때 투사체 간의 발사 간격 혹은 차별점
-
 ### 참고 자료
 * [오브젝트 충돌 감지](https://mumumi.tistory.com/148)
 * [태그 이용 방법](https://coding-groot.tistory.com/48)
@@ -178,3 +167,70 @@ private void Attack()
 * [다른 오브젝트의 함수 가져오기](https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=tkvkdlfos12&logNo=221145853186)
 
 # After
+## 스크립
+### SkillFiringSystem
+<pre>
+<code>
+public class SkillFiringSystem : MonoBehaviour
+{
+    public GameObject[] weaponPrefabs; //무기 프리팹
+    public GameObject[] evolutionWeaponPrefabs; //진화 무기 프리팹
+    void Update()
+    {
+        foreach (var weapon in GameManager.instance.player.GetComponent<Character>().Weapons)   //현재 소유중인 무기 가져오기
+        {
+            Attack(weapon);
+        }
+    }
+    private void Attack(Weapon weapon)  //무기 별로 발사
+    {
+        switch (weapon.WeaponIndex)
+        {
+            case 0:     // Whip
+                break;
+            case 1:     // MagicWand
+                break;
+            case 2:     // Knife
+                if (!weapon.IsMaster()) {
+                    GameManager.instance.player.GetComponent<Character>().Weapons[GameManager.instance.player.GetComponent<Character>().TransWeaponIndex[2]].GetComponent<Knife>().FireKnife(weaponPrefabs[2]);
+                }
+                else {
+                    GameManager.instance.player.GetComponent<Character>().Weapons[GameManager.instance.player.GetComponent<Character>().TransWeaponIndex[2]].GetComponent<Knife>().FireKnife(evolutionWeaponPrefabs[2]);
+                }
+                break;
+            case 3:     // Axe
+                break;
+            case 4:     // Cross
+                break;
+            case 5:     //KingBible
+                break;
+            case 6:     // FireWand
+                break;
+            case 7:     // Garlic
+                GameManager.instance.player.GetComponent<Character>().Weapons[GameManager.instance.player.GetComponent<Character>().TransWeaponIndex[7]].GetComponent<Gralic>().SpawnGralic(weaponPrefabs[7]);
+                break;
+            case 8:     // SantaWater
+                break;
+            case 9:     // Peachone
+                break;
+            case 10:    // EbonyWings
+                break;
+            case 11:    // Runetracer
+                break;
+            case 12:   // LightningRing
+                break;
+        }
+    }
+    
+}
+</pre>
+</code>
+
+### Weapon
+- 무기 스탯을 리스트화
+<pre>
+<code>
+    private float[] WeaponStats;
+    public float[] weaponTotalStats;//Might,Cooldown,ProjectileSpeed, Duration, Amount,AmountLimit,Piercing,Area,MaxLevel
+</pre>
+</code>
