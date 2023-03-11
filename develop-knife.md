@@ -72,3 +72,4 @@ public class Knife : MonoBehaviour
 </code>
 </pre>
 ## 참고 자료
+- [setParent와 parent의 차이](https://answers.unity.com/questions/1153512/transformparent-vs-transformsetparent.html)
