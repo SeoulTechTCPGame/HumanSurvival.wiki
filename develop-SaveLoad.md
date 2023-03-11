@@ -1,8 +1,8 @@
 # 유저 게임 데이터의 저장과 불러오기를 관리  
   
 #### Json 간략 설명
-Json은"dataName": value 형태로 이루어져있고 문자열은 ""으로 감싸주어야합니다.  
-Json가 지원하는 자료형으로는 number(int, float), string, bool, object, array, null 등이 있습니다.  
+- Json은"dataName": value 형태로 이루어져있고 문자열은 ""으로 감싸주어야합니다.  
+- Json가 지원하는 자료형으로는 number(int, float), string, bool, object, array, null 등이 있습니다.  
 
 TODO: 
   
