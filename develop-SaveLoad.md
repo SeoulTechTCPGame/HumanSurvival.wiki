@@ -3,8 +3,9 @@
 TODO: 
   
 ## 목차  
-- [json, DefaultUserData](#DefaultUserData.json)
+- [json, DefaultUserData](#DefaultUserDatajson)
 - [UserDataManager](#UserDataManager)
+- 
   
   
 
@@ -25,11 +26,22 @@ public class UserData
 }
 ```
 Json에서 사용한 변수의 이름과 같이 이름들을 설정해주어야 뒤에 나올 JsonUtility.FromJson<UserData>(...)으로 파싱이 가능  
-
-
-
-
+  
+  
 ## UserDataManager  
+Awake()에서 싱글톤 패턴 적용, DontDestroyOnLoad적용 , SavePath = Application.persistentDataPath + "/";으로 할당.  
+Start()에서 저장 파일이 있는지 확인, 없으면 위의 DefaultUserData를 불러와 새로 저장 파일 생성, 있다면 기존 파일 불러오기  
 ```cs
+public void SaveData()
+{
+    string data = JsonUtility.ToJson(UserInfo.instance.UserDataSet);
+    File.WriteAllText(SavePath + "UserSaveData.json", data);
+}
 
+public void LoadData()
+{
+    string data = File.ReadAllText(SavePath + "UserSaveData");
+    UserInfo.instance.UserDataSet = JsonUtility.FromJson<UserData>(data);
+}
 ```
+여기서 UserInfo.instance.UserDataSet은 [위의](#DefaultUserDatajson) UserData타입임
