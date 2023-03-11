@@ -81,4 +81,18 @@ void UnlockAccessory(int accessoryIndex)
     UserDataManager.instance.SaveData();
 }
 ```
-배열 안의 수식은 해당 장비의 index로 collection 상에서의 index에 찾아가는 공식임 (순서가 궁금하다면 Script/Menu/CollectionItemInfo.cs 참고)  
+배열 안의 수식은 해당 장비의 index로 collection 상에서의 index에 찾아가는 공식임  
+(순서가 궁금하다면 Script/Menu/CollectionItemInfo.cs 참고)  
+  
+```cs
+bool IsWeaponUnlock(int weaponIndex)
+{
+    return UserDataSet.Collection[(weaponIndex << 1) | 1];
+}
+bool IsAccessoryUnlock(int accessoryIndex)
+{
+    return UserDataSet.Collection[accessoryIndex + jumpAccessory];
+}
+```
+반대로 해당 index의 장비가 해금 되었는지 쉽게 찾을 수 있도록 수식을 적용한 함수를 만들어줌.  
+character나 stage의 해금 유무는 index로 바로 접근해도 되기에 따로 함수를 만들어주지 않음  
