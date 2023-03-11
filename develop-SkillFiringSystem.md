@@ -15,7 +15,7 @@
 1-1. 무기에 관한 세세한 내용을 구현한 스크립트와 모든 무기 공통적인 부분을 "Weapon"에 넣고 이 둘을 무기에 적용
 1-2. 캐릭터에 세세한 내용을 구현한 스크립트와 "Character"에 넣고 이 둘을 캐릭터에 적용
 2. "Weapon"과 "Character"에서 각각의 스탯을 가져와 "SkillFiringSystem"에 적용
-3. 무기를 얻을 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장하도록 (미구현)
+3. 무기를 발사할 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)가 등장하도록 (미구현)
 
 ## 스크립
 ### SkillFiringSystem
@@ -167,6 +167,14 @@ private void Attack()
 * [다른 오브젝트의 함수 가져오기](https://m.blog.naver.com/PostView.naver?isHttpsRedirect=true&blogId=tkvkdlfos12&logNo=221145853186)
 
 # After
+## 준비
+* SkillFiringSystem에 사용할 무기를 순서대로 대입
+## 변화된 점
+* 이론
+  1. "Weapon"과 "Character"에서 각각의 스탯 등은 Gamanager를 통해 접근
+  2. 무기를 발사할 때마다 "SkillFiringSystem"(스크립트가 적용된 빈 오브젝트)에 피리팹이 등장하도록 무기 개별 스크립트에서 해결 [Knife 예시](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-knife)
+  3. SkiilFiringSystem은 poolmanager와 마찬가지로 무기 관련 프리팹을 관리하는 cs
+
 ## 스크립
 ### SkillFiringSystem
 <pre>
