@@ -60,4 +60,25 @@ public void DataReset()
   
 ## UserInfo  
 - #### 역할: 진행중인 게임 데이터(골드, 해금, 업적, 강화 현황 등)을 변수로 가지 해당 정보들의 업데이트와 무기, 악세서리, 캐릭터, 스테이지 등의 해금 유무를 알수 있게 하는 역할을 담당  
-
+Awake()에서 싱글톤 패턴 적용  
+```cs
+void UpdateColldection(int collectionIndex)
+{
+    UserDataSet.Collection[collectionIndex] = true;
+    UserDataManager.instance.SaveData();
+}
+```
+collection, Achievement, Character는 위와 같이 해당 index를 넣어주면 유저 데이터가 바뀌도록 구현함, collection의 경우 무기와 악세서리 index를 넘겨주는 편이 더 쉬운 경우가 있을 거라 생각해서 아래의 함수를 추가해놓음.  
+```cs
+void UnlockWeapon(int weaponIndex)
+{
+    UserDataSet.Collection[(weaponIndex << 1) | 1] = true;
+    UserDataManager.instance.SaveData();
+}
+void UnlockAccessory(int accessoryIndex)
+{
+    UserDataSet.Collection[accessoryIndex + jumpAccessory] = true;
+    UserDataManager.instance.SaveData();
+}
+```
+배열 안의 수식은 해당 장비의 index로 collection 상에서의 index에 찾아가는 공식임 (순서가 궁금하다면 Script/Menu/CollectionItemInfo.cs 참고)  
