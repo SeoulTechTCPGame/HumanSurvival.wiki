@@ -10,6 +10,7 @@ TODO:
 - [json, DefaultUserData](#DefaultUserDatajson)
 - [UserDataManager](#UserDataManager)
 - [UserInfo](#UserInfo)
+- [SystemDataLoad](#SystemDataLoad)
   
   
 
@@ -119,3 +120,38 @@ bool IsAccessoryUnlock(int accessoryIndex)
 ```
 반대로 해당 index의 장비가 해금 되었는지 쉽게 찾을 수 있도록 수식을 적용한 함수를 만들어줌.  
 character나 stage의 해금 유무는 index로 바로 접근해도 되기에 따로 함수를 만들어주지 않음  
+  
+## SystemDataLoad  
+![image](https://user-images.githubusercontent.com/86285421/224472147-bf3c6e73-3785-4ee7-ad7e-c71d39c66023.png)  
+![image](https://user-images.githubusercontent.com/86285421/224472153-8be2fc92-7faf-4274-ba84-f86b55d32bdf.png)  
+```cs
+public void LoadSystemData()
+{
+    string filePath = EditorUtility.OpenFilePanel("Json Explorer", "", "json");
+    bool IsErrorFile;
+    try
+    {
+        IsErrorFile = !UserDataManager.instance.LoadData(filePath);
+    }
+    catch (ArgumentException)
+    {
+        return;
+    }
+
+    WarningPanel.SetActive(false);
+    if (IsErrorFile)
+    {
+        LoadParsingError();
+    }
+    else
+    {
+        SceneManager.LoadScene("MainScreen");
+    }
+}
+```
+MainScreen에서 Option -> data recovery -> System Data Load 클릭시 위의 경고 문구가 뜨고 Load를 누를 시 위의 LoadSystemData 함수가 호출, File Explorer로 연결된다.  
+![image](https://user-images.githubusercontent.com/86285421/224472393-1da9a375-3322-4948-8502-3e87a3525191.png)  
+다음과 같이 탐색 창이 나타난다.  
+위의 코드에서 try catch문은 파일 탐색창을 그냥 닫았을 경우를 처리한다.  
+#### 위의 EditorUtility.OpenFilePanel 사용법)  
+public static string OpenFilePanel(string title, string directory, string extension);  
