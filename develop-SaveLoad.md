@@ -55,7 +55,30 @@ public void DataReset()
     SaveData();
 }
 ```
-여기서 UserInfo.instance.UserDataSet은 [위의](#DefaultUserDatajson) UserData타입임
+여기서 UserInfo.instance.UserDataSet은 [위의](#DefaultUserDatajson) UserData타입임  
+### 외부 게임 데이터 파일 로드
+```cs
+public bool LoadData(string dataPath)
+{
+    string data = File.ReadAllText(dataPath);
+    UserData tempData;
+    try
+    {
+        tempData = JsonUtility.FromJson<UserData>(data);
+    }
+    catch (ArgumentException e)
+    {
+        return false;
+    }
+
+    UserInfo.instance.UserDataSet = tempData;
+    SaveData();
+
+    return true;
+}
+```
+LoadData함수에 인자로 파일의 경로를 넣어줄 경우 해당 파일을 읽어와서 현재 저장 파일에 덮어쓴다.  
+파싱 실패시(잘못된 파일일 경우) false, 성공시 true 반환  
   
   
 ## UserInfo  
