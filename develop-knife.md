@@ -13,6 +13,12 @@
 * ![image](https://user-images.githubusercontent.com/50050003/224474157-54b0866c-4f33-4043-96eb-2ea9a5d125b7.png)
 
 ## 스크립트
+- GameManager
+<pre>
+<code>
+    public int[] killCount = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };   // Whip, MagicWand, Knife, Axe, Cross, KingBible, FireWand, Garlic, SantaWater, Peachone, EbonyWings, Runetracer, LightningRing
+</code>
+</pre>
 - Weapon
 <pre>
 <code>
