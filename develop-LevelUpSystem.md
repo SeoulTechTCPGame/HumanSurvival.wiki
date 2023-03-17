@@ -61,7 +61,7 @@ namespace Enums
 CharacterStats[(int)Enums.Stat.Luck]
 ```
 CharacterStats[(int)Enums.Stat.사용할 스탯] 으로 해당하는 스텟을 가져올 수 있습니다.  
-stat들을 하나하나 변수로 관리하기는 힘들므로 int 배열에 넣어서 관리, 그냥 사용할 경우 index번호랑 스탯을 연결짓기 어려우므로 열거형을 이용하여 string <-> int 형변환 하듯이 사용해주었습니다.  
+stat들을 하나하나 변수로 관리하기는 힘들므로 float 배열에 넣어서 관리, 그냥 사용할 경우 index번호랑 스탯을 연결짓기 어려우므로 열거형을 이용하여 string <-> int 형변환 하듯이 사용해주었습니다.  
 
 
 ## UpdateLuck  
