@@ -7,6 +7,7 @@
 - [Summary](#Summary)
 - [Stat](#Stat)
 - [UpdateLuck](#UpdateLuck)
+- [Exp](#GetExp)
 - [LevelUp](#LevelUp)
 - [RandomPickUp](#RandomPickUp)
 - [ApplyItem](#ApplyItem)
@@ -40,6 +41,12 @@ stat들을 하나하나 변수로 관리하기는 힘들므로 int 배열에 넣
 - 최대치에 도달하지 않았다면 마스터한 장비를 제외한 모든 장비들을 넣어줌  
 
   
+## GetExp
+![image](https://user-images.githubusercontent.com/86285421/225823752-f5365ef1-e587-487b-8e10-7eabdf63e9f7.png)  
+필요 경험치(mMaxExp) = 초기 필요 경험치 + 레벨 * 경험치 증가폭 상수(Constants.DeltaExp)  
+위의 공식을 코드로 구현한 함수  
+
+
 ## LevelUp  
 ![image](https://user-images.githubusercontent.com/86285421/217736529-1b3e8ce4-88b6-405b-adf7-a2b60ee9d3a5.png)  
   
