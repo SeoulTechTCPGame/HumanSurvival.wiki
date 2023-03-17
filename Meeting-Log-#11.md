@@ -3,7 +3,7 @@
 - Merge 여부 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
-
+- GameManager가 각 게임 마다 생성됌.. 해결 방법 토론
 # In Progress
 
 
