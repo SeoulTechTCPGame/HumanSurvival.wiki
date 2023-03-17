@@ -28,8 +28,36 @@
 
 
 ## Stat  
-![image](https://user-images.githubusercontent.com/86285421/215385535-cccb2826-db06-4177-8c56-d6345f321b93.png)  
+ 
 ```cs
+namespace Enums
+{
+    public enum Stat
+    {
+        Might,
+        Armor,
+        MaxHealth,
+        Recovery,
+        Cooldown,
+        Area,
+        ProjectileSpeed,
+        Duration,
+        Amount,
+        MoveSpeed,
+        Magnet,
+        Luck,
+        Growth,
+        Greed,
+        Curse,
+        Revival,
+        Reroll,
+        Skip,
+        Banish,
+        Ommi,
+        Reflection,
+    }
+}
+
 CharacterStats[(int)Enums.Stat.Luck]
 ```
 CharacterStats[(int)Enums.Stat.사용할 스탯] 으로 해당하는 스텟을 가져올 수 있습니다.  
