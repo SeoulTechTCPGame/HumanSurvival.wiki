@@ -1,13 +1,13 @@
 # Assets/Script/Enums.cs 에 관한 내용입니다.  
-reflection 스탯은 
+reflection 스탯은 악세서리 중 Armor(갑옷)에 의해 생기는 반사 데미지를 처리하기 위해 만든 스탯입니다. 
   
   
 ## 목차 
-[Stat](#Stat)
-[WeaponStat](#WeaponStat)
-[AccessoryStat](#AccessoryStat)
-[Weapon](#Weapon)
-[Accessory](#Accessory)
+- [Stat](#Stat)  
+- [WeaponStat](#WeaponStat)  
+- [AccessoryStat](#AccessoryStat)  
+- [Weapon](#Weapon)  
+- [Accessory](#Accessory)  
 
 ## Stat  
 Assets/Script/Player/Character.cs의 CharacterStats[] 배열에 인덱스로 사용
