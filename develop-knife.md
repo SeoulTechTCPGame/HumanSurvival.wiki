@@ -32,7 +32,7 @@
     }
 </code>
 </pre>
--EqupitmentData
+- EqupitmentData
 <pre>
 <code>
 ...
@@ -48,7 +48,7 @@
 ...
 </code>
 </pre>
--Weapon
+- Weapon
 <pre>
 <code>
     private bool mEvolution = false;
