@@ -67,7 +67,7 @@
 ...
 </code>
 </pre>
--SkillfiringSystrem
+- SkillfiringSystrem
 <pre>
 <code>
 ...
@@ -81,7 +81,7 @@
 ...
 </code>
 </pre>
--PlayerMovement
+- PlayerMovement
 <pre>
 <code>
     Vector2 preMovement; //이전 이동 방향 벡터 가져오기
