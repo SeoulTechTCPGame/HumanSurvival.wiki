@@ -31,6 +31,8 @@
 - [develop-GameOver](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-GameOver)
 - [develop-Player Health](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Player-Health)  
 - [develop-Character Select](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Character-Select)
+- [develop-Character Base Stat](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Character-Stat-Base)
+
 # [유혁진](https://github.com/yhj0329)
 - [develop-MainCollection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
 - [develop-MainAchievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainAchievements)
@@ -45,3 +47,5 @@
 # [양수민](https://github.com/ryubat)
 
 # [안병헌](https://github.com/rapa1130)
+
+***
