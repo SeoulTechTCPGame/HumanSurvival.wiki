@@ -48,13 +48,13 @@
   - 다음 회의 때 EnemySpawner, EnemyData 그 외에 코드 개선 완료
   - 캐릭터와 애니메이션 오브젝트 정리
 
+## 참고 자료
+- [전처리](https://coderzero.tistory.com/entry/%EC%9C%A0%EB%8B%88%ED%8B%B0-C-%EA%B0%95%EC%A2%8C-16-%EC%A0%84%EC%B2%98%EB%A6%AC%EA%B8%B0-%EC%A7%80%EC%8B%9C%EC%96%B4Preprocessor-Directive)
+- [머지 오류](https://velog.io/@ooooorobo/SourceTree%EC%97%90%EC%84%9C-Unity-%EC%94%AC-%ED%94%84%EB%A6%AC%ED%8C%B9-%EB%B3%91%ED%95%A9%EC%9D%84-%EC%9C%84%ED%95%9C-UnityYAMLMerge-%EC%84%A4%EC%A0%95)
+- Import한 파일 삭제 시 적용한 프리팹이나 GUI의 매핑이 사라지니 복사 붙여 놓기로 따로 관리\
+
 # Participants
 * [seong0929](https://github.com/seong0929)
 * [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
 * [yhj0329](https://github.com/yhj0329)
 * [pianoop](https://github.com/pianoop)
-
-## 참고 자료
-- [전처리](https://coderzero.tistory.com/entry/%EC%9C%A0%EB%8B%88%ED%8B%B0-C-%EA%B0%95%EC%A2%8C-16-%EC%A0%84%EC%B2%98%EB%A6%AC%EA%B8%B0-%EC%A7%80%EC%8B%9C%EC%96%B4Preprocessor-Directive)
-- [머지 오류](https://velog.io/@ooooorobo/SourceTree%EC%97%90%EC%84%9C-Unity-%EC%94%AC-%ED%94%84%EB%A6%AC%ED%8C%B9-%EB%B3%91%ED%95%A9%EC%9D%84-%EC%9C%84%ED%95%9C-UnityYAMLMerge-%EC%84%A4%EC%A0%95)
-- Import한 파일 삭제 시 적용한 프리팹이나 GUI의 매핑이 사라지니 복사 붙여 놓기로 따로 관리
