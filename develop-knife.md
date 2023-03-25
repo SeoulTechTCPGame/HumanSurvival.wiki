@@ -72,11 +72,13 @@
 <code>
 ...
             case 2:     // Knife
-                if (!weapon.isEvoluction()) {
-                    GameManager.instance.player.GetComponent<Character>().Weapons[GameManager.instance.player.GetComponent<Character>().TransWeaponIndex[2]].GetComponent<Knife>().FireKnife(weaponPrefabs[2]);
+                if (!weapon.isEvoluction())
+                {
+                    weapon.GetComponent<Knife>().FireKnife(weaponPrefabs[2]);
                 }
-                else {
-                    GameManager.instance.player.GetComponent<Character>().Weapons[GameManager.instance.player.GetComponent<Character>().TransWeaponIndex[2]].GetComponent<Knife>().FireKnife(evolutionWeaponPrefabs[2]);
+                else
+                {
+                    weapon.GetComponent<Knife>().FireKnife(evolutionWeaponPrefabs[2]);
                 }
 ...
 </code>
