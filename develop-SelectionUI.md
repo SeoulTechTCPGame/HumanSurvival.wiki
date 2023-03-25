@@ -1,6 +1,6 @@
 # 목차
-- [#Before]
-- [#After]
+- [변경 전](#Before)
+- [변경 이후](#After)
 
 # Before
 # 준비
