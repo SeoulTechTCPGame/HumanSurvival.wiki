@@ -9,6 +9,22 @@
   - ![image](https://user-images.githubusercontent.com/50050003/227714411-c9f58bcb-4f11-4512-927f-6962d98841e4.png)
 
 ## 스크립트
+- SkillfiringSystem.cs
+<pre>
+<code>
+...
+            case 1:     // MagicWand
+                if (!weapon.isEvoluction())
+                {
+                    weapon.GetComponent<MagicWand>().FireMagicWand(weaponPrefabs[1]);
+                }
+                else
+                {
+                    weapon.GetComponent<MagicWand>().FireMagicWand(evolutionWeaponPrefabs[1]);
+                }
+...
+</code>
+</pre>
 - MagicWand.cs
 <pre>
 <code>
