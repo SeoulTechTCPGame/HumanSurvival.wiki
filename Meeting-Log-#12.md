@@ -65,4 +65,4 @@ Parent Object에서 접근하여 Child Object의 정보들을 가져오는 구�
 * [rapa1130](https://github.com/rapa1130)
 
 # Date
- 2023.3.24
+ 2023.3.24, 안병헌
