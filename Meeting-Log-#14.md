@@ -17,6 +17,7 @@
 * [yhj0329](https://github.com/yhj0329)
 * [az0t0](https://github.com/az0t0)
 * [rapa1130](https://github.com/rapa1130)
+* [ryubat](https://github.com/ryubat)
 
 # Date
 2023.4.21
