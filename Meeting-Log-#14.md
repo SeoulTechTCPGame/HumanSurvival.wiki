@@ -2,6 +2,7 @@
 - 각자 개발 및 기획 현황 확인
 - Issue 및 Discussions 검토
 - 기획팀의 테스트를 위한 치트키
+- wiki와 타임라인 최신화
 
 # In Progress
 
