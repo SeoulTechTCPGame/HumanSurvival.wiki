@@ -1,4 +1,5 @@
-# 메인화면 옵션 만드는 과정
+# 이전
+## 메인화면 옵션 만드는 과정
 ### 준비
 * canvas
 * Panel
@@ -90,3 +91,117 @@ public void ClickBackButton()
 * https://you-rang.tistory.com/463
 * https://www.youtube.com/watch?v=4Zj4sf7FgPo&ab_channel=JayceLee
 * https://notyu.tistory.com/50
+# 이후
+## 스크립트
+- OptionManager
+<pre>
+<code>
+public class OptionManager : MonoBehaviour
+{
+    public GameObject DefaultPanel; //OptionBackground
+    public GameObject FirstPanel;   //OptionMenu_1Page
+    public GameObject SecondPanel;  //OptionMenu_2Page
+    public GameObject ThirdPanel;   //DataRecovery
+    public GameObject DataRecovery;
+    public GameObject WarningPanel;
+    public GameObject ParsingErrorPanel;
+    public TMP_Text buttonText; //DataRecovery텍스트
+    public TMP_Text moneyText;
+    //Panel초기화
+    private void Awake()
+    {
+        SetMoneyText();
+        DefaultPanel.SetActive(true);
+        FirstPanel.SetActive(true);
+        SecondPanel.SetActive(false);
+        ThirdPanel.SetActive(false);
+        WarningPanel.SetActive(false);
+        ParsingErrorPanel.SetActive(false);
+    }
+
+    void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Escape)){
+            SceneManager.LoadScene("MainScreen");
+        }
+    }
+
+    //뒤로가기 버튼
+    public void ClickBackButton()
+    {
+        if (FirstPanel.activeSelf == true)
+        {
+            SceneManager.LoadScene("MainScreen");
+        }
+        else if (SecondPanel.activeSelf == true)
+        {
+            SecondPanel.SetActive(false);
+            FirstPanel.SetActive(true);
+            DataRecovery.SetActive(true);
+        }
+        else
+        {
+            buttonText.text = "data\nrecovery";
+            ThirdPanel.SetActive(false);
+            FirstPanel.SetActive(true);
+        }
+    }
+    
+    void SetMoneyText()
+    {
+        moneyText.text = UserInfo.instance.UserDataSet.Gold.ToString();
+    }
+    public void LoadSystemData()
+    {
+        string filePath = EditorUtility.OpenFilePanel("Json Explorer", "", "json");
+        bool IsErrorFile;
+        try
+        {
+            IsErrorFile = !UserDataManager.instance.LoadData(filePath);
+        }
+        catch (ArgumentException)
+        {
+            return;
+        }
+
+        WarningPanel.SetActive(false);
+        if (IsErrorFile)
+        {
+            LoadParsingError();
+        }
+        else
+        {
+            SceneManager.LoadScene("MainScreen");
+        }
+    }
+    public void LoadWarning()
+    {
+        WarningPanel.SetActive(true);
+    }
+    public void NoOnWarning()
+    {
+        WarningPanel.SetActive(false);
+    }
+    public void LoadParsingError()
+    {
+        ParsingErrorPanel.SetActive(true);
+    }
+    public void YesOnParsingError()
+    {
+        ParsingErrorPanel.SetActive(false);
+    }
+}
+</code>
+</pre>
+- ScreenRatio
+<pre>
+<code>
+public class ScreenRatio : MonoBehaviour
+{
+    public void ToggleFullScreen()
+    {
+        Screen.fullScreen = !Screen.fullScreen;
+    }
+}
+</code>
+</pre>
