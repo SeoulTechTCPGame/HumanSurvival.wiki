@@ -3,6 +3,7 @@
 - Issue 및 Discussions 검토
 - 기획팀의 테스트를 위한 치트키
 - wiki와 타임라인 최신화
+- Home wiki 이용 용도
 
 # In Progress
 
