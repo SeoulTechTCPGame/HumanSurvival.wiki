@@ -1,4 +1,4 @@
-## Content
+# Content
 * 파일 정리
 * 리펙토링 및 알고리즘 개선
 
@@ -14,6 +14,10 @@
 
 - 유혁진 - 오성혁
   - Quit.cs를 MoveScene으로 이동
+
+#ToDo
+- 유혁진: 캐릭터 체력 스텟 체력바에 적용하기, Collection, Achievement json파일 사용하기, 몬스터 넉백하기
+- 박지훈:
 
 ***
 # Participants
