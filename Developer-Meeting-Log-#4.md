@@ -9,7 +9,8 @@
 - Sprite\UI, GUI의 역할 관련하여 상의
 - Assets\Sprite\Object 폴더 관련 권고!
 - 한글 영어 혼용 -> 한글 우선
-- 유혀진 - 오성혁
+- Stage, Character select cs 한글화
+- 유혁진 - 오성혁
 
 ***
 # Participants
