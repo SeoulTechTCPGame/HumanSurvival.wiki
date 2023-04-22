@@ -3,15 +3,17 @@
 * 리펙토링 및 알고리즘 개선
 
 # In Progress
-- Assets\Scenes\InGame\UI 내의 HUD.cs와 HUDUI.cs가 동일  
-- Quit.cs를 MoveScene으로 이동  
+- Assets\Scenes\InGame\UI 내의 HUD.cs와 HUDUI.cs가 동일    
 - Assets\Scenes\InGame의 IDamageable.cs, ICollectible.cs 가 위치해야 할 폴더 상의
 - Sprite\UI, GUI의 역할 관련하여 상의
 - Assets\Sprite\Object 폴더 관련 권고!
+
 - 한글 영어 혼용 -> 한글 우선
-- Stage, Character select cs 한글화
-- 캐릭터 이름 한글화
+  - Stage, Character select cs 한글화
+  - 캐릭터 이름 한글화
+
 - 유혁진 - 오성혁
+  - Quit.cs를 MoveScene으로 이동
 
 ***
 # Participants
@@ -21,4 +23,4 @@
 * [pianoop](https://github.com/pianoop)
 
 # Date
-2023.4.17
+2023.4.22
