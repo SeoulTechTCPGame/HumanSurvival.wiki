@@ -7,6 +7,7 @@ Assets\Scenes\InGame\UI 내의 HUD.cs와 HUDUI.cs가 동일
 Quit.cs를 MoveScene으로 이동  
 Assets\Scenes\InGame의 IDamageable.cs, ICollectible.cs 가 위치해야 할 폴더 상의
 Sprite\UI, GUI의 역할 관련하여 상의
+Assets\Sprite\Object 폴더 관련 권고!
 
 ***
 # Participants
