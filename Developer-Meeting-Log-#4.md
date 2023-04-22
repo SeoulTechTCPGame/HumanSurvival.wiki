@@ -18,6 +18,7 @@
 #ToDo
 - 유혁진: 캐릭터 체력 스텟 체력바에 적용하기, Collection, Achievement json파일 사용하기, 몬스터 넉백하기
 - 박지훈:
+- 전영주: 브랜치 삭제
 
 ***
 # Participants
