@@ -15,7 +15,7 @@
 - 유혁진 - 오성혁
   - Quit.cs를 MoveScene으로 이동
 
-#ToDo
+# ToDo
 - 유혁진: 캐릭터 체력 스텟 체력바에 적용하기, Collection, Achievement json파일 사용하기, 몬스터 넉백하기
 - 박지훈: 비둘기 완성, 장신구 sprite 적용, 게임 종료시 업적 처리 되도록(json 포함), 악세서리, 무기 levelup선택지에서 설명 연결하기(무기 설명은 아직)
 - 전영주: 브랜치 삭제
