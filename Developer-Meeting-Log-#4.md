@@ -10,6 +10,7 @@
 - Assets\Sprite\Object 폴더 관련 권고!
 - 한글 영어 혼용 -> 한글 우선
 - Stage, Character select cs 한글화
+- 캐릭터 이름 한글화
 - 유혁진 - 오성혁
 
 ***
