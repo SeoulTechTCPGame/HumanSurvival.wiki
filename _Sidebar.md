@@ -1,5 +1,5 @@
 # :house: [Home](https://github.com/SUST22Unity/HumanSurvival/wiki)
 ## :office: [회의록](https://github.com/SUST22Unity/HumanSurvival/wiki#meeting-log)
-## :floppy_disk: [기획](https://github.com/SUST22Unity/HumanSurvival/wiki/%EA%B8%B0%ED%9A%8D)
+## :floppy_disk: [기획](https://github.com/SUST22Unity/HumanSurvival/wiki#design)
 ## :octocat: [멤버 활동](https://github.com/SUST22Unity/HumanSurvival/wiki/%ED%99%9C%EB%8F%99-%EB%AC%B8%EC%84%9C)
 ## :clipboard: [레퍼런스](https://github.com/SUST22Unity/HumanSurvival/wiki/Reference)
