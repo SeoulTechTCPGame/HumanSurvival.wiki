@@ -9,15 +9,19 @@
 
 # In Progress
 - 디스커션: 옵션에 관한 질문
+  - Joystick Display: 조이스틱 미사용하므로 불필요한 요소
+  - Show Damage, Visual Effects(VFX): 최적화 문제
+  - Hide Stage Progress, Performance, Classic Sound Effect: 추후 이슈로 설명할 예정
+  - 메인화면의 옵션과 인게임의 옵션에 있는 사운드 동일하게 움직임
 - Home wiki는 링크로 사용
 - 개발자 회의에서 불필요한 브랜치 제거
+
 ## 개발
 - 박지훈: 비둘기 모션
 - 오성혁: 옵션 전체화면
 ## 기획
 - 이상욱: 스테이지 2 진행 중
 - 안병헌: 사운드 진행 중
-
 
 # To Do
 ## 개발팀
