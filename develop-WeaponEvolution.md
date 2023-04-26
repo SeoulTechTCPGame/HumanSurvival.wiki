@@ -3,7 +3,8 @@
   
 ## 목차
 - [무기, 악세서리 보유 여부를 반환하는 함수](#HasWeapon)  
-- [진화 조건 확인 - 무기](#evolution)
+- [진화 조건 확인 - 무기](#Weapon.evolution)
+- [진화 조건 확인 - 악세서리](#Accessory.evolution)
 - [무기별 진화시 해야하는 처리](#evolutionProcess)
   
 ## HasWeapon
@@ -19,8 +20,8 @@ public bool HasAcc(int accIndex)
 }
 ```  
   
-## evolution
-Weapon.cs 내에 구현  
+## Weapon.evolution
+Weapon.cs 내에 구현, Weapon.Upgrade()의 마지막 줄에서 호출됨  
 ```C#
 private void evolution()
 {
@@ -35,7 +36,7 @@ private void evolution()
         bEvolution = true;
 
     if (bEvolution)
-        evolutionProcess();
+        EvolutionProcess();
 }
 
 private void evolutionException(EquipmentManagementSystem equipManageSys)     // 진화에 필요한 짝이 악세서리가 아닌 무기인 경우(예시 - 비둘기, 흑비둘기)
@@ -46,10 +47,32 @@ private void evolutionException(EquipmentManagementSystem equipManageSys)     //
 }
 ```  
   
+## Accessory.evolution
+Accessory.cs 내에 구현, Accessory.Upgrade()의 마지막 줄에서 호출 됨  
+```C#
+private void evolution()
+{
+    if (AccessoryLevel != 1) // 해당 악세서리를 처음 획득했을 때만 진입
+        return;
+
+    var equipManageSys = GameManager.instance.equipManageSys;
+    int evoPairWeaponIndex = EquipmentData.EvoAccNeedWeaponIndex[AccessoryIndex];
+    if (equipManageSys.HasWeapon(evoPairWeaponIndex))
+    {
+        var pairWeapon = equipManageSys.Weapons[equipManageSys.TransWeaponIndex[evoPairWeaponIndex]];
+        if(pairWeapon.IsMaster())
+        {
+            pairWeapon.bEvolution = true;
+            pairWeapon.EvolutionProcess();
+        }
+    }
+}
+```
+
 ## evolutionProcess
 Weapon.cs 내에 구현  
 ```C#
-private void evolutionProcess()
+public void EvolutionProcess()
 {
     switch (WeaponIndex)
     {
