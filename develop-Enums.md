@@ -10,7 +10,7 @@ reflection 스탯은 악세서리 중 Armor(갑옷)에 의해 생기는 반사 �
 - [Accessory](#Accessory)  
 
 ## Stat  
-Assets/Script/Player/Character.cs의 CharacterStats[] 배열에 인덱스로 사용
+Assets/Script/Player/Character.cs의 CharacterStats[] 배열에 인덱스로 사용  
 Might: 0, 공격력  
 Armor: 1, 방어력  
 MaxHealth: 2, 최대 체력  
