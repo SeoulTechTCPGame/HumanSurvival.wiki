@@ -1,4 +1,5 @@
 # 악세서리 sprite와 stat sprite 매칭 
+Wiki Home의 Develop으로 옮기는 게 나을지?  
 #### accessoryIndex. (이미지) 악세서리 이름 - 스텟 이름: 설명  
   
 
