@@ -36,6 +36,8 @@
 - [develop-Character Select](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Character-Select)
 - [develop-Character Base Stat](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Character-Stat-Base)
 - [develop-HUD](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-HUD-UI)   
+- [develop-Stage progess Event](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Game-Progress-Event)
+
 
 # [유혁진](https://github.com/yhj0329)
 - [develop-MainCollection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainCollection)
