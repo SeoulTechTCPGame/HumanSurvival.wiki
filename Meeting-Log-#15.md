@@ -30,6 +30,7 @@
 * [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
 * [yhj0329](https://github.com/yhj0329)
 * [az0t0](https://github.com/az0t0)
+* [rapa1130](https://github.com/rapa1130)
 
 # Date
 2023.4.28, 양수민
