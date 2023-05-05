@@ -9,6 +9,7 @@
 |![image](https://user-images.githubusercontent.com/50050003/236433014-a46cb4c9-9f80-4926-9492-429284f5ff98.png)|![image](https://user-images.githubusercontent.com/50050003/236433035-8da0797d-9bf9-4f8a-bc31-81c910761cd9.png)|![image](https://user-images.githubusercontent.com/50050003/236433590-e0ad4be0-62b8-44ed-97cc-7bca693d0cde.png)|
 
 # In Progress
+- 노션 타임 라인 업데이트
 - 아이콘 3번 베이스, 글씨체만 바꾸기
 ## 개발팀
 - 오성혁: 사운드 설정 작업중
