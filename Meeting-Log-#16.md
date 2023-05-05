@@ -8,12 +8,22 @@
 |---|---|---|
 |![image](https://user-images.githubusercontent.com/50050003/236433014-a46cb4c9-9f80-4926-9492-429284f5ff98.png)|![image](https://user-images.githubusercontent.com/50050003/236433035-8da0797d-9bf9-4f8a-bc31-81c910761cd9.png)|![image](https://user-images.githubusercontent.com/50050003/236433590-e0ad4be0-62b8-44ed-97cc-7bca693d0cde.png)|
 
-
 # In Progress
-
+- 아이콘 3번 베이스, 글씨체만 바꾸기
+## 개발팀
+- 오성혁: 사운드 설정 작업중
+- 박지훈: 비둘기 오류 수정
+- 양수민: 아이콘 컨펌
+## 기획팀
+- 안병헌: 사운드 에셋 선정, 채찍 임펙트
 
 # To Do
-
+## 개발팀
+- 오성혁: 채찍 및 사운드 설정
+- 박지훈: 보물상자
+## 기획팀
+- 양수민: 아이콘 컨펌 받은 대로 수정
+- 치팅 시트
 
 ***
 # Participants
