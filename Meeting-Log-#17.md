@@ -2,6 +2,7 @@
 - 각자 개발 및 기획 현황 확인
 - Issue 및 Discussions 검토
 - todo 가져가기
+- 학기 말 이슈로 인한 느린 개발
 
 # In Progress
 
