@@ -6,7 +6,9 @@ reflection 스탯은 악세서리 중 Armor(갑옷)에 의해 생기는 반사 �
 - [Stat](#Stat)  
 - [WeaponStat](#WeaponStat)  
 - [AccessoryStat](#AccessoryStat)  
+- [(예전)Weapon](#PreWeapon)  
 - [Weapon](#Weapon)  
+- [(예전)Accessory](#PreAccessory)  
 - [Accessory](#Accessory)  
 
 ## Stat  
@@ -67,7 +69,7 @@ Banish: 18, 버리기
 Ommi: 19, 전능  
 ReflectionPer: 20, 반사율  
 
-## Weapon
+## PreWeapon
 Whip: 0, 채찍  
 MagicWand: 1, 마법 지팡이  
 Knife: 2, 단검  
@@ -82,7 +84,19 @@ EbonyWings: 10, 검은 비둘기
 Runetracer: 11, 룬 트레이서  
 LightningRing: 12, 번개 반지  
   
-## Accessory
+## Weapon
+Whip: 0, 채찍  
+MagicWand: 1, 마법 지팡이  
+Knife: 2, 단검  
+Cross: 3, 십자가  
+KingBible: 4, 성경  
+FireWand: 5, 불의 지팡이  
+Garlic: 6, 마늘  
+Peachone: 7, 하얀 비둘기  
+EbonyWings: 8, 검은 비둘기  
+LightningRing: 9, 번개 반지  
+  
+## PreAccessory
 Spinach: 0, 시금치  
 Armor: 1, 갑옷  
 HollowHeart: 2, 검은 심장  
@@ -104,3 +118,21 @@ GoldRing: 17, 금 반지
 MetaglioLeft: 18, 좌 메탈리오  
 MetaglioRight: 19, 우 메탈리오  
 TorronaBox: 20, 토로나의 상자   
+  
+## Accessory
+Spinach: 0, 시금치  
+Armor: 1, 갑옷  
+HollowHeart: 2, 검은 심장  
+Pummarola: 3, 붉은 심장  
+EmptyTome: 4, 빈 책  
+Candelabrador: 5, 촛대   
+Bracer: 6, 팔 보호대  
+Spellbinder: 7, 주문 속박기  
+Duplicator: 8, 복제 반지  
+Wings: 9, 날개  
+Attractorb: 10, 매혹구  
+Clover: 11, 클로버  
+Crown: 12, 왕관  
+StoneMask: 13, 돌가면  
+Skull: 14, 미치광이의 두개골  
+
