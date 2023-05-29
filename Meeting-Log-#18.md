@@ -2,6 +2,7 @@
 - 각자 개발 및 기획 현황 확인
 - Issue 및 Discussions 검토
 - todo 가져가기
+- 이슈 정리
 
 # In Progress
 
