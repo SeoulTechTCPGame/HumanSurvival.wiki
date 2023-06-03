@@ -6,8 +6,16 @@
 - 추가 개발자 회의
 
 # In Progress
+- 혁진: 마늘 진화형, 코드 리팩토링 마무리
+- 영주: 보물상자 드롭, 꽃 벽 prefab 구현
+- 성혁: 옵션 사운드 조절, 사운드 플레이 구현
+- 지훈: 업적 저장, 보물상자 획득 구현
 
 # To Do
+- 기획: 
+  - 이슈 정리=>레포 root 권한 부여
+  - santa water 무기 todo 필요
+- 개발자 회의: 매주 ??, 전체 회의: 금요일 7시
 
 ***
 # Participants
@@ -16,8 +24,7 @@
 * [pianoop](https://github.com/pianoop)
 * [yhj0329](https://github.com/yhj0329)
 * [rapa1130](https://github.com/rapa1130)
-* [ryubat](https://github.com/ryubat)
-* [az0t0](https://github.com/az0t0)
+
 
 # Date
-2023.6.3
+2023.6.3 , 전영주
