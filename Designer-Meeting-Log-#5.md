@@ -1,6 +1,7 @@
 # Content
 * 이슈 정리
 * 리펙토링 및 알고리즘 개선
+* 사운드 논의
 
 # In Progress
 
