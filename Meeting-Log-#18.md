@@ -3,6 +3,7 @@
 - Issue 및 Discussions 검토
 - todo 가져가기
 - 이슈 정리
+- 추가 개발자 회의
 
 # In Progress
 
