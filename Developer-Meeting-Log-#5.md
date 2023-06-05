@@ -1,0 +1,21 @@
+# Content
+- 리펙토링 및 알고리즘 개선
+- 명명법 지키지 못 한 변수, 클래스, 메서드 등 수정
+- 오디오 소스 추가하기
+- 오성혁 & 박지훈: weapon 클래스 추상화
+
+# In Progress
+
+
+# ToDo
+
+
+***
+# Participants
+* [seong0929](https://github.com/seong0929)
+* [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
+* [yhj0329](https://github.com/yhj0329)
+* [pianoop](https://github.com/pianoop)
+
+# Date
+2023.6.10, 오성혁
