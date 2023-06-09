@@ -1,3 +1,4 @@
+# 리팩토링 이전
 ## 로직
 1. 적 sprite 준비. [에셋 스토어](https://assetstore.unity.com/packages/2d/undead-survivor-assets-pack-238068)
 1-1. 추가로 박쥐 sprite를 만들었습니다. 
@@ -110,3 +111,8 @@ public void Init(SpawnData data)  //각각의 몬스터 데이터 설정 함수
             timer = 0;
         }
 ```
+# 리팩토링 이후
+- 몬스터 중 꽃 벽은 랜덤한 위치가 아닌 주인공 위치에서 리스폰=> switch 조건문으로 구분
+```cs
+[EnemySpawner.cs]
+``` 
