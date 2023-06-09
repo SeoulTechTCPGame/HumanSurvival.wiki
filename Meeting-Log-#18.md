@@ -14,7 +14,7 @@
 # To Do
 - 기획: 
   - 이슈 정리=>레포 root 권한 부여
-  - santa water 무기 todo 필요
+  - santa water 무기 구현 여부에 대한 피드백(Alchemist//Clerici의 시작 무기)
 - 개발자 회의: 토요일 TCP방, 전체 회의: 금요일 7시
 
 ***
