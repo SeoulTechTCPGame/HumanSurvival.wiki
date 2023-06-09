@@ -61,8 +61,6 @@
             position.y = UnityEngine.Random.Range(-spawnArea.y, spawnArea.y);
             position.x = spawnArea.x * f;
         }
-
-
         position.z = 0;
         return position;
     }
@@ -113,6 +111,8 @@ public void Init(SpawnData data)  //각각의 몬스터 데이터 설정 함수
 ```
 # 리팩토링 이후
 - 몬스터 중 꽃 벽은 랜덤한 위치가 아닌 주인공 위치에서 리스폰=> switch 조건문으로 구분
+- stage Manager로 몬스터 스폰 시간과 스폰할 몬스터 종류, 레벨 등 관리
+- 
 ```cs
 [EnemySpawner.cs]
 public void SpawnEnemy(EnemyScriptableObject enemyToSpawn)
@@ -127,7 +127,6 @@ public void SpawnEnemy(EnemyScriptableObject enemyToSpawn)
         {
             position= GenerateRandomPos();
             position += player.transform.position;
-
         }
 
         GameObject newEnemy= GameManager.instance.pool.Get("enemy",enemyToSpawn.SpriteType);
@@ -145,5 +144,4 @@ public void SpawnEnemy(EnemyScriptableObject enemyToSpawn)
                 break;
         }
     }
-
 ``` 
