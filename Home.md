@@ -59,3 +59,4 @@ Welcome to the HumanSurvival wiki!
 * [Unity](https://github.com/SUST22Unity/HumanSurvival/wiki/Unity)
 * [Merge](https://velog.io/@ooooorobo/SourceTree에서-Unity-씬-프리팹-병합을-위한-UnityYAMLMerge-설정)
 * [참고영상](https://github.com/SUST22Unity/HumanSurvival/discussions/68)
+* [C# 코딩 표준](https://docs.popekim.com/ko/coding-standards/csharp)
