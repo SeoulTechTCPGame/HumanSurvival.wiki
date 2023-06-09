@@ -115,4 +115,35 @@ public void Init(SpawnData data)  //각각의 몬스터 데이터 설정 함수
 - 몬스터 중 꽃 벽은 랜덤한 위치가 아닌 주인공 위치에서 리스폰=> switch 조건문으로 구분
 ```cs
 [EnemySpawner.cs]
+public void SpawnEnemy(EnemyScriptableObject enemyToSpawn)
+    {
+        Vector3 position;
+        //player의 위치 값에 랜덤 pos를 더해 스폰 지점 설정
+        if (enemyToSpawn.SpriteType == 5)//flower wall
+        {
+            position = player.transform.position;
+        }
+        else
+        {
+            position= GenerateRandomPos();
+            position += player.transform.position;
+
+        }
+
+        GameObject newEnemy= GameManager.instance.pool.Get("enemy",enemyToSpawn.SpriteType);
+        newEnemy.transform.position = position;
+        newEnemy.transform.parent = transform;
+        switch (enemyToSpawn.SpriteType)
+        {
+            // 꽃벽과 박쥐 떼는 Empty object의 하위에 몬스터 프리펩을 넣어놨기 때문에 child의 components 호출
+            case 4:
+            case 5:
+                newEnemy.GetComponentsInChildren<Enemy>()[0].InitEnemy(enemyToSpawn);
+                break;
+            default:
+                newEnemy.GetComponent<Enemy>().InitEnemy(enemyToSpawn);
+                break;
+        }
+    }
+
 ``` 
