@@ -2,6 +2,7 @@
 - 각자 개발 및 기획 현황 확인
 - Issue 및 Discussions 검토
 - todo 가져가기
+- [마일스톤 검토](https://github.com/SUST22Unity/HumanSurvival/milestones)
 
 # In Progress
 
