@@ -7,7 +7,7 @@
 
 # In Progress
 - 오성혁: 로딩씬 생성
-- 박지훈: Weapon.cs를 추상화
+- 박지훈: [Weapon.cs를 추상화](https://github.com/SUST22Unity/HumanSurvival/wiki/hotfix-WeaponAbstraction)
 - 전영주 & 유혁진: 리펙토링
 - wiki 업데이트
 
