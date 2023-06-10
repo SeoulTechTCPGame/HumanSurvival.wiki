@@ -1,6 +1,6 @@
 # Weapon class를 각 무기에 상속 시킬 수 있게 리펙토링 함  
-새로 만들 무기에 다음 주의사항들을 적용해주시면 됩니다.
-**무기 prefab에는 각 무기.cs만 담아주시면 됩니다. (inspector창에서 weapon.cs와 무기.cs를 같이 add component했던 과거와 달라짐)
+새로 만들 무기에 다음 주의사항들을 적용해주시면 됩니다.  
+**무기 prefab에는 각 무기.cs만 담아주시면 됩니다. (inspector창에서 weapon.cs와 무기.cs를 같이 add component했던 과거와 달라짐)**
 
 ## 주의사항
 1. 무기 script 작성시 Weapon 상속  
@@ -61,4 +61,19 @@ private void OnTriggerEnter2D(Collider2D col)  // knife.cs 예시
         touch++;
     }
 }
-```
+```  
+
+## 추가 사항
+Weapon.cs 내에서
+```C#
+public bool IsMaster()
+{
+    return WeaponLevel == WeaponMaxLevel;
+}
+public bool IsEvoluction()
+{
+    return bEvolution;
+}
+```  
+IsMaster(): 해당 무기가 최대 레벨에 도달했는지 T/F 반환
+IsEvolution(): 해당 무기가 진화가 되었는지 T/F 반환  
