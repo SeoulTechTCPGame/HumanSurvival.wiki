@@ -33,9 +33,7 @@ Welcome to the HumanSurvival wiki!
 * [Meeting Log #4](https://github.com/SUST22Unity/HumanSurvival/wiki/Developer-Meeting-Log-%234)
 * [Meeting Log #5](https://github.com/SUST22Unity/HumanSurvival/wiki/Developer-Meeting-Log-%235)
 * [Meeting Log #6](https://github.com/SUST22Unity/HumanSurvival/wiki/Developer-Meeting-Log-%236)
-
-## Design
-
+* [Meeting Log #7](https://github.com/SUST22Unity/HumanSurvival/wiki/Developer-Meeting-Log-%237)
 
 ## Develop
 * [무기](https://github.com/SUST22Unity/HumanSurvival/wiki/Document:-%EB%AC%B4%EA%B8%B0)
