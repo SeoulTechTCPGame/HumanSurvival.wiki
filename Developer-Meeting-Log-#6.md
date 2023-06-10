@@ -12,7 +12,9 @@
 - wiki 업데이트
 
 # ToDo
-
+- 유혁진: 성서
+- 다음 개발자 회의 때 리펙토링 이어서 하기(InGame, Result, Common)
+- 오디오 소스 추가
 
 ***
 # Participants
