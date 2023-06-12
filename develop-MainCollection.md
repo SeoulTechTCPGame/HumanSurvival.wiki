@@ -1,6 +1,7 @@
 # 메인화면 Colltection
 
 ## 준비
+* [Script](#Script)
 * [BackGround](#BackGround)
 * ~~[ID](#ID)~~ : 회의를 통해 삭제 결정
 * [Collection](#Collection)
@@ -8,11 +9,152 @@
 * [Explain](#Explain)
 * [ButtonBack](#ButtonBack)
 * [Money](#Money)
-* [Script](#Script)
 * [폰트](#폰트)
 
 ## 완성본
 <img src="https://user-images.githubusercontent.com/102153681/217698720-be46f877-8f8d-42df-9135-e54108433c33.png"  width="900">
+
+## Script
+
+#### CollectionItemInfo
+- [item](#Item)에서 마우스를 올리면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems; // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
+
+using System;
+using TMPro;
+
+public class CollectionItemInfo : MonoBehaviour, IPointerEnterHandler // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
+{
+    public int weapon; // 아래 switch문에 모든 Collection정보를 넣어놨기 때문에 무기 번호를 통해 구분
+    public Image itemImage; // Explain에 들어갈 이미지
+    public Image thisItemIamge; // 현재 item이 가지고 있는 이미지
+    public Sprite blackImage; // rank 색깔에 따른 이미지
+    public Sprite greenImage;
+    public Sprite pinkImage;
+    public Sprite purpleImage;
+
+    public TMP_Text weaponitemName; // Explain에 들어갈 이름
+    public TMP_Text weaponExplain; // Explain에 들어갈 설명
+
+    string itemName; // 아이템 이름
+    string explain; // 아이템 설명
+    string rank; // 아이템 랭크 색깔
+
+    // Start is called before the first frame update
+    void Start(){
+        switch(weapon){ // 다음과 같이 정보를 저장
+            case 1:
+                this.itemName = "채찍[Whip]";
+                this.explain = "좌우로 적을 관통해 공격합니다.(Attacks horizontally, passes through enemies.)";
+                this.rank = "black";
+                break;
+            
+            case 2:
+                this.itemName = "피눈물[Blood Tear]";
+                this.explain = "채찍의 진화형. 치명타 피해를 입히고 HP를 흡수합니다.(Evolved Whip. Can deal critical damage and absorb HP.)";
+                this.rank = "black";
+                break;
+        }
+        
+        if (!UserInfo.userItem[weapon-1]) { // User가 아이템을 가지고 있지 않다면 다음과 같이 정보를 수정한다.
+            this.itemName = "???";
+            this.explain = "아직 발견하지 못했습니다.";
+            if(this.rank == "black"){
+                thisItemIamge.GetComponent<Image>().sprite = blackImage;
+            }
+            else if(this.rank == "green"){
+                thisItemIamge.GetComponent<Image>().sprite = greenImage;
+            }
+            else if(this.rank == "pink"){
+                thisItemIamge.GetComponent<Image>().sprite = pinkImage;
+            }
+            else{
+                thisItemIamge.GetComponent<Image>().sprite = purpleImage;
+            }
+        }
+    }
+
+    public void OnPointerEnter(PointerEventData eventData) { // 마우스 포인터가 올라감을 감지한다.
+        weaponitemName.text = this.itemName; // Explain의 Name을 마우스가 올라간 item의 이름으로 바꾼다.
+        weaponExplain.text = this.explain; // Explain의 Explain을 마우스가 올라간 item의 설명으로 바꾼다.
+        itemImage.GetComponent<Image>().sprite = thisItemIamge.GetComponent<Image>().sprite; // Explain의 image를 마우스가 올라간 item의 이미지로 바꾼다.
+    }
+
+}
+```
+
+#### UserColltection
+- [CollectionName](#CollectionName)과 [MoneyText](#MoneyText)를 [UserInfo](#UserInfo)클래스에서 정보를 가져와 출력하는 기능
+```cs
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
+
+public class UserCollection : MonoBehaviour
+{
+    public TMP_Text moneyText;
+    public TMP_Text collectText;
+
+    int collectionCount = 0;
+    // Start is called before the first frame update
+    void Start()
+    {
+        SetMoneyText();
+        SetCollectionText();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Escape)){
+            SceneManager.LoadScene("MainScreen");
+        }
+    }
+
+    void SetMoneyText(){
+        moneyText.text = UserInfo.money.ToString();  // User가 가지고 있는 Money를 가져옴
+    }
+
+    void SetCollectionText(){
+        for(int i = 0; i < UserInfo.itemCount; i++){ // User가 가지고 있는 Collection개수 확인
+            if(UserInfo.userItem[i]){
+                collectionCount++;
+            }
+        }
+        collectText.text = "Collection : " + collectionCount.ToString() + " / " + UserInfo.itemCount;
+    }
+}
+```
+
+#### UserInfo
+- static class로 유저가 가진 돈과 얻은 아이템, 얻은 업적을 저장하는 기능을 한다.
+```cs
+public static class UserInfo
+{
+    public static int money;
+    public static int itemCount = 131;
+    public static int achiCount = 159;
+    public static bool[] userItem = new bool[itemCount];
+    public static bool[] userAchi = new bool[achiCount];
+}
+```
+
+#### ToBack
+- SceneChange() 함수   
+MainScreen으로 돌아가는 기능
+```cs
+public void SceneChange()
+    {
+        SceneManager.LoadScene("MainScreen");
+    }
+```
 
 ## BackGround
 - 배경화면
@@ -214,149 +356,6 @@ UI - Text-TextMeshPro를 선택한다.
 <img src="https://user-images.githubusercontent.com/102153681/216273550-2ae5ef82-20f3-412c-90d4-27bfd59414c5.png" width="400">
 
 Font Size : 40
-
-## Script
-
-#### CollectionItemInfo
-- [item](#Item)에서 마우스를 올리면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
-```cs
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems; // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
-
-using System;
-using TMPro;
-
-public class CollectionItemInfo : MonoBehaviour, IPointerEnterHandler // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
-{
-    public int weapon; // 아래 switch문에 모든 Collection정보를 넣어놨기 때문에 무기 번호를 통해 구분
-    public Image itemImage; // Explain에 들어갈 이미지
-    public Image thisItemIamge; // 현재 item이 가지고 있는 이미지
-    public Sprite blackImage; // rank 색깔에 따른 이미지
-    public Sprite greenImage;
-    public Sprite pinkImage;
-    public Sprite purpleImage;
-
-    public TMP_Text weaponitemName; // Explain에 들어갈 이름
-    public TMP_Text weaponExplain; // Explain에 들어갈 설명
-
-    string itemName; // 아이템 이름
-    string explain; // 아이템 설명
-    string rank; // 아이템 랭크 색깔
-
-    // Start is called before the first frame update
-    void Start(){
-        switch(weapon){ // 다음과 같이 정보를 저장
-            case 1:
-                this.itemName = "채찍[Whip]";
-                this.explain = "좌우로 적을 관통해 공격합니다.(Attacks horizontally, passes through enemies.)";
-                this.rank = "black";
-                break;
-            
-            case 2:
-                this.itemName = "피눈물[Blood Tear]";
-                this.explain = "채찍의 진화형. 치명타 피해를 입히고 HP를 흡수합니다.(Evolved Whip. Can deal critical damage and absorb HP.)";
-                this.rank = "black";
-                break;
-        }
-        
-        if (!UserInfo.userItem[weapon-1]) { // User가 아이템을 가지고 있지 않다면 다음과 같이 정보를 수정한다.
-            this.itemName = "???";
-            this.explain = "아직 발견하지 못했습니다.";
-            if(this.rank == "black"){
-                thisItemIamge.GetComponent<Image>().sprite = blackImage;
-            }
-            else if(this.rank == "green"){
-                thisItemIamge.GetComponent<Image>().sprite = greenImage;
-            }
-            else if(this.rank == "pink"){
-                thisItemIamge.GetComponent<Image>().sprite = pinkImage;
-            }
-            else{
-                thisItemIamge.GetComponent<Image>().sprite = purpleImage;
-            }
-        }
-    }
-
-    public void OnPointerEnter(PointerEventData eventData) { // 마우스 포인터가 올라감을 감지한다.
-        weaponitemName.text = this.itemName; // Explain의 Name을 마우스가 올라간 item의 이름으로 바꾼다.
-        weaponExplain.text = this.explain; // Explain의 Explain을 마우스가 올라간 item의 설명으로 바꾼다.
-        itemImage.GetComponent<Image>().sprite = thisItemIamge.GetComponent<Image>().sprite; // Explain의 image를 마우스가 올라간 item의 이미지로 바꾼다.
-    }
-
-}
-```
-
-#### UserColltection
-- [CollectionName](#CollectionName)과 [MoneyText](#MoneyText)를 [UserInfo](#UserInfo)클래스에서 정보를 가져와 출력하는 기능
-```cs
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using TMPro;
-
-public class UserCollection : MonoBehaviour
-{
-    public TMP_Text moneyText;
-    public TMP_Text collectText;
-
-    int collectionCount = 0;
-    // Start is called before the first frame update
-    void Start()
-    {
-        SetMoneyText();
-        SetCollectionText();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.Escape)){
-            SceneManager.LoadScene("MainScreen");
-        }
-    }
-
-    void SetMoneyText(){
-        moneyText.text = UserInfo.money.ToString();  // User가 가지고 있는 Money를 가져옴
-    }
-
-    void SetCollectionText(){
-        for(int i = 0; i < UserInfo.itemCount; i++){ // User가 가지고 있는 Collection개수 확인
-            if(UserInfo.userItem[i]){
-                collectionCount++;
-            }
-        }
-        collectText.text = "Collection : " + collectionCount.ToString() + " / " + UserInfo.itemCount;
-    }
-}
-```
-
-#### UserInfo
-- static class로 유저가 가진 돈과 얻은 아이템, 얻은 업적을 저장하는 기능을 한다.
-```cs
-public static class UserInfo
-{
-    public static int money;
-    public static int itemCount = 131;
-    public static int achiCount = 159;
-    public static bool[] userItem = new bool[itemCount];
-    public static bool[] userAchi = new bool[achiCount];
-}
-```
-
-#### ToBack
-- SceneChange() 함수   
-MainScreen으로 돌아가는 기능
-```cs
-public void SceneChange()
-    {
-        SceneManager.LoadScene("MainScreen");
-    }
-```
-
 
 ## 폰트
 
