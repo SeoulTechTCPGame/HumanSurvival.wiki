@@ -16,7 +16,7 @@
 
 ## Script
 
-#### CollectionItemInfo
+#### CollectionItemInfo.cs
 
 - 필요한 변수 선언
 ```cs
@@ -80,7 +80,7 @@ if (!UserInfo.instance.UserDataSet.Collection[mItemIndex]) {
 - Json 파일에서 정보를 불러오는 기능
 
 
-#### UserColltection
+#### UserColltection.cs
 - 필요한 변수 선언
 ```cs
 [SerializeField] TMP_Text mMoneyText;    // Money를 보여줄 수 있는 Text Object
@@ -212,7 +212,7 @@ UI - Image를 선택한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/b9e0b279-4623-4322-a05b-d2718fc33e72)
 
-[CollectionItemInfo](#CollectionItemInfo.cs) script와 연결된다.
+[CollectionItemInfo.cs](#CollectionItemInfo) script와 연결된다.
 
 ## Explain
 - 마우스를 올리면 해당하는 Collection에 대한 설명 출력
@@ -302,7 +302,7 @@ Font Asset : Maplestory Bold SDF
 
 ## ScriptCode
 
-#### CollectionItemInfo.cs
+#### CollectionItemInfo
 ```cs
 using UnityEngine;
 using UnityEngine.UI;
@@ -384,7 +384,7 @@ public class CollectionItemInfo : MonoBehaviour, IPointerEnterHandler
 }
 ```
 
-#### UserColltection.cs
+#### UserColltection
 ```cs
 using UnityEngine;
 using UnityEngine.SceneManagement;
