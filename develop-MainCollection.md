@@ -1,6 +1,6 @@
 # Colltection
 
-## 준비
+## 목차
 * [Script](#Script)
 * [BackGround](#BackGround)
 * [Collection](#Collection)
