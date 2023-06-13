@@ -3,158 +3,124 @@
 ## 준비
 * [Script](#Script)
 * [BackGround](#BackGround)
-* ~~[ID](#ID)~~ : 회의를 통해 삭제 결정
 * [Collection](#Collection)
 * [Item](#Item)
 * [Explain](#Explain)
 * [ButtonBack](#ButtonBack)
 * [Money](#Money)
 * [폰트](#폰트)
+* [ScriptCode](#ScriptCode)
 
 ## 완성본
-<img src="https://user-images.githubusercontent.com/102153681/217698720-be46f877-8f8d-42df-9135-e54108433c33.png"  width="900">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/81e05521-7108-4fa9-9f43-72e425c52c53)
 
 ## Script
 
 #### CollectionItemInfo
+
+- 필요한 변수 선언
+```cs
+[SerializeField] int mItemIndex;           // 해당 Item별 인덱스로 각 Item을 구분한다.
+[SerializeField] GameObject mContext;      // Item을 Child로 가지고 있는 Parent Component
+[SerializeField] GameObject mExplainBG;    // 해당 아이템을 설명할 Image, Name, Explain을 담고 있는 Parent Component
+[SerializeField] Sprite mBlackImage;       // 획득하지 않았을 때 보여주는 Rank == Black 이미지
+[SerializeField] Sprite mGreenImage;       // 획득하지 않았을 때 보여주는 Rank == Green 이미지
+[SerializeField] Sprite mPinkImage;        // 획득하지 않았을 때 보여주는 Rank == Pink 이미지
+[SerializeField] Sprite mPurpleImage;      // 획득하지 않았을 때 보여주는 Rank == Purple 이미지
+
+private Image mExplainBGItemImage;         // Explain의 ItemImage를 구성하는 ExplainBG의 Child인 Image Component
+private TMP_Text mExplainBGItemName;       // Explain의 ItemName를 구성하는 ExplainBG의 Child인 Text Component
+private TMP_Text mExplainBGItemExplain;    // Explain의 ItemExplain를 구성하는 ExplainBG의 Child인 Text Component
+
+private CollectionInfoData mInfoData;      // Json파일에서 받아올 정보를 저장하는 변수
+private Image mThisItemImage;              // 해당 Item의 Image
+private string mItemName;                  // 해당 Item의 Name
+private string mExplain;                   // 해당 Item의 Explain
+private string mRank;                      // 해당 Item의 Rank
+
+private void Awake()                       // Inspector창에서 하나하나 Object를 넣어주는 일을 줄이기 위한 Find 기능
+{
+    Transform item = mContext.transform.GetChild(mItemIndex - 1); // Parent인 Context의 Child 중 해당 Index를 통해 찾으면 해당하는 Item을 찾을 수 있다.
+    mThisItemIamge = item.transform.GetComponent<Image>(); // 해당하는 Item의 Image Component를 찾는다.
+    mExplainBGItemName = mExplainBG.transform.Find("ItemName").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mExplainBGItemExplain = mExplainBG.transform.Find("ItemExplain").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mExplainBGItemImage = mExplainBG.transform.Find("ItemImage").GetComponent<Image>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
+}
+```
+
 - [item](#Item)에서 마우스를 올리면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
 ```cs
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.EventSystems; // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
-
-using System;
-using TMPro;
-
-public class CollectionItemInfo : MonoBehaviour, IPointerEnterHandler // 마우스 포인터가 올라간 걸 감지하려면 필요하다.
-{
-    public int weapon; // 아래 switch문에 모든 Collection정보를 넣어놨기 때문에 무기 번호를 통해 구분
-    public Image itemImage; // Explain에 들어갈 이미지
-    public Image thisItemIamge; // 현재 item이 가지고 있는 이미지
-    public Sprite blackImage; // rank 색깔에 따른 이미지
-    public Sprite greenImage;
-    public Sprite pinkImage;
-    public Sprite purpleImage;
-
-    public TMP_Text weaponitemName; // Explain에 들어갈 이름
-    public TMP_Text weaponExplain; // Explain에 들어갈 설명
-
-    string itemName; // 아이템 이름
-    string explain; // 아이템 설명
-    string rank; // 아이템 랭크 색깔
-
-    // Start is called before the first frame update
-    void Start(){
-        switch(weapon){ // 다음과 같이 정보를 저장
-            case 1:
-                this.itemName = "채찍[Whip]";
-                this.explain = "좌우로 적을 관통해 공격합니다.(Attacks horizontally, passes through enemies.)";
-                this.rank = "black";
-                break;
-            
-            case 2:
-                this.itemName = "피눈물[Blood Tear]";
-                this.explain = "채찍의 진화형. 치명타 피해를 입히고 HP를 흡수합니다.(Evolved Whip. Can deal critical damage and absorb HP.)";
-                this.rank = "black";
-                break;
-        }
-        
-        if (!UserInfo.userItem[weapon-1]) { // User가 아이템을 가지고 있지 않다면 다음과 같이 정보를 수정한다.
-            this.itemName = "???";
-            this.explain = "아직 발견하지 못했습니다.";
-            if(this.rank == "black"){
-                thisItemIamge.GetComponent<Image>().sprite = blackImage;
-            }
-            else if(this.rank == "green"){
-                thisItemIamge.GetComponent<Image>().sprite = greenImage;
-            }
-            else if(this.rank == "pink"){
-                thisItemIamge.GetComponent<Image>().sprite = pinkImage;
-            }
-            else{
-                thisItemIamge.GetComponent<Image>().sprite = purpleImage;
-            }
-        }
-    }
-
-    public void OnPointerEnter(PointerEventData eventData) { // 마우스 포인터가 올라감을 감지한다.
-        weaponitemName.text = this.itemName; // Explain의 Name을 마우스가 올라간 item의 이름으로 바꾼다.
-        weaponExplain.text = this.explain; // Explain의 Explain을 마우스가 올라간 item의 설명으로 바꾼다.
-        itemImage.GetComponent<Image>().sprite = thisItemIamge.GetComponent<Image>().sprite; // Explain의 image를 마우스가 올라간 item의 이미지로 바꾼다.
-    }
-
+public void OnPointerEnter(PointerEventData eventData) {
+    mExplainBGItemName.text = this.mItemName;
+    mExplainBGItemExplain.text = this.mExplain;
+    mExplainBGItemImage.GetComponent<Image>().sprite = mThisItemImage.GetComponent<Image>().sprite;
 }
 ```
+
+- 획득하지 못한 Collection일 경우 해당하는 그림을 보여주는 기능
+```cs
+if (!UserInfo.instance.UserDataSet.Collection[mItemIndex]) {
+    this.mItemName = "???";
+    this.mExplain = "아직 발견하지 못했습니다.";
+    if(this.mRank == "black"){
+        mThisItemImage.GetComponent<Image>().sprite = mBlackImage;
+    }
+    else if(this.mRank == "green"){
+        mThisItemImage.GetComponent<Image>().sprite = mGreenImage;
+    }
+    else if(this.mRank == "pink"){
+        mThisItemImage.GetComponent<Image>().sprite = mPinkImage;
+    }
+    else{
+        mThisItemImage.GetComponent<Image>().sprite = mPurpleImage;
+    }
+}
+```
+
+- Json 파일에서 정보를 불러오는 기능
+
 
 #### UserColltection
-- [CollectionName](#CollectionName)과 [MoneyText](#MoneyText)를 [UserInfo](#UserInfo)클래스에서 정보를 가져와 출력하는 기능
+- 필요한 변수 선언
 ```cs
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.SceneManagement;
-using TMPro;
+[SerializeField] TMP_Text mMoneyText;    // Money를 보여줄 수 있는 Text Object
+[SerializeField] TMP_Text mCollectText;  // Collection : 0/60 처럼 보유하고 있는 개수와 총 개수를 보여줄 수 있는 Text Object
 
-public class UserCollection : MonoBehaviour
+int mCollectionCount = 0;                // 보유하고 있는 Collection의 개수
+```
+
+- [MoneyText](#MoneyText)를 UserInfo 클래스에서 정보를 가져와 출력하는 기능
+```cs
+private void SetMoneyText(){
+    mMoneyText.text = UserInfo.instance.UserDataSet.Gold.ToString();
+}
+```
+
+- [CollectionName](#CollectionName)에 UserInfo 클래스에서 Collection의 총 개수와 획득하고 있는 개수 정보를 가져와 출력하는 기능
+```cs
+private void SetCollectionText(){
+    for(int i = 0; i < Constants.MaxCollectionNumber; i++){
+        if(UserInfo.instance.UserDataSet.Collection[i]){
+            mCollectionCount++;
+        }
+    }
+    mCollectText.text = "Collection : " + mCollectionCount.ToString() + " / " + Constants.MaxCollectionNumber;
+}
+```
+
+- Esc키를 누르면  Main화면으로 돌아가게 하는 기능
+```cs
+private void Update()
 {
-    public TMP_Text moneyText;
-    public TMP_Text collectText;
-
-    int collectionCount = 0;
-    // Start is called before the first frame update
-    void Start()
-    {
-        SetMoneyText();
-        SetCollectionText();
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        if(Input.GetKeyDown(KeyCode.Escape)){
-            SceneManager.LoadScene("MainScreen");
-        }
-    }
-
-    void SetMoneyText(){
-        moneyText.text = UserInfo.money.ToString();  // User가 가지고 있는 Money를 가져옴
-    }
-
-    void SetCollectionText(){
-        for(int i = 0; i < UserInfo.itemCount; i++){ // User가 가지고 있는 Collection개수 확인
-            if(UserInfo.userItem[i]){
-                collectionCount++;
-            }
-        }
-        collectText.text = "Collection : " + collectionCount.ToString() + " / " + UserInfo.itemCount;
+    if(Input.GetKeyDown(KeyCode.Escape)){
+        GetComponent<SceneMove>().ToBack();
     }
 }
 ```
 
-#### UserInfo
-- static class로 유저가 가진 돈과 얻은 아이템, 얻은 업적을 저장하는 기능을 한다.
-```cs
-public static class UserInfo
-{
-    public static int money;
-    public static int itemCount = 131;
-    public static int achiCount = 159;
-    public static bool[] userItem = new bool[itemCount];
-    public static bool[] userAchi = new bool[achiCount];
-}
-```
+- UserInfo.cs의 구조
 
-#### ToBack
-- SceneChange() 함수   
-MainScreen으로 돌아가는 기능
-```cs
-public void SceneChange()
-    {
-        SceneManager.LoadScene("MainScreen");
-    }
-```
+
 
 ## BackGround
 - 배경화면
@@ -169,23 +135,10 @@ UI - Image를 선택한다.
 
 Source Image 에 배경 이미지를 넣는다.
 
-## ID
-- User ID 출력
-
-UI - Text-TextMeshPro를 선택한다.
-
-다음 그림과 같이 세팅한다.
-
-<img src="https://user-images.githubusercontent.com/102153681/216240108-ca005d2e-35ed-4ccd-b325-b2835c22261f.png" width="400">
-
-Text Input에 id를 써넣는다.  
-Font Size : 36.  
-Vertex Color : Black
-
 ## Collection
 - 컬렉션을 나열한 것
 
-<img src="https://user-images.githubusercontent.com/102153681/216615699-c0cc36a2-f4ad-4c70-b2f4-ddf44c749b63.PNG" width="400">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/c2e57499-3238-4d47-8a3a-d72d442d0a4f)
 
 Hierarchy에서 CollectionBG안에 Collection, Scroll View, ExplainBG를 넣는다.
 
@@ -196,8 +149,7 @@ UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![1](https://user-images.githubusercontent.com/102153681/216617828-80faa0c7-680b-4ac5-b21a-2f2b6955f249.PNG)
-
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/c4323047-b11a-474c-b9dc-f3218c3e715f)
 
 #### CollectionName
 - 컬렉션이 총 몇 개 있는지 출력
@@ -206,7 +158,7 @@ UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![2](https://user-images.githubusercontent.com/102153681/216617888-87203253-b652-49ca-ae50-80ffe258fb44.PNG)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d66c4d87-6c81-4b61-acd3-b0ea0a620da3)
 
 #### ScrollView
 UI - ScrollView를 선택한다.
@@ -258,14 +210,14 @@ UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![10](https://user-images.githubusercontent.com/102153681/216642320-44eaac95-c8bb-4f40-b1bc-7a65a3dbacd6.PNG)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/b9e0b279-4623-4322-a05b-d2718fc33e72)
 
-[CollectionItemInfo](#CollectionItemInfo) script와 연결된다.
+[CollectionItemInfo](#CollectionItemInfo.cs) script와 연결된다.
 
 ## Explain
 - 마우스를 올리면 해당하는 Collection에 대한 설명 출력
 
-<img src="https://user-images.githubusercontent.com/102153681/216556213-267a216b-8d13-4119-89c0-ec6ce91ff09e.png" width="340">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/07e34278-8fa7-47d8-88a6-ce3e3eb1e04f)
 
 #### ExplainBG
 UI - Image를 선택한다.
@@ -274,26 +226,26 @@ UI - Image를 선택한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/216556441-adaeeb81-e024-45e7-bb76-0a0660888dad.png" width="400">
 
-#### WeaponImage
+#### ItemImage
 UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-<img src="https://user-images.githubusercontent.com/102153681/216556478-5c89316f-a979-49f9-8034-8584a075f687.png" width="400">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/02e5f67f-29d7-45dc-a5fb-483f75999578)
 
-#### WeaponName
+#### ItemName
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-<img src="https://user-images.githubusercontent.com/102153681/216556502-9ed54572-c535-4f87-b5d3-a7dcd9560793.png" width="400">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5cc03220-fd19-4536-801c-5a044b6e2feb)
 
-#### WeaponExplain
+#### ItemExplain
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-<img src="https://user-images.githubusercontent.com/102153681/216556533-287c8fde-97cd-48fd-b5d1-3a07839da8b4.png" width="400">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/9dadece6-1a1a-40c9-8b49-13efcb185b4a)
 
 ## ButtonBack
 - 뒤로 가기 버튼
@@ -302,28 +254,17 @@ UI - Text-TextMeshPro를 선택한다.
 UI - Button-TextMeshPro을 선택한다.   
 다음 그림과 같이 세팅한다.
 
-**Rect Transform**
-
-<img src="https://user-images.githubusercontent.com/102153681/216552402-6fd24ce0-8921-4c9c-acd0-06f80c816fd1.png" width="400">
-
-**Script**
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/c71de4e6-9d5a-4453-8c03-4dd4d14c71aa)
 
 다음 그림과 같이 OnClick()에 ToBack을 적용시킨다.
 
-<img src="https://user-images.githubusercontent.com/102153681/216242537-ef29793f-3da2-45c7-9331-d264ec3ff595.png" width="400">
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/91adf27c-c672-4a1a-9e94-653957042656)
 
-[ToBack](#ToBack) script 설명
+[ToBack]() script 설명
 
-**ButtonBack 안의 Text 설정**
+ButtonBack 안의 Text 설정 다음 그림과 같이 세팅한다.
 
-다음 그림과 같이 세팅한다.
-
-<img src="https://user-images.githubusercontent.com/102153681/216243281-713a8eba-5f08-4a19-b0a2-cd0899cdc32c.png" width="400">
-
-Text Input에 Back을 써넣는다.   
-Font Style : Bold.    
-Font Size : 24.  
-Vertex Color : White
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/26859f32-22c8-4e6e-b64e-5eab916d79a3)
 
 ## Money
 - User가 가지고 있는 돈의 양 출력
@@ -353,12 +294,134 @@ UI - Image를 선택한다.
 UI - Text-TextMeshPro를 선택한다.
 다음 사진과 같이 세팅한다.
 
-<img src="https://user-images.githubusercontent.com/102153681/216273550-2ae5ef82-20f3-412c-90d4-27bfd59414c5.png" width="400">
-
-Font Size : 40
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5687f7f6-67d6-412d-a35e-ab42c047d29d)
 
 ## 폰트
 
 Font Asset : Maplestory Bold SDF
 
+## ScriptCode
+
+#### CollectionItemInfo.cs
+```cs
+using UnityEngine;
+using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using TMPro;
+
+[System.Serializable]
+class CollectionInfo
+{
+    public string Name;
+    public string Explain;
+    public string Rank;
+}
+
+[System.Serializable]
+class CollectionInfoData
+{
+    public CollectionInfo[] Collection;
+}
+
+public class CollectionItemInfo : MonoBehaviour, IPointerEnterHandler
+{
+    [SerializeField] int mItemIndex;
+    [SerializeField] GameObject mContext;
+    [SerializeField] GameObject mExplainBG;
+    [SerializeField] Sprite mBlackImage;
+    [SerializeField] Sprite mGreenImage;
+    [SerializeField] Sprite mPinkImage;
+    [SerializeField] Sprite mPurpleImage;
+
+    private Image mThisItemIamge;
+    private Image mExplainBGItemImage;
+    private TMP_Text mExplainBGItemName;
+    private TMP_Text mExplainBGItemExplain;
+
+    private CollectionInfoData mInfoData;
+    private string mItemName;
+    private string mExplain;
+    private string mRank;
+
+    private void Awake() 
+    {
+        Transform item = mContext.transform.GetChild(mItemIndex - 1);
+        mThisItemImage = item.transform.GetComponent<Image>();
+        mExplainBGItemName = mExplainBG.transform.Find("ItemName").GetComponent<TextMeshProUGUI>();
+        mExplainBGItemExplain = mExplainBG.transform.Find("ItemExplain").GetComponent<TextMeshProUGUI>();
+        mExplainBGItemImage = mExplainBG.transform.Find("ItemImage").GetComponent<Image>();
+    }
+
+    private void Start(){
+        mInfoData = JsonUtility.FromJson<CollectionInfoData>(Resources.Load<TextAsset>("GameData/ItemExplainDataKorean").ToString());
+        this.mItemName = mInfoData.Collection[mItemIndex-1].Name;
+        this.mExplain = mInfoData.Collection[mItemIndex-1].Explain;
+        this.mRank = mInfoData.Collection[mItemIndex-1].Rank;
+
+        
+        if (!UserInfo.instance.UserDataSet.Collection[mItemIndex]) {
+            this.mItemName = "???";
+            this.mExplain = "아직 발견하지 못했습니다.";
+            if(this.mRank == "black"){
+                mThisItemImage.GetComponent<Image>().sprite = mBlackImage;
+            }
+            else if(this.mRank == "green"){
+                mThisItemImage.GetComponent<Image>().sprite = mGreenImage;
+            }
+            else if(this.mRank == "pink"){
+                mThisItemImage.GetComponent<Image>().sprite = mPinkImage;
+            }
+            else{
+                mThisItemImage.GetComponent<Image>().sprite = mPurpleImage;
+            }
+        }
+    }
+    public void OnPointerEnter(PointerEventData eventData) {
+        mExplainBGItemName.text = this.mItemName;
+        mExplainBGItemExplain.text = this.mExplain;
+        mExplainBGItemImage.GetComponent<Image>().sprite = mThisItemImage.GetComponent<Image>().sprite;
+    }
+}
+```
+
+#### UserColltection.cs
+```cs
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
+
+public class UserCollection : MonoBehaviour
+{
+    [SerializeField] TMP_Text mMoneyText;
+    [SerializeField] TMP_Text mCollectText;
+
+    int mCollectionCount = 0;
+
+    private void Start()
+    {
+        SetMoneyText();
+        SetCollectionText();
+    }
+
+    private void Update()
+    {
+        if(Input.GetKeyDown(KeyCode.Escape)){
+            GetComponent<SceneMove>().ToBack();
+        }
+    }
+
+    private void SetMoneyText(){
+        mMoneyText.text = UserInfo.instance.UserDataSet.Gold.ToString();
+    }
+
+    private void SetCollectionText(){
+        for(int i = 0; i < Constants.MaxCollectionNumber; i++){
+            if(UserInfo.instance.UserDataSet.Collection[i]){
+                mCollectionCount++;
+            }
+        }
+        mCollectText.text = "Collection : " + mCollectionCount.ToString() + " / " + Constants.MaxCollectionNumber;
+    }
+}
+```
 
