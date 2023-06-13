@@ -260,7 +260,7 @@ UI - Button-TextMeshPro을 선택한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/91adf27c-c672-4a1a-9e94-653957042656)
 
-[ToBack]() script 설명
+[ToBack](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove#main%EB%A9%94%EC%9D%B8%ED%99%94%EB%A9%B4%EC%9C%BC%EB%A1%9C-%EC%9D%B4%EB%8F%99) script 설명
 
 ButtonBack 안의 Text 설정 다음 그림과 같이 세팅한다.
 
