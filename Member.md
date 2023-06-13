@@ -49,6 +49,7 @@
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [explain-SceneMove](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove)
+- [explain-UsingJsonFile](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-UsingJsonFile)
 - [bugFix-Multiple Scene Loading and Layer Controll](https://github.com/SUST22Unity/HumanSurvival/wiki/BugFix---Multiple-Scene-Loading-and-Layer-Controll)
 
 # [이상욱](https://github.com/az0t0)
