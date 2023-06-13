@@ -1,4 +1,4 @@
-# 메인화면 Colltection
+# Colltection
 
 ## 준비
 * [Script](#Script)
