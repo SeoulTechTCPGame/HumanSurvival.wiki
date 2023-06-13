@@ -1,4 +1,4 @@
-# Fixed multiple scene loading bug
+# BugFix - Multiple Scene Loading and Layer Controll
 
 ## 준비
 * [씬 로드시 충돌 발생 해결](#SceneLoadBug)
