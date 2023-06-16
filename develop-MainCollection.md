@@ -77,9 +77,7 @@ if (!UserInfo.instance.UserDataSet.Collection[mItemIndex]) {
 }
 ```
 
-- Json 파일에서 정보를 불러오는 기능
-
-[explain-UsingJsonData](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Using-Json-Data#Collection)
+- [Json 파일에서 정보를 불러오는 기능](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Using-Json-Data#Collection)
 
 #### UserColltection.cs
 - 필요한 변수 선언
@@ -119,10 +117,7 @@ private void Update()
 }
 ```
 
-- UserInfo.cs의 구조
-
-[explain-UserInfo]()
-
+- [UserInfo.cs의 구조](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-UserInfo-&-UserDataManager)
 
 ## BackGround
 - 배경화면
