@@ -53,8 +53,49 @@
 ```
 
 ### Json Data 불러오기
+- Json Data 객체를 불러오기 위해서는 객체를 담을 클래스를 만들어야 한다.
+- 데이터를 직렬화 시키고 싶다면 [System.Serializable]을 달아 직렬화가 가능하다
+- 중요한 점은 **Json File을 읽을 때 키와 변수 이름, 자료형이 일치해야 한다.**
 
-### 예시
+#### 객체가 하나로 구성된 Json File 예시
+- Json File
+```
+{
+    "Name": "지구룡",
+    "Age": 20
+}
+```
+- 다음과 같이 2개의 property를 가진 것을 불러올 때 예시
+```cs
+[System.Serializable]
+class Temp
+{
+    public string Name;
+    public int Age;
+}
+```
+
+#### 객체가 여러 개로 구성된 Json File 예시
+- Json File
+```
+{
+    
+    "Name": "지구룡",
+    "Age": 20
+}
+```
+- 다음과 같이 2개의 property를 가진 것을 불러올 때 예시
+```cs
+[System.Serializable]
+class Temp
+{
+    public string Name;
+    public int Age;
+}
+```
+
+
+### Unity에 사용된 예시
 - [Collection](#Collection)
 - [Achievement](#Achievement)
 - [PowerUp](#PowerUp)
