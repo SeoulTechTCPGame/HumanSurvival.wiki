@@ -60,8 +60,71 @@
 - [PowerUp](#PowerUp)
 
 #### Collection
+```cs
+[System.Serializable]
+class CollectionInfo
+{
+    public string Name;
+    public string Explain;
+    public string Rank;
+}
+
+[System.Serializable]
+class CollectionInfoData
+{
+    public CollectionInfo[] Collection;
+}
+
+private void Start(){
+    mInfoData = JsonUtility.FromJson<CollectionInfoData>(Resources.Load<TextAsset>("GameData/ItemExplainDataKorean").ToString());
+    this.mItemName = mInfoData.Collection[mItemIndex-1].Name;
+    this.mExplain = mInfoData.Collection[mItemIndex-1].Explain;
+    this.mRank = mInfoData.Collection[mItemIndex-1].Rank;
+}
+```
 
 #### Achievement
+```cs
+[System.Serializable]
+class AchiData
+{
+    public string Explain;
+    public string Obtain;
+}
+
+[System.Serializable]
+class AchiInfoData
+{
+    public AchiData[] Achievement;
+}
+
+private void Start(){
+    mInfoData = JsonUtility.FromJson<AchiInfoData>(Resources.Load<TextAsset>("GameData/ItemExplainDataKorean").ToString());
+    this.mExplain = mInfoData.Achievement[mAchi-1].Explain;
+    this.mObtain = mInfoData.Achievement[mAchi-1].Obtain;
+}
+```
 
 #### PowerUp
+```cs
+[System.Serializable]
+class PowerUpData
+{
+    public string Explain;
+    public int AccessoryLevel;
+}
+
+[System.Serializable]
+class PowerUpInfoData
+{
+    public PowerUpData[] PowerUp;
+}
+
+void Start()
+{   
+    mInfoData = JsonUtility.FromJson<PowerUpInfoData>(Resources.Load<TextAsset>("GameData/ItemExplainDataKorean").ToString());
+    this.mExplain = mInfoData.PowerUp[mAccessoryIndex-1].Explain;
+    this.AccessoryMaxLevel = mInfoData.PowerUp[mAccessoryIndex-1].AccessoryLevel;
+}
+```
 
