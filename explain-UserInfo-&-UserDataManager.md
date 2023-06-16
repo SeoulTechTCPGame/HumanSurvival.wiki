@@ -6,10 +6,13 @@
 - [Script Code](#Script-Code)
 
 ## UserInfo의 구조
-
+- 
 
 ## UserDataManager의 구조
-
+- UserData, UserDataManager class 두개로 이루어져 있다.
+- UserData는 게임에서 User가 저장해야 할 정보를 가지고 있는 class
+- UserDataManager는 UserData이 가지고 있는 정보를 Json File로 Save, Load, Reset하는 class이다.
+- [Singleton](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)을 사용해서 하나의 instance만 갖도록 한다.
 
 ## Script Code
 - [UserInfo.cs](#UserInfo)
