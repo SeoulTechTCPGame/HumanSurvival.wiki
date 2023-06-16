@@ -78,7 +78,7 @@ if (!UserInfo.instance.UserDataSet.Collection[mItemIndex]) {
 ```
 
 - Json 파일에서 정보를 불러오는 기능
-
+[explain-UsingJsonData](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Using-Json-Data#Collection)
 
 #### UserColltection.cs
 - 필요한 변수 선언
