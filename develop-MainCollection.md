@@ -303,6 +303,8 @@ UI - Text-TextMeshPro를 선택한다.
 Font Asset : Maplestory Bold SDF
 
 ## ScriptCode
+- [CollectionItemInfo](#CollectionItemInfo)
+- [UserColltection](#UserColltection)
 
 #### CollectionItemInfo
 ```cs
