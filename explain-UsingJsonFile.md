@@ -1,2 +1,67 @@
-# Json File을 이용한 데이터 저장 및 불러오기
+# Json File에 저장한 데이터 불러오기
+
+### 목차
+- [Json File 작성](#Json-Data-작성)
+- [Json Data 불러오기](#Json-Data-불러오기)
+
+### Json Data 작성
+- Json 데이터는 Key와 Value처럼 쌍으로 이루어진 데이터를 저장한다.
+- {}는 객체를 의미하고, []는 순서가 있는 배열을 나타낸다.
+- int, float, string, bool, null, 배열 데이터 타입을 지원한다.
+- 주석을 지원하지 않는다. 따라서 키의 이름을 명확하게 정해야 한다.
+- 작은 문법 오류에도 굉장히 민감하다. 중간에 대괄호나 중괄호, 콜론, 쉼표 등 잘 살펴서 작성해야한다.
+
+### 예시
+- Collection, Achievement, PowerUp 이렇게 Key가 있고 배열 데이터를 Value로 갖는다. 배열 데이터 안에도 Key와 Value로 나눠서 저장한 것이다.
+```
+{
+    "Collection": [
+        {
+            "Name": "채찍",
+            "Explain": "좌우로 적을 관통해 공격합니다.",
+            "Rank": "black"
+        },
+
+        {
+            "Name": "피눈물",
+            "Explain": "채찍의 진화형. 치명타 피해를 입히고 HP를 흡수합니다.",
+            "Rank": "black"
+        }],
+
+    "Achievement": [
+        {
+            "Explain": "레벨 5에 도달",
+            "Obtain": "날개"
+        },
+
+        {
+            "Explain": "레벨 10에 도달",
+            "Obtain": "왕관"
+        }],
+
+    "PowerUp": [
+            {
+                "Explain": "랭크당 피해량이 5% 증가합니다\n(최대 +25%)",
+                "AccessoryLevel": 5
+            },
+
+            {
+                "Explain": "랭크당 피격 피해량이 1 줄어듭니다\n(최대 -3)",
+                "AccessoryLevel": 3
+            }]
+}
+```
+
+### Json Data 불러오기
+
+### 예시
+- [Collection](#Collection)
+- [Achievement](#Achievement)
+- [PowerUp](#PowerUp)
+
+#### Collection
+
+#### Achievement
+
+#### PowerUp
 
