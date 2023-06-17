@@ -1,5 +1,10 @@
 # BugFix - Encoding Error
 
+## 목차
+- [Encoding Error의 원인](#encoding-error의-원인)
+- [Encoding Error의 해결방안](#encoding-error의-해결방안)
+- [.editorconfig의 추가적인 내용](#editorconfig의-추가적인-내용)
+
 ## Encoding Error의 원인
 - Mac, Window의 환경 차이로 인한 인코딩 차이
 > Mac은 UTF-8, Window는 EUC-KR을 보통 사용하기 때문에 인코딩 방식에 차이가 있어서 문자가 깨지는 현상이 발생한다.
