@@ -26,4 +26,4 @@
 * [pianoop](https://github.com/pianoop)
 
 # Date
-2023.6.17, 오성혁
+2023.6.17, 유혁진
