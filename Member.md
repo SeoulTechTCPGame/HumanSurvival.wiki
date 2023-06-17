@@ -49,7 +49,7 @@
 - [develop-MainAchievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-MainAchievements)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
-- [explain-Singleton)(https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)
+- [explain-Singleton](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)
 - [explain-SceneMove](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove)
 - [explain-Using JsonData](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Using-Json-Data)
 - [explain-UserInfo & UserDataManager](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-UserInfo-&-UserDataManager)
