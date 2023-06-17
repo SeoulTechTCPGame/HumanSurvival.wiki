@@ -1,4 +1,4 @@
-# 메인화면 Achievements
+# Achievements
 
 ## 준비
 * [BackGround](#BackGround)
