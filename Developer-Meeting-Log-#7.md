@@ -3,8 +3,20 @@
 - 오디오 소스 추가
 
 # In Progress
+전영주, 유혁진
+- Common, InGame, GameResult Naming Refactoring Complete
+
+오성혁, 박지훈
+- 전주에 한 Refactoring 점검 및 수정
+- UI를 wasd로 이동 구현 중
+- 전영주가 찾은 InGame Bug 해결
 
 # ToDo
+오성혁, 박지훈
+- 온라인 Refactoring
+
+전영주
+- 찾은 Bug Issue화 하기
 
 ***
 # Participants
