@@ -1,18 +1,95 @@
 # UserInfo.cs & UserDataManager.cs의 이해
 
 ## 목차
-- [UserInfo의 구조](#UserInfo의-구조)
-- [UserDataManager의 구조](#UserDataManager의-구조)
+- [UserInfo의 구조 및 역할](#UserInfo의-구조-및-역할)
+- [UserInfo의 설명](#UserInfo의-설명)
+- [UserDataManager의 구조 및 역할](#UserDataManager의-구조-및-역할)
+- [UserDataManager의 설명](#UserDataManager의-설명)
 - [Script Code](#Script-Code)
 
-## UserInfo의 구조
-- 
+## UserInfo의 구조 및 역할
+- UserData instance가 가지고 있는 정보를 가공하고 조회하는 역할
+- [Singleton](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)을 사용해서 하나의 instance만 갖도록 한다.
 
-## UserDataManager의 구조
+## UserInfo의 설명
+- UserData class를 불러오기
+```cs
+public UserData UserDataSet;
+```
+- UserData가 가지고 있는 정보를 가공하고 조회하는 코드 예시(다음과 같이 정보를 가공하거나 조회할 수 있다.)
+```cs
+public void UpdateGold(int gold)
+{
+    UserDataSet.Gold += gold;                 // UserData gold에 더해준다.
+    UserDataManager.instance.SaveData();      // Json File에 저장한다.
+}
+
+public void RefundGold()
+{
+    UserDataSet.ConsumedGold = 0;             // UserData ConsumeGold를 초기화해준다.
+    UserDataManager.instance.SaveData();      // Json File에 저장한다.
+}
+
+public void UpdatePowerUpLevel(int powerUpIndex)
+{
+    UserDataSet.PowerUpLevel[powerUpIndex]++; // 강화에서 해당하는 Accessory의 레벨을 올려준다.
+    UserDataManager.instance.SaveData();      // Json File에 저장한다.
+}
+```
+
+## UserDataManager의 구조 및 역할
 - UserData, UserDataManager class 두개로 이루어져 있다.
 - UserData는 게임에서 User가 저장해야 할 정보를 가지고 있는 class
-- UserDataManager는 UserData이 가지고 있는 정보를 Json File로 Save, Load, Reset하는 class이다.
+- UserDataManager는 UserData instance가 가지고 있는 정보를 Json File로 Save, Load, Reset하는 class이다.
 - [Singleton](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)을 사용해서 하나의 instance만 갖도록 한다.
+
+## UserDataManager의 설명
+- File과 관련된 함수를 사용하려면 다음과 같은 namespaces가 필요하다
+```cs
+using System.IO;
+```
+
+- Json File의 유무 확인 예시
+```cs
+if (File.Exists(UserDataManager.instance.SavePath + "UserSaveData.json")) 
+{
+    LoadData();   // SavePath에 JSon File이 존재한다면 해당 파일을 Load한다.
+}
+else
+{
+    DataReset();  // 없다면 Data를 Reset한다.
+}
+```
+
+- 정보 저장(Save) 예시
+```cs
+public void SaveData()
+{
+    string data = JsonUtility.ToJson(UserInfo.instance.UserDataSet); // UserData인 UserDataSet을 Json 파일화 시켜 string data에 저장한다.
+    File.WriteAllText(SavePath + "UserSaveData.json", data);         // SavePath에 Json파일을 만들어 data를 WriteAllText를 이용해 저장한다.
+}
+```
+
+- 정보 불러오기(Load) 예시
+```cs
+public void LoadData()
+{
+    string data = File.ReadAllText(SavePath + "UserSaveData.json");        // SavePath에 있는 Json파일을 읽어와 string data에 저장한다.
+    UserInfo.instance.UserDataSet = JsonUtility.FromJson<UserData>(data);  // data에 저장된 내용의 형식을 UserData에 맞게 바꿔 UserDataSet에 저장한다.
+}
+```
+
+- 정보 초기화하기(Reset) 예시
+```cs
+public void DataReset()
+{
+    TextAsset textData = Resources.Load("GameData/DefaultUserData") as TextAsset;  // 해당 위치에 있는 파일을 불러온다.
+    UserInfo.instance.UserDataSet = JsonUtility.FromJson<UserData>(textData.text); // Json형식으로 된 파일을 UserData에 맞춰 UserDataSet에 저장한다.
+    SaveData();                                                                    // 데이터를 저장한다.
+}
+```
+
+
 
 ## Script Code
 - [UserInfo.cs](#UserInfo)
