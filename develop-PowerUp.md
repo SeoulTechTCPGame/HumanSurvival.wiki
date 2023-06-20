@@ -3,26 +3,26 @@
 ## 목차
 * [Script](#Script)
 * [BackGround](#BackGround)
-* [Achievement](#Achievement)
-* [Achi](#Achi)
+* [PowerUp](#PowerUp)
+* [Accessory](#Accessory)
 * [Explain](#Explain)
-* [ButtonHide](#ButtonHide)
 * [ButtonBack](#ButtonBack)
 * [Money](#Money)
-* [AchiManager](#AchiManager)
+* [PowerUpManager](#PowerUpManager)
 * [폰트](#폰트)
 * [ScriptCode](#ScriptCode)
 
 ## 완성본
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/afed3385-0cfe-499e-a269-ad2b5f961d3a)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/2b07f512-179d-4ad6-be8c-85f67f3f6979)
 
 ## 완성 Hierarchy
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/9f0e8d18-139c-4f68-9b91-c6c6c371ccce)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/2e35ab36-93bb-463c-b009-1da4c199ade3)
 
 ## Script
 
-#### AchiInfo.cs
+#### ChargePowerUp.cs
 
+#### PowerUpInfo.cs
 - 필요한 변수 선언
 ```cs
 [SerializeField] int mAchi;                // 해당 도전과제별 인덱스로 각 도전과제을 구분한다.
@@ -87,63 +87,16 @@ if (UserInfo.instance.UserDataSet.BAchievements[mAchi])
 
 - [Json 파일에서 정보를 불러오는 기능](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Using-Json-Data#Achievement)
 
-#### UserAchi.cs
+#### UserPowerUp.cs
 - 필요한 변수 선언
 ```cs
 [SerializeField] TMP_Text mMoneyText;    // Money를 보여줄 수 있는 Text Object
-[SerializeField] TMP_Text mAchiText;  // 잠금해체 : 0/39 처럼 보유하고 있는 개수와 총 개수를 보여줄 수 있는 Text Object
-[SerializeField] Toggle mCompleteHide; // 완료한 도전과제를 숨길 수 있는 Toggle Object
-[SerializeField] GameObject[] mAchiObject; // 모든 도전과제 GameObject Array
-
-private int mAchiCount= 0;                // 보유하고 있는 도전과제의 개수
-```
-
-- [ButtonHide](#)를 통해 완료한 도전과제를 보이지 않게 하는 기능
-```cs
-public void CompleteHide()
-{
-    if (mCompleteHide.GetComponent<Toggle>().isOn) // 완료한 도전과제를 숨기는 Toggle이 체크 되어 있다면
-    {
-        for (int i = 1; i <= Constants.MAX_ACHIEVEMENT_NUMBER; i++)
-        {
-            if (UserInfo.instance.UserDataSet.BAchievements[i]) // 모든 도전과제를 조회해서 완료된 것을 찾는다.
-            {
-                mAchiObject[i - 1].SetActive(false); // 해당 도전과제를 SetActive로 비활성화 시킨다.
-            }
-        }
-    }
-    else // 완료한 도전과제를 숨기는 Toggle이 체크 되어 있지 않다면
-    {
-        for (int i = 1; i <= Constants.MAX_ACHIEVEMENT_NUMBER; i++)
-        {
-            if (UserInfo.instance.UserDataSet.BAchievements[i]) // 모든 도전과제를 조회해서 완료된 것을 찾는다.
-            {
-                mAchiObject[i - 1].SetActive(true); // 해당 도전과제를 SetActive로 활성화 시킨다.
-            }
-        }
-    }
-}
 ```
 
 - [MoneyText](#MoneyText)를 UserInfo 클래스에서 정보를 가져와 출력하는 기능
 ```cs
 private void SetMoneyText(){
     mMoneyText.text = UserInfo.instance.UserDataSet.Gold.ToString();
-}
-```
-
-- [AchiName](#AchiName)에 UserInfo 클래스에서 Achievement의 총 개수와 획득하고 있는 개수 정보를 가져와 출력하는 기능
-```cs
-private void SetCollectionText()
-{
-    for(int i = 0; i < Constants.MAX_ACHIEVEMENT_NUMBER; i++)
-    {
-        if(UserInfo.instance.UserDataSet.BAchievements[i])
-        {
-            mAchiCount++;
-        }
-    }
-    mAchiText.text = "잠금 해제됨 : " + mAchiCount.ToString() + " / " + Constants.MAX_ACHIEVEMENT_NUMBER;
 }
 ```
 
@@ -326,47 +279,6 @@ UI - Text-TextMeshPro를 선택한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/eb847484-39a7-40f1-9620-70d2a285d78f)
 
-## ButtonHide
-- 완료된 도전과제를 숨기는 Toggle
-
-Hierarchy에서 ButtonHide안에 Text(TMP), Toggle을 넣는다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/06fb6e96-4751-4f39-8a1a-f7090f060f9a)
-
-UI - Image를 선택한다.
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/df608090-e67c-43f6-91cf-caeefc1cd1ed)
-
-#### Text(TMP)
-UI - Text-TextMeshPro를 선택한다.
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/a32c52aa-cfc9-4aae-9912-21544461d2c5)
-
-#### Toggle
-UI - Toggle를 선택한다.
-
-AchiManager의 CompleteHide를 Toggle에 넣어준다.
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/925bd90c-a489-4bf1-a58a-9e8bf99f790b)
-
-Background
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/c04a1ee9-5958-4fdb-b008-a907c8e1fbc4)
-
-Checkmark
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/0a792a6e-e543-4346-b489-a1d6a0b748c8)
-
 ## ButtonBack
 - 뒤로 가기 버튼
 <img src="https://user-images.githubusercontent.com/102153681/216552544-63e3b57a-2160-4ce4-bbb5-985c355e4d02.png" width="80">
@@ -419,14 +331,14 @@ UI - Text-TextMeshPro를 선택한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5687f7f6-67d6-412d-a35e-ab42c047d29d)
 
-## AchiManager
-- UserAchi.cs와 SceneMove.cs를 넣어준다.
+## PowerUpManager
+- UserPowerUp.cs와 SceneMove.cs를 넣어준다.
 
 Create Empty를 선택한다.
 
 다음 사진과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/9410acd5-7516-476c-bebe-6b4f748fb421)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/4f61c371-ad33-416e-837e-597524512286)
 
 ## 폰트
 
