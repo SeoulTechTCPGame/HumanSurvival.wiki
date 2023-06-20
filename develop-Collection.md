@@ -85,7 +85,7 @@ if (!UserInfo.instance.UserDataSet.Collection[mItemIndex]) {
 [SerializeField] TMP_Text mMoneyText;    // Money를 보여줄 수 있는 Text Object
 [SerializeField] TMP_Text mCollectText;  // Collection : 0/60 처럼 보유하고 있는 개수와 총 개수를 보여줄 수 있는 Text Object
 
-int mCollectionCount = 0;                // 보유하고 있는 Collection의 개수
+private int mCollectionCount = 0;                // 보유하고 있는 Collection의 개수
 ```
 
 - [MoneyText](#MoneyText)를 UserInfo 클래스에서 정보를 가져와 출력하는 기능
