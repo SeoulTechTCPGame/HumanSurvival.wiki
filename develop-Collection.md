@@ -15,6 +15,9 @@
 ## 완성본
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/81e05521-7108-4fa9-9f43-72e425c52c53)
 
+## 완성 Hierarchy
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/3cd54ee8-d0c3-435e-8cfe-49a97c885de6)
+
 ## Script
 
 #### CollectionItemInfo.cs
