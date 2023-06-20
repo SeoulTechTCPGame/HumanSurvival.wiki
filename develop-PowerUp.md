@@ -17,7 +17,7 @@
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/afed3385-0cfe-499e-a269-ad2b5f961d3a)
 
 ## 완성 Hierarchy
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/426aaed8-ac6b-46ea-9baa-5fe0d249e817)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/9f0e8d18-139c-4f68-9b91-c6c6c371ccce)
 
 ## Script
 
@@ -433,156 +433,205 @@ Create Empty를 선택한다.
 Font Asset : Maplestory Bold SDF
 
 ## ScriptCode
-- [AchiInfo.cs](#AchiInfo)
-- [UserAchi.cs](#UserAchi)
+- [ChargePowerUp.cs](#ChargePowerUp)
+- [PowerUpInfo.cs](#PowerUpInfo)
+- [UserPowerUp.cs](#UserPowerUp)
 
-#### AchiInfo
+#### ChargePowerUp
 ```cs
 using UnityEngine;
 using UnityEngine.UI;
-using UnityEngine.EventSystems;
-using TMPro;
 
-[System.Serializable]
-class AchiData
+public class ChargePowerUp : MonoBehaviour
 {
-    public string Explain;
-    public string Obtain;
-}
+    public int NowAccessoryIndex;
 
-[System.Serializable]
-class AchiInfoData
-{
-    public AchiData[] Achievement;
-}
+    [SerializeField] GameObject[] mAccessory;
+    [SerializeField] GameObject mChargeObject;
+    [SerializeField] GameObject mActiveObject;
+    [SerializeField] Toggle mActiveToggle;
+    
+    private float[] mUpgradeStat = new float[16] { 0.05f, 1, 0.1f, 0.1f, -0.025f, 0.05f, 0.1f, 0.15f, 1, 0.05f, 0.25f, 0.1f, 0.03f, 0.1f, 0.1f, 1 };
+    private float[] mTempSaveStat = new float[16];
 
-public class AchiInfo : MonoBehaviour, IPointerEnterHandler
-{
-    [SerializeField] int mAchi;
-    [SerializeField] GameObject mContext;
-    [SerializeField] GameObject mExplainBG;
-
-    private Toggle mThisAchiToggle;
-    private TMP_Text mThisAchiName;
-    private Image mThisAchiIamge;
-    private Image mAchiImageBG;
-    private Image mAchiImage;
-    private TMP_Text mAchiName;
-    private TMP_Text mAchiExplain;
-    private TMP_Text mAchiObtain;
-    private AchiInfoData mInfoData;
-    private string mExplain;
-    private string mObtain;
-
-    private void Awake() 
+    public void Charge()
     {
-        Transform achi = mContext.transform.GetChild(mAchi - 1);
-
-        mThisAchiToggle = achi.GetComponent<Toggle>();
-        mThisAchiName = achi.transform.Find("ObtainExplain").GetComponent<TextMeshProUGUI>();
-        mThisAchiIamge = achi.transform.Find("AchiImage").GetComponent<Image>();
-        mAchiImageBG = mExplainBG.GetComponent<Image>();
-        mAchiImage = mExplainBG.transform.Find("AchiImage").GetComponent<Image>();
-        mAchiName = mExplainBG.transform.Find("AchiName").GetComponent<TextMeshProUGUI>();
-        mAchiExplain = mExplainBG.transform.Find("AchiExplain").GetComponent<TextMeshProUGUI>();
-        mAchiObtain = mExplainBG.transform.Find("AchiObtain").GetComponent<TextMeshProUGUI>();
-    }
-    private void Start()
-    {
-        mInfoData = JsonUtility.FromJson<AchiInfoData>(Resources.Load<TextAsset>("GameData/ItemExplainDataKorean").ToString());
-        this.mExplain = mInfoData.Achievement[mAchi-1].Explain;
-        this.mObtain = mInfoData.Achievement[mAchi-1].Obtain;
-
-        if (UserInfo.instance.UserDataSet.BAchievements[mAchi]) 
+        if(UserInfo.instance.UserDataSet.Gold > UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex] && UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] != mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel)
         {
-            mThisAchiToggle.GetComponent<Toggle>().isOn = true;
+            UserInfo.instance.ConsumeGold(-UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex]);
+            for (int i = 0; i < mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel; i++)
+            {
+                if (UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] == i)
+                {
+                    mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryToggle[i].isOn = true;
+                    UserInfo.instance.UpdatePowerUpLevel(NowAccessoryIndex);
+                    UserInfo.instance.UpdatePowerUpStat(NowAccessoryIndex, mUpgradeStat[NowAccessoryIndex]);
+                    break;
+                }
+            }
+            for (int i = 0; i < 16; i++)
+            {
+                UserInfo.instance.UpdatePowerUpCash(i);
+            }
+            mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex].ToString();
         }
-        mThisAchiName.text = this.mExplain;
-    }
-    public void OnPointerEnter(PointerEventData eventData)
-    {
-        if (UserInfo.instance.UserDataSet.BAchievements[mAchi])
+        if(UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] == mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel)
         {
-            mAchiName.text = "획득";
-            mAchiImageBG.color = new Color(0f, 1f, 1f, 1f);
+            mTempSaveStat[NowAccessoryIndex] = UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex];
+            mChargeObject.SetActive(false);
+            mActiveObject.SetActive(true);
+        }
+    }
+    public void Refund()
+    {
+        for (int i = 0; i < 16; i++)
+        {
+            for (int j = 0; j < mAccessory[i].GetComponent<PowerUpInfo>().AccessoryMaxLevel; j++)
+            {
+                mAccessory[i].GetComponent<PowerUpInfo>().AccessoryToggle[j].isOn = false;
+            }
+            UserInfo.instance.RefundPowerUpLevel(i);
+            UserInfo.instance.RefundPowerUpStat(i);
+            UserInfo.instance.RefundPowerUpCash(i);
+        }
+        UserInfo.instance.ConsumeGold(UserInfo.instance.UserDataSet.ConsumedGold);
+        UserInfo.instance.RefundGold();
+        mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex].ToString();
+        mChargeObject.SetActive(true);
+        mActiveObject.SetActive(false);
+    }
+    public void StatActive()
+    {
+        if(mActiveToggle.isOn)
+        {
+            UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = mTempSaveStat[NowAccessoryIndex];
         }
         else
         {
-            mAchiName.text = "";
-            mAchiImageBG.color = new Color(0.5f, 0.5f, 0.5f, 1f);
+            UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = 0;
         }
-        
-        mAchiExplain.text = this.mExplain;
-        mAchiObtain.text = this.mObtain;
-        mAchiImage.GetComponent<Image>().sprite = mThisAchiIamge.GetComponent<Image>().sprite;
     }
 }
 ```
 
-#### UserAchi
+#### PowerUpInfo
 ```cs
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
+using System.Collections.Generic;
 using TMPro;
 
-public class UserAchi : MonoBehaviour
+[System.Serializable]
+class PowerUpData
 {
-    [SerializeField] TMP_Text       mMoneyText;
-    [SerializeField] TMP_Text       mAchiText;
-    [SerializeField] Toggle         mCompleteHide;
-    [SerializeField] GameObject[]   mAchiObject;
+    public string Explain;
+    public int AccessoryLevel;
+}
 
-    private int mAchiCount = 0;
+[System.Serializable]
+class PowerUpInfoData
+{
+    public PowerUpData[] PowerUp;
+}
+
+public class PowerUpInfo : MonoBehaviour, IPointerDownHandler
+{
+    public TMP_Text AccessoryCash;
+    public List<Toggle> AccessoryToggle;
+    public int AccessoryMaxLevel;
+
+    [SerializeField] int mAccessoryIndex;
+    [SerializeField] GameObject mContext;
+    [SerializeField] GameObject mExplainBG;
+
+    private Image mThisAccessoryIamge;
+    private TMP_Text mThisAccessoryName;
+    private Image mAccessoryImage;
+    private TMP_Text mAccessoryName;
+    private TMP_Text mAccessoryExplain;
+    private Button mChargeButton;
+    private GameObject mChargeObject;
+    private GameObject mActiveObject;
+    private PowerUpInfoData mInfoData;
+    private string mExplain;
+
+    private void Awake() 
+    {
+        Transform accessory = mContext.transform.GetChild(mAccessoryIndex - 1);
+
+        mThisAccessoryName = accessory.transform.GetChild(0).GetComponent<TextMeshProUGUI>();
+        mThisAccessoryIamge = accessory.transform.GetChild(1).GetComponent<Image>();
+        mAccessoryImage = mExplainBG.transform.Find("AccessoryImage").GetComponent<Image>();
+        mAccessoryName = mExplainBG.transform.Find("AccessoryName").GetComponent<TextMeshProUGUI>();
+        mAccessoryExplain = mExplainBG.transform.Find("AccessoryExplain").GetComponent<TextMeshProUGUI>();
+        mChargeObject = mExplainBG.transform.Find("ChargeObject").gameObject;
+        mActiveObject = mExplainBG.transform.Find("ActiveObject").gameObject;
+        mChargeButton = mChargeObject.transform.Find("ChargeButton").GetComponent<Button>();
+        AccessoryCash = mChargeObject.transform.Find("Charge").GetComponent<TextMeshProUGUI>();
+        for(int i = 2; i < accessory.transform.childCount; i++)
+        {
+            AccessoryToggle.Add(accessory.transform.GetChild(i).GetComponent<Toggle>());
+        }
+    }
+    private void Start() 
+    {   
+        mInfoData = JsonUtility.FromJson<PowerUpInfoData>(Resources.Load<TextAsset>("GameData/ItemExplainDataKorean").ToString());
+        this.mExplain = mInfoData.PowerUp[mAccessoryIndex-1].Explain;
+        this.AccessoryMaxLevel = mInfoData.PowerUp[mAccessoryIndex-1].AccessoryLevel;
+
+        for (int i = 0; i < UserInfo.instance.UserDataSet.PowerUpLevel[mAccessoryIndex - 1]; i++)
+        {
+            AccessoryToggle[i].isOn = true;
+        }
+    }
+    public void OnPointerDown(PointerEventData eventData) 
+    {
+        mAccessoryName.text = mThisAccessoryName.text;
+        mAccessoryExplain.text = this.mExplain;
+        mAccessoryImage.GetComponent<Image>().sprite = mThisAccessoryIamge.GetComponent<Image>().sprite;
+        mChargeButton.GetComponent<ChargePowerUp>().NowAccessoryIndex = mAccessoryIndex - 1;
+        AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[mAccessoryIndex - 1].ToString();
+        if(UserInfo.instance.UserDataSet.PowerUpLevel[mAccessoryIndex - 1] == AccessoryMaxLevel)
+        {
+            mChargeObject.SetActive(false);
+            mActiveObject.SetActive(true);
+        }
+        else
+        {
+            mChargeObject.SetActive(true);
+            mActiveObject.SetActive(false);
+        }
+    }
+}
+```
+
+#### UserPowerUp
+```cs
+using UnityEngine;
+using TMPro;
+
+public class UserPowerUp : MonoBehaviour
+{
+    [SerializeField] TMP_Text mMoneyText;
 
     private void Start()
     {
         SetMoneyText();
-        SetCollectionText();
     }
+
     private void Update()
     {
         if(Input.GetKeyDown(KeyCode.Escape))
         {
             GetComponent<SceneMove>().ToBack();
         }
+        SetMoneyText();
     }
-    public void CompleteHide()
-    {
-        if (mCompleteHide.GetComponent<Toggle>().isOn)
-        {
-            for (int i = 1; i <= Constants.MAX_ACHIEVEMENT_NUMBER; i++)
-            {
-                if (UserInfo.instance.UserDataSet.BAchievements[i])
-                {
-                    mAchiObject[i - 1].SetActive(false);
-                }
-            }
-        }
-        else
-        {
-            for (int i = 1; i <= Constants.MAX_ACHIEVEMENT_NUMBER; i++)
-            {
-                if (UserInfo.instance.UserDataSet.BAchievements[i])
-                {
-                    mAchiObject[i - 1].SetActive(true);
-                }
-            }
-        }
-    }
+
     private void SetMoneyText()
     {
         mMoneyText.text = UserInfo.instance.UserDataSet.Gold.ToString();
-    }
-    private void SetCollectionText()
-    {
-        for(int i = 0; i < Constants.MAX_ACHIEVEMENT_NUMBER; i++)
-        {
-            if(UserInfo.instance.UserDataSet.BAchievements[i])
-            {
-                mAchiCount++;
-            }
-        }
-        mAchiText.text = "잠금 해제됨 : " + mAchiCount.ToString() + " / " + Constants.MAX_ACHIEVEMENT_NUMBER;
     }
 }
 ```
