@@ -213,6 +213,8 @@ Viewport
 Content
 - Content안에 [Achi](#Achi)를 넣는다.
 
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/b34d4e60-a720-49f8-892e-3b86ac84b7db)
+
 다음 그림과 같이 세팅한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/98d66a59-7400-4e82-8cc4-89865030cb9e)
