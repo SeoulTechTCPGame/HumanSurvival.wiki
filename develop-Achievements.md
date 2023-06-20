@@ -281,9 +281,10 @@ UI - Image를 선택한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/9bbbbb98-3d2f-47ea-a201-508c5cfe9e52)
 
-
 ## Explain
 - 마우스를 올리면 해당하는 도전과제에 대한 설명 출력
+
+Hierarchy에서 ExplainBG안에 AchiImage, AchiName, AchiExplain, AchiObtain을 넣는다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5525d794-1f13-40e3-8ffe-bd2e8db41a0a)
 
@@ -324,6 +325,8 @@ UI - Text-TextMeshPro를 선택한다.
 
 ## ButtonHide
 - 완료된 도전과제를 숨기는 Toggle
+
+Hierarchy에서 ButtonHide안에 Text(TMP), Toggle을 넣는다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/06fb6e96-4751-4f39-8a1a-f7090f060f9a)
 
