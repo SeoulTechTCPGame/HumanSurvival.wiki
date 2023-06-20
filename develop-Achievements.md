@@ -98,7 +98,7 @@ if (UserInfo.instance.UserDataSet.BAchievements[mAchi])
 private int mAchiCount= 0;                // 보유하고 있는 도전과제의 개수
 ```
 
-- [ButtonHide](#)를 통해 완료한 도전과제를 보이지 않게 하는 기능
+- [ButtonHide](#ButtonHide)를 통해 완료한 도전과제를 보이지 않게 하는 기능
 ```cs
 public void CompleteHide()
 {
