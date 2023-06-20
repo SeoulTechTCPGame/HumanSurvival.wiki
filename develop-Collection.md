@@ -202,14 +202,13 @@ Handle
 
 ## Item
 - Scroll View의 Content 내용이다.
+- [CollectionItemInfo.cs](#CollectionItemInfo) script와 연결된다.
 
 UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/b9e0b279-4623-4322-a05b-d2718fc33e72)
-
-[CollectionItemInfo.cs](#CollectionItemInfo) script와 연결된다.
 
 ## Explain
 - 마우스를 올리면 해당하는 Collection에 대한 설명 출력
