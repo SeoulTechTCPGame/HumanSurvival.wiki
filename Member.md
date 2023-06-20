@@ -47,7 +47,7 @@
 # [유혁진](https://github.com/yhj0329)
 - [develop-Collection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Collection)
 - [develop-Achievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Achievements)
-- [develop-PowerUp]()
+- [develop-PowerUp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-PowerUp)
 - [develop-Gralic]()
 - [develop-KnockBack]()
 - [develop-WeaponDamage]()
