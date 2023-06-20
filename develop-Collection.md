@@ -8,6 +8,7 @@
 * [Explain](#Explain)
 * [ButtonBack](#ButtonBack)
 * [Money](#Money)
+* [CollectionManager](#CollectionManager)
 * [폰트](#폰트)
 * [ScriptCode](#ScriptCode)
 
@@ -291,6 +292,15 @@ UI - Text-TextMeshPro를 선택한다.
 다음 사진과 같이 세팅한다.
 
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5687f7f6-67d6-412d-a35e-ab42c047d29d)
+
+## CollectionManager
+- UserCollection.cs와 SceneMove.cs를 넣어준다.
+
+Create Empty를 선택한다.
+
+다음 사진과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/127e40e3-f14f-44b9-8138-ad5188d5140f)
 
 ## 폰트
 
