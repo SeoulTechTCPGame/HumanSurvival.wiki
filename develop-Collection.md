@@ -177,6 +177,8 @@ Viewport
 Content
 - Content안에 [item](#Item)을 넣는다.
 
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/4d614f0a-a3a0-4d04-8270-4cdfa5e1bdc1)
+
 다음 그림과 같이 세팅한다.
 
 ![5](https://user-images.githubusercontent.com/102153681/216618227-5c3bcce9-fe75-41d4-9de6-ef83e2530e21.PNG)
