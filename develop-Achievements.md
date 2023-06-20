@@ -16,6 +16,9 @@
 ## 완성본
 ![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/afed3385-0cfe-499e-a269-ad2b5f961d3a)
 
+## 완성 Hierarchy
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/426aaed8-ac6b-46ea-9baa-5fe0d249e817)
+
 ## Script
 
 #### AchiInfo.cs
