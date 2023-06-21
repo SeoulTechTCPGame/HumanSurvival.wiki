@@ -105,6 +105,7 @@ public class UserInfo : MonoBehaviour
 {
     public static UserInfo instance;
     public UserData UserDataSet;
+
     private const int JUMP_ACCESSORY = 58;
     private const int JUMP_STAGE = 0;
     
@@ -186,31 +187,41 @@ public class UserInfo : MonoBehaviour
         UserDataSet.NowPowerUpCash[powerUpIndex] = UserDataSet.PowerUpCash[powerUpIndex];
         UserDataManager.instance.SaveData();
     }
-    void UpdateOption()
+    public void UpdatePowerUpActive(int powerUpIndex, bool btemp)
+    {
+        UserDataSet.BPowerUpActive[powerUpIndex] = btemp;
+        UserDataManager.instance.SaveData();
+    }
+    public void RefundPowerUpActive(int powerUpIndex)
+    {
+        UserDataSet.BPowerUpActive[powerUpIndex] = true;
+        UserDataManager.instance.SaveData();
+    }
+    private void UpdateOption()
     {
         // TODO: Option기능 완성되면 추가
         UserDataManager.instance.SaveData();
     }
-    void UnlockCharacter(int characterIndex)
+    private void UnlockCharacter(int characterIndex)
     {
         UserDataSet.BUnlockCharacters[characterIndex] = true;
         UserDataManager.instance.SaveData();
     }
-    void UnlockWeapon(int weaponIndex)
+    private void UnlockWeapon(int weaponIndex)
     {
         UserDataSet.BCollection[(weaponIndex << 1) | 1] = true;
         UserDataManager.instance.SaveData();
     }
-    void UnlockAccessory(int accessoryIndex)
+    private void UnlockAccessory(int accessoryIndex)
     {
         UserDataSet.BCollection[accessoryIndex + JUMP_ACCESSORY] = true;
         UserDataManager.instance.SaveData();
     }
-    bool IsWeaponUnlock(int weaponIndex)
+    private bool IsWeaponUnlock(int weaponIndex)
     {
         return UserDataSet.BCollection[(weaponIndex << 1) | 1];
     }
-    bool IsAccessoryUnlock(int accessoryIndex)
+    private bool IsAccessoryUnlock(int accessoryIndex)
     {
         return UserDataSet.BCollection[accessoryIndex + JUMP_ACCESSORY];
     }
@@ -233,17 +244,21 @@ public class UserData
     public int[] Options;
     public int[] PowerUpLevel = new int[16] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
     public float[] PowerUpStat = new float[16] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+    public float[] PowerUpMaxstat = new float[16] { 0.25f, 3, 0.3f, 0.5f, -0.05f, 0.1f, 0.2f, 0.3f, 1, 0.1f, 0.5f, 0.3f, 0.15f, 0.5f, 0.5f, 1 };
     public int[] PowerUpCash = new int[16] { 200, 600, 200, 200, 900, 300, 300, 300, 5000, 300, 300, 600, 900, 200, 1666, 10000 };
     public int[] NowPowerUpCash = new int[16] { 200, 600, 200, 200, 900, 300, 300, 300, 5000, 300, 300, 600, 900, 200, 1666, 10000 };
+    public bool[] BPowerUpActive = new bool[16] { true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true };
     public bool[] BAchievements;
     public bool[] BCollection;
     public bool[] BUnlockStages;
     public bool[] BUnlockCharacters;
 }
+
 public class UserDataManager : MonoBehaviour
 {
     public static UserDataManager instance;
     public string SavePath;
+
     private void Awake()
     {
         if (instance == null)
