@@ -3,7 +3,7 @@
 ## 목차
 * [Script](#Script)
 * [BackGround](#BackGround)
-* [PowerUp](#PowerUp)
+* [PowerUp](#PowerUp-1)
 * [Accessory](#Accessory)
 * [Explain](#Explain)
 * [ButtonBack](#ButtonBack)
@@ -125,32 +125,54 @@ UI - Image를 선택한다.
 
 Source Image 에 배경 이미지를 넣는다.
 
-## Achievement
-- 도전과제를 나열한 것
+## PowerUp
+- 강화할 Accessory를 나열한 것
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/6afd3d39-c49d-4291-a8c0-0d6c55907835)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/4f42c6e6-647e-478b-92a4-1e0c73104c2b)
 
-Hierarchy에서 AchiBG안에 Achi, Scroll View, ExplainBG를 넣는다.
+Hierarchy에서 PowerUpBG안에 AccessoryChoose, ButtonRefund, Scroll View, ExplainBG를 넣는다.
 
-#### AchiBG
-- 도전과제 배경
+#### PowerUpBG
+- 강화할 Accessory의 배경
 
 UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/7059b861-b3fa-4796-9276-4ebf273d60e9)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/ee3baedf-d87d-4156-9a2b-4222c3429bd5)
 
-#### AchiName
-- 도전과제가 총 몇 개 있는지 출력
+#### AccessoryChoose
+- "강화 선택" 출력
 
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/41e1266a-e212-4ff9-9c2a-21a95723dba6)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/626c73dd-b8ea-4578-95a3-7edf26904fe2)
+
+#### ButtonRefund
+- 강화 골드 환불 버튼
+- [ChargePowerUp.cs](#ChargePowerUp) script와 연결된다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/33d39727-f231-479e-a0c9-77babdca7d63)
+
+UI - Button를 선택한다.
+
+ChargeButton(#ChargeObject)을 Button에 넣고 가지고 있는 ChargePowerUp의 Refund를 연결한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/f4539a5b-6a12-4750-ab05-a73d709cca08)  
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/095b1e55-7f8b-44d3-8183-6aedb5ebe9d0)
+
+Text(TMP)
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/b3a8d72f-6ccb-4680-9eb0-6cec68c5865b)
 
 #### ScrollView
+
 UI - ScrollView를 선택한다.
 
 다음 그림과 같이 세팅한다.
@@ -164,11 +186,11 @@ Viewport
 ![9](https://user-images.githubusercontent.com/102153681/216618372-7893772c-d41a-41b7-be38-d831f9965527.PNG)
 
 Content
-- Content안에 [Achi](#Achi)를 넣는다.
+- Content안에 [Accessory](#Accessory)를 넣는다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/98d66a59-7400-4e82-8cc4-89865030cb9e)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/f99f9e51-87db-44c8-b123-0d496a7e39ba)
 
 Grid Layout Group에서   
 Cell Size는 Content안에 내용물의 크기를 조정한다.   
@@ -192,95 +214,182 @@ Handle
 
 ![8](https://user-images.githubusercontent.com/102153681/216618142-de2313b0-3be9-47f3-a893-0bb2141feda8.PNG)
 
-## Achi
+## Accessory
 - Scroll View의 Content 내용이다.
-- Toggle, Text, Image로 구성되어 있다.
-- [AchiInfo.cs](#AchiInfo) script와 연결된다.
+- Text, AccessoryImage, AccessoryLevel들로 구성되어 있다.
+- [PowerUpInfo.cs](#PowerUpInfo) script와 연결된다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/82377667-e45e-49c8-8429-e1fe86a02fef)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/ed8c329b-d058-4b3d-817c-d6619aec32fe)
 
-UI - Toggle를 선택한다.
+UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/3c8ca97c-1685-4a94-a0fa-7d90df131264)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/1d3bb6f9-1bfd-4b73-bc0d-b25d4612242a)
 
-#### Background
+#### Text(TMP)
+- 강화할 Accessory의 이름이다.
+
+UI - Text-TextMeshPro를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/7ab4565c-751a-4789-b6ea-e364d39333ba)
+
+#### AccessoryImage
+- 강화할 Accessory의 Image이다.
+
+UI - Image를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/f52dc8d6-5489-48e7-aebb-5587a2b74271)
+
+#### AccessoryLevel
+- 강화할 Accessory의 레벨 표시할 Toggle이다.
+
+UI - Toggle를 선택한다.
+
+다음 그림과 같이 세팅한다.  
+이때 PosX좌표는 Accessory의 레벨에 맞게 잘 설정하면 된다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/65f39f3b-0479-4050-af29-9a933c36c0fc)
+
+Background
 - Toggle의 배경이다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/560a472e-4afd-4b21-ae41-7db0010aa256)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/02576487-e4a0-429b-8e12-9d6762d90099)
 
 Checkmark
 - Toggle의 체크표시다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/a7489f5c-d898-4839-b7d0-91ec86c95faa)
-
-#### ObtainExplain
-- 해당 도전과제의 획득조건이다.
-
-UI - Text-TextMeshPro를 선택한다.
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5e562274-7fad-4162-8a19-1d02a204ee6a)
-
-#### AchiImage
-- 해당하는 도전과제 이미지다.
-
-UI - Image를 선택한다.
-
-다음 그림과 같이 세팅한다.
-
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/9bbbbb98-3d2f-47ea-a201-508c5cfe9e52)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d9ae7519-63c8-4764-a897-a83604034870)
 
 ## Explain
-- 마우스를 올리면 해당하는 도전과제에 대한 설명 출력
+- 마우스를 올리면 해당하는 강화할 목록에 대한 설명 출력
 
-Hierarchy에서 ExplainBG안에 AchiImage, AchiName, AchiExplain, AchiObtain을 넣는다.
+Hierarchy에서 ExplainBG안에 AccessoryName, AccessoryImage, AccessoryExplain, ChargeObject, ActiveObject을 넣는다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/5525d794-1f13-40e3-8ffe-bd2e8db41a0a)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/2d8cc315-5f9a-49b6-8ff5-bcb8d0092fff)
 
 #### ExplainBG
 UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/f48a8ded-2b72-4570-b428-7a571e21b0df)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/ad44f08a-c055-4afc-9bb5-b63e4bc9e6fc)
 
-#### AchiImage
+#### AccessoryName
+UI - Text-TextMeshPro를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/976c9315-3856-4e75-b328-576cfcd4aded)
+
+#### AccessoryImage
 UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/c6abc384-7f67-46d2-a50f-284afc5e7002)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/1a2f8e55-bf01-42bd-bef1-91ea7764e083)
 
-#### AchiName
+#### AccessoryExplain
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/28d2152e-fc22-4545-adea-5ef800430ba0)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d3bc019b-4e45-47f1-a5e3-688a4505dfed)
 
-#### AchiExplain
+#### ChargeObject
+- 강화하는 데 드는 비용과 구입 Button이다.
+
+Create Empty Child를 선택한다.
+
+Hierarchy에서 ChargeObject안에 ChargeButton, Charge를 넣는다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/b7abb712-9587-4754-8a64-7a31668aebef)
+
+ChargeButton
+- [ChargePowerUp.cs](#ChargePowerUp) script를 넣고 ChargePowerUp의 Charge를 Button과 연결한다.
+
+UI - Button를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/3b7945f4-bbd7-445b-8352-4ed8d57d8245)  
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/100b229c-c4d4-4f10-90ae-5726a1e760c0)
+
+Text(TMP)
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/e63c2274-59c5-4e29-8781-c9a1c5d0214e)
+
+Charge
+
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/edc2f9df-1637-4a67-9cb7-1d46db9abd22)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d8426ec6-cdf6-41f3-914d-0652f4727206)
 
-#### AchiObtain
+MoneyIcon(1)
+
+UI - Image를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/024f4a77-139c-46f4-9c68-c10ef0384393)
+
+#### ActiveObject
+- 전부 강화하면 해당 Accessory를 활성화/비활성화를 결정하는 Toggle이다.
+
+Create Empty Child를 선택한다.
+
+Hierarchy에서 ActiveObject안에 InGameActiveToggle, InGameActive를 넣는다.
+
+그리고 SetActive를 false로 한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d2265104-151e-409c-abde-0cff288ea69c)
+
+InGameActiveToggle
+- ChargeButton을 Toggle Object에 넣고 ChargePowerUp의 StatActive를 Toggle과 연결한다.
+
+UI - Toggle를 선택한다.
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/98b78aee-7ab0-4c9d-9a35-30917dc6b7e2)
+
+Background
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d3c01722-1635-42a3-8ed3-76af958b7014)
+
+Checkmark
+
+다음 그림과 같이 세팅한다.
+
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/03d30980-6aca-40fa-ab85-6cfcf9715f2e)
+
+InGameActive
+
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/eb847484-39a7-40f1-9620-70d2a285d78f)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/7532120b-f34f-4dc4-967d-ee556a74361e)
 
 ## ButtonBack
 - 뒤로 가기 버튼
+- [SceneMove.cs](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove)와 script 연결되어 ToBack 메소드를 사용한다.
 <img src="https://user-images.githubusercontent.com/102153681/216552544-63e3b57a-2160-4ce4-bbb5-985c355e4d02.png" width="80">
 
 UI - Button-TextMeshPro을 선택한다.   
