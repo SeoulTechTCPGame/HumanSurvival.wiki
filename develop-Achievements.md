@@ -330,6 +330,7 @@ UI - Text-TextMeshPro를 선택한다.
 
 ## ButtonHide
 - 완료된 도전과제를 숨기는 Toggle
+- [UserAchi.cs](#UserAchi)와 script 연결되어 CompleteHide 메소드를 사용한다.
 
 Hierarchy에서 ButtonHide안에 Text(TMP), Toggle을 넣는다.
 
@@ -371,6 +372,7 @@ Checkmark
 
 ## ButtonBack
 - 뒤로 가기 버튼
+- [SceneMove.cs](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove)와 script 연결되어 ToBack 메소드를 사용한다.
 <img src="https://user-images.githubusercontent.com/102153681/216552544-63e3b57a-2160-4ce4-bbb5-985c355e4d02.png" width="80">
 
 UI - Button-TextMeshPro을 선택한다.   
