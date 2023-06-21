@@ -21,67 +21,169 @@
 ## Script
 
 #### ChargePowerUp.cs
+- 필요한 변수 선언
+```cs
+[SerializeField] GameObject[] mAccessory;  // 가지고 있는 모든 Accessory GameObject
+[SerializeField] GameObject mChargeObject; // 강화 구입 버튼이 담겨있는 GameObject
+[SerializeField] GameObject mActiveObject; // 활성화/비활성화 Toggle이 담겨있는 GameObject
+[SerializeField] Toggle mActiveToggle;     // mActiveObject 안에 있는 Toggle
+
+private float[] mUpgradeStat = new float[16] { 0.05f, 1, 0.1f, 0.1f, -0.025f, 0.05f, 0.1f, 0.15f, 1, 0.05f, 0.25f, 0.1f, 0.03f, 0.1f, 0.1f, 1 }; // 한번 강화시 올라가는 Stat의 양
+```
+
+- 강화 버튼
+```cs
+public void Charge()
+{
+    if(UserInfo.instance.UserDataSet.Gold > UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex] && UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] != mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel)
+    { // 가지고 있는 Gold가 해당 Accessory 강화에 드는 돈보다 많고 강화가 MaxLevel까지 안됐을 때
+        UserInfo.instance.ConsumeGold(-UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex]); // 골드를 소비한다.
+        for (int i = 0; i < mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel; i++)
+        { // 해당하는 Level에 맞는 체크 표시, 현재 Level 저장, 스텟 증가
+            if (UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] == i)
+            {
+                mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryToggle[i].isOn = true;
+                UserInfo.instance.UpdatePowerUpLevel(NowAccessoryIndex);
+                UserInfo.instance.UpdatePowerUpStat(NowAccessoryIndex, mUpgradeStat[NowAccessoryIndex]);
+                break;
+            }
+        }
+        for (int i = 0; i < 16; i++)
+        {
+            UserInfo.instance.UpdatePowerUpCash(i); // 한번 강화시 다른 모든 강화비용이 증가한다.
+        }
+        mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex].ToString(); // 증가한 강화 비용 출력
+    }
+    if(UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] == mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel)
+    { // 해당 Accessory Level이 MaxLevel이면 활성화/비활성화 버튼을 생성하고 구입 버튼을 제거한다.
+        mActiveToggle.GetComponent<Toggle>().isOn = UserInfo.instance.UserDataSet.BPowerUpActive[NowAccessoryIndex]; // 저장된 활성화/비활성화 정보를 가져와 출력
+        mChargeObject.SetActive(false);
+        mActiveObject.SetActive(true);
+    }
+```
+
+- 환불 버튼
+```cs
+public void Refund()
+{
+    for (int i = 0; i < 16; i++)
+    { // 모든 Accessory를 순회하면서 Level당 체크표시, 현재 Level, Stat, 강화비용, 활성화/비활성화를 모두 초기화한다.
+        for (int j = 0; j < mAccessory[i].GetComponent<PowerUpInfo>().AccessoryMaxLevel; j++)
+        {
+            mAccessory[i].GetComponent<PowerUpInfo>().AccessoryToggle[j].isOn = false;
+        }
+        UserInfo.instance.RefundPowerUpLevel(i);
+        UserInfo.instance.RefundPowerUpStat(i);
+        UserInfo.instance.RefundPowerUpCash(i);
+        UserInfo.instance.RefundPowerUpActive(i);
+    }
+    UserInfo.instance.ConsumeGold(UserInfo.instance.UserDataSet.ConsumedGold); // 사용한 골드를 환불한다.
+    UserInfo.instance.RefundGold(); // 사용한 골드를 초기화 한다.
+    mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[NowAccessoryIndex].ToString(); // 초기화한 강화 비용을 출력
+    mChargeObject.SetActive(true); // 구입 버튼 생성
+    mActiveObject.SetActive(false); // 활성화/비활성화 Toggle 제거
+}
+```
+
+- 활성화/비활성화 버튼
+```cs
+public void StatActive()
+{
+    if(mActiveToggle.isOn)
+    { // 활성화 상태면
+        UserInfo.instance.UpdatePowerUpActive(NowAccessoryIndex, true); // 활성화 상태를 저장한다.
+        UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = UserInfo.instance.UserDataSet.PowerUpMaxstat[NowAccessoryIndex]; // 활성화 Toggle이면 이미 MaxLevel이니 Stat에 최대 Stat을 적용시킨다.
+    }
+    else
+    { // 비활성화 상태면
+        UserInfo.instance.UpdatePowerUpActive(NowAccessoryIndex, false); // 비활성화 상태를 저장한다.
+        UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = 0; // 현재 Stat을 0으로 바꿔서 비활성화 한다.
+    }
+}
+```
 
 #### PowerUpInfo.cs
 - 필요한 변수 선언
 ```cs
-[SerializeField] int mAchi;                // 해당 도전과제별 인덱스로 각 도전과제을 구분한다.
-[SerializeField] GameObject mContext;      // 도전과제(Toggle)을 Child로 가지고 있는 Parent Component
-[SerializeField] GameObject mExplainBG;    // 해당 아이템을 설명할 Image, Name, Explain을 담고 있는 Parent Component
+public TMP_Text AccessoryCash;          // 강화 비용 변수
+public List<Toggle> AccessoryToggle;    // 해당 Accessory의 강화 표시 Toggle
+public int AccessoryMaxLevel;           // 해당 Accessory의 최대 Level
 
-private Toggle mThisAchiToggle;            // 해당 도전과제의 Toggle, 즉 체크 표시를 담당하는 Component
-private TMP_Text mThisAchiName;            // 해당 도전과제의 Name을 의미하는 Component
-private Image mThisAchiIamge;              // 해당 도전과제의 Image를 의미하는 Component
-private Image mAchiImageBG;                // ExplainBG의 배경을 구성하는 ExplainBG의 Child인 Image Component
-private Image mAchiImage;                  // Explain의 도전과제 Image를 구성하는 ExplainBG의 Child인 Image Component
-private TMP_Text mAchiName;                // Explain의 도전과제 Name("획득")을 구성하는 ExplainBG의 Child인 Image Component
-private TMP_Text mAchiExplain;             // Explain의 도전과제 설명을 구성하는 ExplainBG의 Child인 Image Component
-private TMP_Text mAchiObtain;              // Explain의 도전과제 획득조건을 구성하는 ExplainBG의 Child인 Image Component
+[SerializeField] int mAccessoryIndex;   // 현재 Accessory의 Index로 각 Accessory를 구분한다.
+[SerializeField] GameObject mContext;   // Accessory을 Child로 가지고 있는 Parent Component
+[SerializeField] GameObject mExplainBG; // 해당 아이템을 설명할 Image, Name, Explain, ChargeObject, ActiveObject을 담고 있는 Parent Component
 
-private AchiInfoData mInfoData;            // Json파일에서 받아올 정보를 저장하는 변수
-private string mExplain;                   // 해당 Item의 Explain
-private string mObtain;                    // 해당 Item의 획득조건
-
-private void Awake()                       // Inspector창에서 하나하나 Object를 넣어주는 일을 줄이기 위한 Find 기능
+private Image mThisAccessoryIamge;      // 해당 Accessory의 Image
+private TMP_Text mThisAccessoryName;    // 해당 Accessory의 Name
+private Image mAccessoryImage;          // Explain의 AccessoryImage를 구성하는 ExplainBG의 Child인 Image Component
+private TMP_Text mAccessoryName;        // Explain의 AccessoryName를 구성하는 ExplainBG의 Child인 Image Component
+private TMP_Text mAccessoryExplain;     // Explain의 AccessoryExplain를 구성하는 ExplainBG의 Child인 Image Component
+private Button mChargeButton;           // Explain의 강화 버튼
+private GameObject mChargeObject;       // Explain에서 강화 버튼과 해당 강화 비용을 출력하는 Object를 가지고 있는 GameObject
+private GameObject mActiveObject;       // Explain에서 활성화/비활성화 Toggle Object를 가지고 있는 GameObject
+private PowerUpInfoData mInfoData;      // Json파일에서 받아올 정보를 저장하는 변수
+private string mExplain;                // 해당 Accessory의 Explain
+ 
+private void Awake()                    // Inspector창에서 하나하나 Object를 넣어주는 일을 줄이기 위한 Find 기능
 {
-    Transform achi = mContext.transform.GetChild(mAchi - 1); // Parent인 Context의 Child 중 해당 Index를 통해 찾으면 해당하는 도전과제를 찾을 수 있다.
-    
-    mThisAchiToggle = achi.GetComponent<Toggle>(); // 해당하는 도전과제의 Toggle을 Find한다.(왜냐하면 Context에 담긴게 Toggle Component이기 때문이다.)
-    mThisAchiName = achi.transform.Find("ObtainExplain").GetComponent<TextMeshProUGUI>(); // 해당하는 도전과제의 획득조건을 표시해주는 TMP Component를 Find한다.
-    mThisAchiIamge = achi.transform.Find("AchiImage").GetComponent<Image>(); // 해당하는 도전과제의 이미지를 표시해주는 Image Component를 Find한다.
-    mAchiImageBG = mExplainBG.GetComponent<Image>(); // ExplainBG가 Image이기 때문에 ExplainBG의 Image Component를 Find한다.
-    mAchiImage = mExplainBG.transform.Find("AchiImage").GetComponent<Image>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
-    mAchiName = mExplainBG.transform.Find("AchiName").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
-    mAchiExpl1an = mExplainBG.transform.Find("AchiExplain").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
-    mAchiObtain = mExplainBG.transform.Find("AchiObtain").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
-}
-```
+    Transform accessory = mContext.transform.GetChild(mAccessoryIndex - 1); // Parent인 Context의 Child 중 해당 Index를 통해 찾으면 해당하는 Accessory을 찾을 수 있다.
 
-- [Achi](#Achi)에서 마우스를 올리면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
-```cs
-public void OnPointerEnter(PointerEventData eventData) {
-    if (UserInfo.instance.UserDataSet.BAchievements[mAchi])
-    {
-        mAchiName.text = "획득";                         // UserDataSet에서 도전과제를 획득했다면 Name에 "획득"을 표시한다.
-        mAchiImageBG.color = new Color(0f, 1f, 1f, 1f); // 도전과제가 있다면 ExplainBG의 밝기를 올린다.
+    mThisAccessoryName = accessory.transform.GetChild(0).GetComponent<TextMeshProUGUI>(); // Transform accessory에서 첫 번째 Child가 Name이다.
+    mThisAccessoryIamge = accessory.transform.GetChild(1).GetComponent<Image>(); // 두 번째가 Child가 Image다.
+    mAccessoryImage = mExplainBG.transform.Find("AccessoryImage").GetComponent<Image>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mAccessoryName = mExplainBG.transform.Find("AccessoryName").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mAccessoryExplain = mExplainBG.transform.Find("AccessoryExplain").GetComponent<TextMeshProUGUI>(); // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mChargeObject = mExplainBG.transform.Find("ChargeObject").gameObject; // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mActiveObject = mExplainBG.transform.Find("ActiveObject").gameObject; // ExplainBG의 Child에서 필요한 Component를 Find한다.
+    mChargeButton = mChargeObject.transform.Find("ChargeButton").GetComponent<Button>(); // ChargeObject에서 구매 버튼을 찾는다.
+    AccessoryCash = mChargeObject.transform.Find("Charge").GetComponent<TextMeshProUGUI>(); // ChargeObject에서 강화 비용 출력하는 Text Object를 찾는다.
+    for(int i = 2; i < accessory.transform.childCount; i++)
+    { // Transform accessory 에서 세 번째부터 나머지까지 Level을 표시하는 Toggle이다.
+        AccessoryToggle.Add(accessory.transform.GetChild(i).GetComponent<Toggle>());
+    }
+    if (UserInfo.instance.UserDataSet.PowerUpLevel[0] == 5)
+    { // 초기 표시되는 Explain창이 Context의 첫번째 Child라서 그 Object가 MaxLevel이라면
+        mActiveObject.transform.Find("InGameActiveToggle").GetComponent<Toggle>().isOn = UserInfo.instance.UserDataSet.BPowerUpActive[0]; // 저장된 활성화/비활성화 정보를 가져와서 출력
+        mChargeObject.SetActive(false); // 구매 버튼 제거
+        mActiveObject.SetActive(true);  // 활성화/비활성화 버튼 생성
     }
     else
     {
-        mAchiName.text = "";                                  // 도전과제를 없다면 아무것도 표시하지 않는다.
-        mAchiImageBG.color = new Color(0.5f, 0.5f, 0.5f, 1f); // 도전과제가 없다면 ExplainBG의 밝기를 내린다.
+        mChargeObject.SetActive(true);  // 구매 버튼 생성
+        mActiveObject.SetActive(false); // 활성화/비활성화 버튼 제거
+        AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[0].ToString(); // 현재 강화 비용 출력
     }
-
-    mAchiExplain.text = this.mExplain;
-    mAchiObtain.text = this.mObtain;
-    mAchiImage.GetComponent<Image>().sprite = mThisAchiIamge.GetComponent<Image>().sprite;
 }
 ```
 
-- 획득한 도전과제일 경우 해당하는 Toggle(체크 표시)을 표시하는 기능
+- [Accessory](#Accessory)에서 마우스로 클릭하면 해당하는 정보가 [Explain](#Explain)에 적용되도록 하는 기능
 ```cs
-if (UserInfo.instance.UserDataSet.BAchievements[mAchi]) 
+public void OnPointerDown(PointerEventData eventData) 
 {
-    mThisAchiToggle.GetComponent<Toggle>().isOn = true;
+    mAccessoryName.text = mThisAccessoryName.text;
+    mAccessoryExplain.text = this.mExplain;
+    mAccessoryImage.GetComponent<Image>().sprite = mThisAccessoryIamge.GetComponent<Image>().sprite;
+    mChargeButton.GetComponent<ChargePowerUp>().NowAccessoryIndex = mAccessoryIndex - 1;
+    AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[mAccessoryIndex - 1].ToString();
+    if(UserInfo.instance.UserDataSet.PowerUpLevel[mAccessoryIndex - 1] == AccessoryMaxLevel) // 해당하는 Accessory Level이 최대 레벨이라면
+    {
+        mActiveObject.transform.Find("InGameActiveToggle").GetComponent<Toggle>().isOn = UserInfo.instance.UserDataSet.BPowerUpActive[mAccessoryIndex - 1]; // // 저장된 활성화/비활성화 정보를 가져와 출력
+        mChargeObject.SetActive(false); // 강화버튼을 없애고
+        mActiveObject.SetActive(true);  // 활성화/비활성화 버튼을 생성
+    }
+    else
+    {
+        mChargeObject.SetActive(true);  // 강화버튼을 생성하고
+        mActiveObject.SetActive(false); // 활성화/비활성화 버튼을 생성
+    }
+}
+```
+
+- 강화한 Accessory일 경우 해당하는 Level을 Toggle(체크 표시)로 표시하는 기능
+```cs
+for (int i = 0; i < UserInfo.instance.UserDataSet.PowerUpLevel[mAccessoryIndex - 1]; i++)
+{
+    AccessoryToggle[i].isOn = true;
 }
 ```
 
@@ -288,21 +390,21 @@ UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/976c9315-3856-4e75-b328-576cfcd4aded)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/fcc27ada-8779-4aba-9a60-86969b49d58a)
 
 #### AccessoryImage
 UI - Image를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/1a2f8e55-bf01-42bd-bef1-91ea7764e083)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/cab0d201-a24a-463c-88f4-2a59ba31e131)
 
 #### AccessoryExplain
 UI - Text-TextMeshPro를 선택한다.
 
 다음 그림과 같이 세팅한다.
 
-![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/d3bc019b-4e45-47f1-a5e3-688a4505dfed)
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/8f77b9c9-d76e-4f46-867e-214fde4cdc3a)
 
 #### ChargeObject
 - 강화하는 데 드는 비용과 구입 Button이다.
@@ -471,9 +573,8 @@ public class ChargePowerUp : MonoBehaviour
     [SerializeField] GameObject mChargeObject;
     [SerializeField] GameObject mActiveObject;
     [SerializeField] Toggle mActiveToggle;
-    
+
     private float[] mUpgradeStat = new float[16] { 0.05f, 1, 0.1f, 0.1f, -0.025f, 0.05f, 0.1f, 0.15f, 1, 0.05f, 0.25f, 0.1f, 0.03f, 0.1f, 0.1f, 1 };
-    private float[] mTempSaveStat = new float[16];
 
     public void Charge()
     {
@@ -498,7 +599,7 @@ public class ChargePowerUp : MonoBehaviour
         }
         if(UserInfo.instance.UserDataSet.PowerUpLevel[NowAccessoryIndex] == mAccessory[NowAccessoryIndex].GetComponent<PowerUpInfo>().AccessoryMaxLevel)
         {
-            mTempSaveStat[NowAccessoryIndex] = UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex];
+            mActiveToggle.GetComponent<Toggle>().isOn = UserInfo.instance.UserDataSet.BPowerUpActive[NowAccessoryIndex];
             mChargeObject.SetActive(false);
             mActiveObject.SetActive(true);
         }
@@ -514,6 +615,7 @@ public class ChargePowerUp : MonoBehaviour
             UserInfo.instance.RefundPowerUpLevel(i);
             UserInfo.instance.RefundPowerUpStat(i);
             UserInfo.instance.RefundPowerUpCash(i);
+            UserInfo.instance.RefundPowerUpActive(i);
         }
         UserInfo.instance.ConsumeGold(UserInfo.instance.UserDataSet.ConsumedGold);
         UserInfo.instance.RefundGold();
@@ -525,10 +627,12 @@ public class ChargePowerUp : MonoBehaviour
     {
         if(mActiveToggle.isOn)
         {
-            UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = mTempSaveStat[NowAccessoryIndex];
+            UserInfo.instance.UpdatePowerUpActive(NowAccessoryIndex, true);
+            UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = UserInfo.instance.UserDataSet.PowerUpMaxstat[NowAccessoryIndex];
         }
         else
         {
+            UserInfo.instance.UpdatePowerUpActive(NowAccessoryIndex, false);
             UserInfo.instance.UserDataSet.PowerUpStat[NowAccessoryIndex] = 0;
         }
     }
@@ -594,6 +698,18 @@ public class PowerUpInfo : MonoBehaviour, IPointerDownHandler
         {
             AccessoryToggle.Add(accessory.transform.GetChild(i).GetComponent<Toggle>());
         }
+        if (UserInfo.instance.UserDataSet.PowerUpLevel[0] == 5)
+        {
+            mActiveObject.transform.Find("InGameActiveToggle").GetComponent<Toggle>().isOn = UserInfo.instance.UserDataSet.BPowerUpActive[0];
+            mChargeObject.SetActive(false);
+            mActiveObject.SetActive(true);
+        }
+        else
+        {
+            mChargeObject.SetActive(true);
+            mActiveObject.SetActive(false);
+            AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[0].ToString();
+        }
     }
     private void Start() 
     {   
@@ -608,6 +724,7 @@ public class PowerUpInfo : MonoBehaviour, IPointerDownHandler
     }
     public void OnPointerDown(PointerEventData eventData) 
     {
+        Debug.Log(UserInfo.instance.UserDataSet.BPowerUpActive[mAccessoryIndex - 1]);
         mAccessoryName.text = mThisAccessoryName.text;
         mAccessoryExplain.text = this.mExplain;
         mAccessoryImage.GetComponent<Image>().sprite = mThisAccessoryIamge.GetComponent<Image>().sprite;
@@ -615,6 +732,7 @@ public class PowerUpInfo : MonoBehaviour, IPointerDownHandler
         AccessoryCash.text = UserInfo.instance.UserDataSet.NowPowerUpCash[mAccessoryIndex - 1].ToString();
         if(UserInfo.instance.UserDataSet.PowerUpLevel[mAccessoryIndex - 1] == AccessoryMaxLevel)
         {
+            mActiveObject.transform.Find("InGameActiveToggle").GetComponent<Toggle>().isOn = UserInfo.instance.UserDataSet.BPowerUpActive[mAccessoryIndex - 1];
             mChargeObject.SetActive(false);
             mActiveObject.SetActive(true);
         }
