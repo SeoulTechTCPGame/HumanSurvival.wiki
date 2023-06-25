@@ -49,7 +49,7 @@
 - [develop-Achievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Achievements)
 - [develop-PowerUp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-PowerUp)
 - [develop-Gralic]()
-- [develop-KnockBack]()
+- [develop-KnockBack](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-KnockBack)
 - [develop-WeaponDamage]()
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
