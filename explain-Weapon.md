@@ -3,7 +3,6 @@
 ## 목차
 - [Weapon 설명](#Weapon-설명)
 - [SkillFiringSystem 설명](#SkillFiringSystem-설명)
-- [EquipmentManagementSystem 설명](#EquipmentManagementSystem-설명)
 - [GameManager에 저장된 Weapon별 정보](#GameManager에-저장된-Weapon별-정보)
 - [ScriptCode](#ScriptCode)
 
