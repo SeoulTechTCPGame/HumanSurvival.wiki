@@ -54,6 +54,7 @@
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
 - [explain-Stat]()
+- [explain-EquipmentManagementSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-EquipmentManagementSystem)
 - [explain-Weapon](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Weapon)
 - [explain-Singleton](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)
 - [explain-SceneMove](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove)
