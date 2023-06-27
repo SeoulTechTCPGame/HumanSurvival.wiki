@@ -12,6 +12,7 @@ Enemy 체력에 직접적으로 접근해야 하기 때문에 Enemy.cs에 생성
 
 #### TakeDamage Method
 - Enemy가 Damage를 입는 함수
+- [Coroutine]() 사용
 ```cs
 public void TakeDamage(float damage, int weaponIndex) // 적이 damage를 입는 함수
 {
