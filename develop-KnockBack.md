@@ -12,7 +12,7 @@ Enemy 체력에 직접적으로 접근해야 하기 때문에 Enemy.cs에 생성
 
 #### TakeDamage Method
 - Enemy가 Damage를 입는 함수
-- [Coroutine]() 사용
+- [Coroutine](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Coroutine) 사용
 ```cs
 public void TakeDamage(float damage, int weaponIndex) // 적이 damage를 입는 함수
 {
@@ -48,13 +48,13 @@ public void TakeDamage(float damage, int weaponIndex) // 적이 damage를 입는
 
 #### KnockBack Method
 - Player의 반대 방향으로 넉백되는 함수
-- [Coroutine]() 사용
+- [Coroutine](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Coroutine) 사용
 - [GameManager]()에 저장된 변수를 Update한다.
 - [Rigidbody2D]()에 Addforce 사용
 ```cs
 private IEnumerator KnockBack() // 피격시 Enemy가 살아있다면 KnockBack 하라.
 {
-    yield return mWait;
+    yield return mWait; // mWait는 new WaitForFixedUpdate()이기에 FixedUpdate() 이후에 다음에 밑에 함수를 실행한다.
     Vector3 playerPos = GameManager.instance.Player.transform.position; // Player의 현재 위치를 저장
     Vector3 dirVec = transform.position - playerPos; // Enemy의 위치에서 Player의 위치를 빼서 Player 반대 방향으로 Vector3를 저장한다.
     mRb.AddForce(dirVec.normalized * (3 + mKnockbackpower), ForceMode2D.Impulse); // Rigidbody2D에서 AddForce로 힘을 준다.
