@@ -51,7 +51,7 @@
 - [develop-Gralic]()
 - [develop-KingBible]()
 - [develop-KnockBack](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-KnockBack)
-- [develop-WeaponDamage]()
+- [develop-WeaponDamage](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-WeaponDamage)
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
 - [explain-Stat]()
