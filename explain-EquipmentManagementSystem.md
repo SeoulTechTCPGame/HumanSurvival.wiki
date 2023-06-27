@@ -2,8 +2,8 @@
 
 ## 목차
 - [코드 설명](#코드-설명)
-- [Weapon.cs](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Weapon)
-- [Accessory.cs]()
+- [Weapon.cs에 대한 설명](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Weapon)
+- [Accessory.cs에 대한 설명]()
 - [ScriptCode](#ScriptCode)
 
 ## 코드 설명
