@@ -1,4 +1,4 @@
-# Weapon
+# WeaponDamage
 
 ## 목차
 - [SkillFiringSystem 설명](#SkillFiringSystem-설명)
