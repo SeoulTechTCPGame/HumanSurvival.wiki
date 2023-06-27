@@ -49,7 +49,7 @@ public void TakeDamage(float damage, int weaponIndex) // 적이 damage를 입는
 #### KnockBack Method
 - Player의 반대 방향으로 넉백되는 함수
 - [Coroutine](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Coroutine) 사용
-- [GameManager]()에 저장된 변수를 Update한다.
+- GameManager에 저장된 [변수](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-WeaponDamage#GameManager%EC%97%90-%EC%A0%80%EC%9E%A5%EB%90%9C-Weapon%EB%B3%84-%EC%A0%95%EB%B3%B4)를 Update한다.
 - Rigidbody2D에 [Addforce](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Rigidbody2D.AddForce) 사용
 ```cs
 private IEnumerator KnockBack() // 피격시 Enemy가 살아있다면 KnockBack 하라.
