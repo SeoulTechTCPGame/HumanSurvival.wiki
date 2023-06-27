@@ -14,6 +14,63 @@
 ## EquipmentManagementSystem
 
 ## GameManager에 저장된 Weapon별 정보
+![image](https://github.com/SUST22Unity/HumanSurvival/assets/102153681/38cf7740-fa01-4bc3-812e-3a37801764cc)
+- Kill : 몬스터를 죽인 수
+- KillCount : Weapon별 Enemy를 죽인 수
+- WeaponGetTime : Weapon별 무기 획득 시간
+- WeaponDamage : Weapon별 Enemy에게 가한 Damage
+
+#### Kill, KillCount, WeaponDamage 적용
+- Enemy.cs에 TakeDamage Method에서 입력된다.
+```cs
+public void TakeDamage(float damage, int weaponIndex)
+{
+    mHealth -= damage;
+    GameManager.instance.WeaponDamage[weaponIndex] += damage; // 이 부분에서 해당 Weapon이 Enemy에게 입힌 Damage를 저장한다.
+
+    if (mHealth > 0)
+    {
+        StartCoroutine(KnockBack());
+        mAnim.SetTrigger("Hit");
+        Debug.Log("Hit");
+        if(weaponIndex == 6)
+        {
+            if(mKnockbackpower < 3)
+            {
+                mKnockbackpower++;
+            }
+        }
+    }
+    else
+    {
+        mbLive = false;
+        mColl.enabled = false;
+        mRb.simulated = false;
+        mSpriter.sortingOrder = 1;
+        mAnim.SetBool("Dead", true);
+        GameManager.instance.Kill++; // 이 부분에서 Enemy를 죽인 수를 저장한다.
+        Dead();
+        GameManager.instance.KillCount[weaponIndex]++; // 이 부분에서 해당 Weapon이 죽인 Enemy 수를 저장한다.
+    }
+}
+```
+
+#### WeaponGetTime 적용
+- EquipmentManagementSystem.cs에 SetNewWeapon에서 입력된다.
+```cs
+public void SetNewWeapon(int weaponIndex)
+{
+    GameManager.instance.WeaponGetTime[weaponIndex] = GameManager.instance.GameTime; // 이 부분에서 처음으로 무기를 얻을 때 얻은 시간을 저장한다.
+
+    AddNewWeapon(weaponIndex);
+    TransWeaponIndex[weaponIndex] = Weapons.Count - 1;
+
+    Weapons.Last().WeaponDefalutSetting(weaponIndex);
+    GameManager.instance.WeaponSlot.GetComponent<SlotUI>().AddSlot(weaponIndex, 0);
+
+    ProcessWeaponSub(weaponIndex, Weapons.Last());
+}
+```
 
 ## ScriptCode
 - [SkillFiringSystem.cs](#SkillFiringSystemcs)
