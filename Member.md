@@ -56,6 +56,7 @@
 - [explain-Stat]()
 - [explain-EquipmentManagementSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-EquipmentManagementSystem)
 - [explain-Weapon](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Weapon)
+- [explain-Accessory](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Accessory)
 - [explain-Singleton](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Singleton)
 - [explain-SceneMove](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-SceneMove)
 - [explain-Using JsonData](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Using-Json-Data)
