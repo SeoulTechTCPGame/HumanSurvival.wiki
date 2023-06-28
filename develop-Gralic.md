@@ -39,7 +39,7 @@ public class Gralic : Weapon
             if(!mbExist) // Gralic instance가 존재하지 않다면 
             {
                 mNewObj = Instantiate(objPre); // 가져온 Prefab의 instance를 생성
-                mNewObj.transform.parent = GameObject.Find("SkillFiringSystem").transform; // SkillFiringSystem의 자식으로 해당 instance를 넣고
+                mNewObj.transform.parent = GameObject.Find("SkillFiringSystem").transform; // SkillFiringSystem의 자식으로 해당 instance를 넣는다.
                 mNewObj.transform.position = GameManager.instance.Player.transform.position + new Vector3(0, 0.5f, 0); // Gralic의 초기 위치를 설정한다.
                 mbExist = true; // Gralic이 존재함을 저장
             }
