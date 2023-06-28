@@ -43,8 +43,8 @@ public class CamController : MonoBehaviour
 ## HealthBar
 - 피격 등 데미지를 입으면 체력바가 줄어드는 기능
 - [Script](#Script)
-- [Script 적용](#Script-적용)
 - [만드는 법](#만드는-법)
+- [Script 적용](#Script-적용)
 - [HealthBar가 플레이어를 따라다니게 하는 기능](#HealthBar가-플레이어를-따라다니게-하는-기능)
 
 #### Script
@@ -65,36 +65,6 @@ public class HealthBar : MonoBehaviour
 }
 ```
 
-#### Script 적용
-- Character의 체력과 연관되어야 하기 때문에 Character.cs에 TakeDamage 안에 SetState Method가 있다.
-
-```cs
-[SerializeField] HealthBar mHpBar; // Player Prefab에 들어있는 HealthBar를 저장하는 변수
-
-public void TakeDamage(float damage, int weaponIndex)
-{
-    if (mbDead == true) return; // Character가 죽었다면 return
-    if (damage - mArmor <= 0) // Character의 방어력이 Damage 보다 높다면
-    {
-        mCurrentHp -= Time.deltaTime * 0 * 2; // 0의 Damage가 현재 체력에 들어간다.
-    }
-    else
-    {
-        mCurrentHp -= Time.deltaTime * (damage - mArmor) * 2; // (damage - 방어력)의 Damage가 현재 체력에 들어간다.
-    }
-    if (mCurrentHp <= 0) // Character의 Hp가 0이하, 즉 죽었다면 
-    {
-        GameManager.instance.GameOverPanelUp(); // GameOver창을 띄우고
-        mbDead = true;                          // Player의 죽음을 저장한다.
-    }
-    mHpBar.SetState(mCurrentHp, mMaxHp);        // 여기서 HealthBar의 SetState(현재체력, 최대체력) Method가 사용된다.
-}
-```
-
-다음과 같이 Character.cs Component에도 HealthBar를 Object로 넣어야 한다.
-
-![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/faa3b58c-f362-44d1-8980-cada886b52e8)
-
 #### 만드는 법
 Create Empty로 Object를 만들고 이름을 HealthBar로 바꾸고 Sprite Renderer를 추가한다.
 
@@ -111,6 +81,40 @@ Create Empty로 Object를 만들고 이름을 Hpbar로 바꾸고 Sprite Renderer
 다음과 같이 Hierarchy를 적용시킨다.
 
 ![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/9ef1ab72-e093-4a2e-b594-c2113b619945)
+
+#### Script 적용
+- Character의 체력과 연관되어야 하기 때문에 Character.cs에 TakeDamage 안에 SetState Method가 있다.
+
+```cs
+[SerializeField] HealthBar mHpBar; // Player Prefab에 들어있는 HealthBar를 저장하는 변수
+
+public void TakeDamage(float damage, int weaponIndex)
+{
+    if (mbDead == true) return; 
+    if (damage - mArmor <= 0) 
+    {
+        mCurrentHp -= Time.deltaTime * 0 * 2;
+    }
+    else
+    {
+        mCurrentHp -= Time.deltaTime * (damage - mArmor) * 2; 
+    }
+    if (mCurrentHp <= 0) // Character의 Hp가 0이하, 즉 죽었다면 
+    {
+        GameManager.instance.GameOverPanelUp(); 
+        mbDead = true;                          
+    }
+    mHpBar.SetState(mCurrentHp, mMaxHp);        // 여기서 HealthBar의 SetState(현재체력, 최대체력) Method가 사용된다.
+}
+```
+
+다음과 같이 Character.cs Component에도 HealthBar를 Object로 넣어야 한다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/faa3b58c-f362-44d1-8980-cada886b52e8)
+
+그리고 다음 그림과 같이 HealthBar.cs에도 HpContainer를 넣어야한다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/035b9a13-ed46-4e10-8c6a-22dc6cd8118c)
 
 #### HealthBar가 플레이어를 따라다니게 하는 기능
 - Player Prefab에 HealthBar를 넣고 위치를 고정시킨다.
