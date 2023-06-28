@@ -4,6 +4,7 @@
 * [씬 로드시 충돌 발생 해결](#SceneLoadBug)
 * [Layer 다루기](#LayerControll)
 * [화면 Layer 순서](#화면-Layer-순서)
+* [Camera Layer 보이기](#Camera-Layer-보이기)
 
 ## SceneLoadBug
 - 여러개의 Scene을 로드할 때 발생하는 오류
@@ -27,3 +28,10 @@ Physics 2D에서 호환되면 안되는 layer를 해제한다.
 다음과 같은 Inspector에서 Sprite Renderer Component에서 **Order in Layer**를 높여준다.
 
 ![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/7d2a454d-2587-41d7-8236-9bab055774ce)
+
+## Camera Layer 보이기
+- Camera에 Layer를 골라서 보이고 안보이게 하는 법
+
+다음과 같이 Camera - Camera - Culling Mask에서 보이고 싶은 Layer를 체크, 보이고 싶지 않은 Layer를 체크 해제하면 된다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/309860ef-970c-4df6-af5e-343144cfbac0)
