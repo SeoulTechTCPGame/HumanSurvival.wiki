@@ -9,8 +9,8 @@ public interface IDamageable
 - [Weapon이 Enemy 피격](#Weapon이-Enemy-피격)
 - [Enemy가 Player 피격](#Enemy가-Player-피격)
 
-## Weapon이 Enemy 피격
-- Enemy의 체력에 직접 접근해야 하기 때문에 Enemy.cs에 TakeDamage를 정의하고 Weapon.cs에서는 OnTriggerEnter2D에서 이를 사용한다.
+## Weapon이 Enemy, MapObject피격
+- Enemy의 체력에 직접 접근해야 하기 때문에 Enemy.cs와 DestructibleObject.cs에 TakeDamage를 정의하고 Weapon.cs에서는 OnTriggerEnter2D에서 이를 사용한다.
 
 #### Enemy.cs
 ```cs
@@ -42,6 +42,21 @@ public void TakeDamage(float damage, int weaponIndex) // 적이 damage를 입는
         GameManager.instance.Kill++; // GameManager에 저장된 Kill수를 증가시킨다.
         Dead();
         GameManager.instance.KillCount[weaponIndex]++; // GameManager에 저장된 Wepaon당 Kill수를 증가시킨다.
+    }
+}
+```
+
+#### DestructibleObject.cs
+```cs
+using UnityEngine;
+
+public class DestructibleObject : MonoBehaviour,IDamageable
+{ // 공격당하면 해당 gameObject 삭제하고 Item Drop 한다.
+    public void TakeDamage(float damage, int weaponIndex)
+    {
+        //position 위치에 Drop 생성
+        gameObject.GetComponent<DropSystem>().OnDrop(gameObject.transform.position);
+        Destroy(gameObject); 
     }
 }
 ```
