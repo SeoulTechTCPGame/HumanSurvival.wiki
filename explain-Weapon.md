@@ -139,9 +139,9 @@ private void Evolution()
         return;
     var equipManageSys = GameManager.instance.EquipManageSys;
     int evoPairAccIndex = EquipmentData.EvoWeaponNeedAccIndex[WeaponIndex];
-    if (evoPairAccIndex < 0)    // 짝이 되는 악세서리의 index = -1 -> 짝이 무기인 경우
+    if (evoPairAccIndex < 0)    // 짝이 되는 악세서리의 index = -1 -> 짝이 Weapon인 경우
         EvolutionException(equipManageSys);
-    else if (equipManageSys.HasAcc(evoPairAccIndex)) // 진화할 무기의 짝이 되는 Accessory를 가지고 있다면
+    else if (equipManageSys.HasAcc(evoPairAccIndex)) // 진화할 Weapon의 짝이 되는 Accessory를 가지고 있다면
         BEvolution = true; // 진화함을 true로 저장
 
     if (BEvolution)
