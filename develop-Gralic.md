@@ -7,7 +7,7 @@
 
 ## 설명
 - 주인공 중심 원 영역을 주기적으로 공격하는 무기이다. 자세한 설명은 [마늘](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/Document:-%EB%AC%B4%EA%B8%B0#8-%EB%A7%88%EB%8A%98)에서 알 수 있다.
-- 마늘을 구현할 때는 쿨타임이 지나면 instance를 생성하고 지속시간이 지나면 instance를 삭제하는 식으로 구현할 것이다.
+- 마늘을 구현할 때는 쿨타임이 지나면 instance를 생성하고 쿨타임이 지나면 instance를 삭제하는 식으로 구현할 것이다.
 
 ## Script
 
