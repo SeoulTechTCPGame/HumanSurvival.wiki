@@ -3,6 +3,7 @@
 ## 준비
 * [씬 로드시 충돌 발생 해결](#SceneLoadBug)
 * [Layer 다루기](#LayerControll)
+* [화면 Layer 순서](#화면-Layer-순서)
 
 ## SceneLoadBug
 - 여러개의 Scene을 로드할 때 발생하는 오류
@@ -20,3 +21,9 @@ Physics 2D에서 호환되면 안되는 layer를 해제한다.
 
 <img src="https://user-images.githubusercontent.com/102153681/218293408-e75bda23-6578-48a9-bf31-3f8f400eaee1.png" width="500">
 
+## 화면 Layer 순서
+- 화면에서 Object가 안보인다면 순서에 맞게 Object의 순서를 정하는 법
+
+다음과 같은 Inspector에서 Sprite Renderer Component에서 **Order in Layer**를 높여준다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/7d2a454d-2587-41d7-8236-9bab055774ce)
