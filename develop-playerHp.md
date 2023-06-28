@@ -22,12 +22,10 @@ public class CamController : MonoBehaviour
     public GameObject player; // 플레이어 변수
     private Vector3 offset; // 카메라 위치 변수
 
-    // Start is called before the first frame update
     void Start()
     {
         offset = transform.position - player.transform.position; // 카메라 위치와 플레이어의 위치 차이를 저장
     }
-    // Update is called once per frame
     void LateUpdate()
     {
         transform.position = player.transform.position + offset; 
