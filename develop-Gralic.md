@@ -59,6 +59,12 @@ public class Gralic : Weapon
 ```
 
 ## Prefab
+다음의 Component를 추가한다.
+- SpriteRenderer
+- Rigidbody2D
+- CircleCollider2D
+- Gralic.cs
+
 다음과 같이 Prefab을 만들어 준다.
 
 ![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/762c2d36-b32c-46d7-9435-d6379175300d)  
