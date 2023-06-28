@@ -81,6 +81,7 @@ Create Empty로 Object를 만들고 이름을 Hpbar로 바꾸고 Sprite Renderer
 
 #### Script 적용
 - Character의 체력과 연관되어야 하기 때문에 Character.cs에 TakeDamage 안에 SetState Method가 있다.
+- Character에 피격 관련 [문서](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/develop-TakeDamage)
 
 ```cs
 [SerializeField] HealthBar mHpBar; // Player Prefab에 들어있는 HealthBar를 저장하는 변수
