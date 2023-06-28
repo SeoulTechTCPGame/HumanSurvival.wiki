@@ -12,6 +12,7 @@
 ## Script
 
 #### 코드 설명
+- 코드를 보면 알겠지만 Weapon들은 Weapon.cs를 상속받아서 만들었고 해당 Weapon의 스텟을 WeaponTotalStats[((int)Enums.EWeaponStat.원하는 Stat)]으로 가져올 수 있다.
 ```cs
 using UnityEngine;
 
