@@ -24,6 +24,7 @@ private float[] mWeaponStats;       // Weapon 자체의 Stat
 ```
 
 #### Weapon이 Damage를 주는 코드
+- Weapon에 피격 관련 [문서](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/develop-TakeDamage)
 ```cs
 private void OnTriggerEnter2D(Collider2D col) // 물체와 접촉하였을 때
 {
