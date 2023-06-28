@@ -37,7 +37,8 @@ public class CamController : MonoBehaviour
 <img src="https://user-images.githubusercontent.com/102153681/218289973-6eedf661-54ef-4402-b14e-3cc6657c6d87.png" width="400">
 
 ## HealthBar
-- 피격 등 데미지를 입으면 체력바가 줄어드는 기능
+피격 등 데미지를 입으면 체력바가 줄어드는 기능
+
 - [Script](#Script)
 - [만드는 법](#만드는-법)
 - [Script 적용](#Script-적용)
