@@ -53,6 +53,7 @@
 - [develop-KnockBack](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-KnockBack)
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
+- [develop-TakeDamage](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-TakeDamage)
 - [explain-Stat](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Stat)
 - [explain-EquipmentManagementSystem](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-EquipmentManagementSystem)
 - [explain-Weapon](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Weapon)
