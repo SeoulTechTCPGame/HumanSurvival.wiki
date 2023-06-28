@@ -1,8 +1,7 @@
 # playerHp
 
-## 준비
+## 목차
 * [CamController](#CamController)
-* [playerHp](#playerHp)
 * [HealthBar](#HealthBar)
 
 ## 완성본
@@ -41,83 +40,88 @@ public class CamController : MonoBehaviour
 
 <img src="https://user-images.githubusercontent.com/102153681/218289973-6eedf661-54ef-4402-b14e-3cc6657c6d87.png" width="400">
 
-## playerHp
-- 피격 등 데미지를 입으면 체력바가 줄어드는 기능
-
-#### Script
-```cs
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
-using Enums;
-using System;
-
-public class PlayerHp : MonoBehaviour
-{
-    public Slider hpBar; // 체력bar 변수
-    private float damage = 0.1f; // 임의의 피격 데미지 변수
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        hpBar.maxValue = (int)Enums.Stat.MaxHealth; // 플레이어의 최대 체력 설정 (추후에 코드 수정해야함)
-        hpBar.value = (int)Enums.Stat.MaxHealth; // Slider의 최대값이 늘어남에 따라 표시하고 있는 Value도 적용해준다.
-    }
-
-    private void OnCollisionStay2D(Collision2D other) {
-        if(other.gameObject.tag == "Monster"){ // 몬스터와 충돌 시
-            hpBar.value -= damage; // 몬스터의 데미지만큼 체력이 깍인다.
-        }
-    }
-}
-```
- 
-스크립트를 다음 그림과 같이 적용시킨다.
-
-<img src="https://user-images.githubusercontent.com/102153681/218290170-ee90855e-2294-406d-9097-fffbbbf22270.png" width="400">
-
 ## HealthBar
-- HpBar가 플레이어를 따라다니게 하는 기능
-
-UI - Slider를 선택한다.   
-Hierarchy에서 Slider를 Health로 이름을 바꾸고 Handle Slide Area를 지운다.
+- 피격 등 데미지를 입으면 체력바가 줄어드는 기능
+- [Script](#Script)
+- [Script 적용](#Script-적용)
+- [만드는 법](#만드는-법)
+- [HealthBar가 플레이어를 따라다니게 하는 기능](#HealthBar가-플레이어를-따라다니게-하는-기능)
 
 #### Script
 ```cs
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class HealthBar : MonoBehaviour
 {
-    public GameObject player; // 플레이어 변수
-    private Vector3 offset; // 체력바 위치 변수
+    [SerializeField] Transform mBar; // HpContainer를 저장하는 변수다.
 
-    // Update is called once per frame
-    void Update()
+    public void SetState(float current, float max) // Hp에 따른 Scale 변경으로 Hp를 표시한다.
     {
-        offset = transform.position - player.transform.position; // 매 순간 체력바와 플레이어 위치 차이를 저장
-        transform.position = player.transform.position + offset; // 플레이어의 위치에 offset을 반영하면 체력바의 위치가 고정됨
+        float state = (float)current; // 현재 체력을 current에서 가져온다.
+        state /= max; // 최대 Hp에서 현재 체력의 비율을 구한다.
+        if (state < 0f) state = 0f; // 만약 음수가 됐다면 0으로 바꾼다.
+        mBar.transform.localScale=new Vector3(state,1f,1f); // Scale을 체력 비율로 변경하여 상태를 반영한다.
     }
 }
-
 ```
 
-스크립트를 다음 그림과 같이 적용한다.
+#### Script 적용
+- Character의 체력과 연관되어야 하기 때문에 Character.cs에 TakeDamage 안에 SetState Method가 있다.
 
-<img src="https://user-images.githubusercontent.com/102153681/218291257-734121a4-9dd6-48fe-b37f-272a969e2468.png" width="400">
+```cs
+[SerializeField] HealthBar mHpBar; // Player Prefab에 들어있는 HealthBar를 저장하는 변수
 
-Interactable 체크를 해제한다.
+public void TakeDamage(float damage, int weaponIndex)
+{
+    if (mbDead == true) return; // Character가 죽었다면 return
+    if (damage - mArmor <= 0) // Character의 방어력이 Damage 보다 높다면
+    {
+        mCurrentHp -= Time.deltaTime * 0 * 2; // 0의 Damage가 현재 체력에 들어간다.
+    }
+    else
+    {
+        mCurrentHp -= Time.deltaTime * (damage - mArmor) * 2; // (damage - 방어력)의 Damage가 현재 체력에 들어간다.
+    }
+    if (mCurrentHp <= 0) // Character의 Hp가 0이하, 즉 죽었다면 
+    {
+        GameManager.instance.GameOverPanelUp(); // GameOver창을 띄우고
+        mbDead = true;                          // Player의 죽음을 저장한다.
+    }
+    mHpBar.SetState(mCurrentHp, mMaxHp);        // 여기서 HealthBar의 SetState(현재체력, 최대체력) Method가 사용된다.
+}
+```
 
-Background 세팅
+다음과 같이 Character.cs Component에도 HealthBar를 Object로 넣어야 한다.
 
-<img src="https://user-images.githubusercontent.com/102153681/218291321-7f00e7d9-d3b7-494c-8526-248b8597c460.png" width="400">
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/faa3b58c-f362-44d1-8980-cada886b52e8)
 
-Fill area 세팅
+#### 만드는 법
+Create Empty로 Object를 만들고 이름을 HealthBar로 바꾸고 Sprite Renderer를 추가한다.
 
-<img src="https://user-images.githubusercontent.com/102153681/218291331-c1653f61-acfe-4668-94c0-776380a6b83a.png" width="400">
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/890f1afe-cca1-4a4c-bd6f-009617d8698d)
 
-Fill 세팅
+Create Empty로 Object를 만들고 이름을 HpContainer로 바꾼다.
 
-<img src="https://user-images.githubusercontent.com/102153681/218291337-5da8194c-f6cb-47f1-b15f-75187c27d6b2.png" width="400">
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/62007566-aa59-4962-a6cc-94afde5001f8)
+
+Create Empty로 Object를 만들고 이름을 Hpbar로 바꾸고 Sprite Renderer를 추가한다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/797b686a-64ea-4bd6-8b25-2a5a69746ae2)
+
+다음과 같이 Hierarchy를 적용시킨다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/9ef1ab72-e093-4a2e-b594-c2113b619945)
+
+#### HealthBar가 플레이어를 따라다니게 하는 기능
+- Player Prefab에 HealthBar를 넣고 위치를 고정시킨다.
+
+다음과 같이 하면 된다.
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/fdef0e19-e20c-4ccf-8f72-fbfae5fa1be6)
+
+위치 설정은 다음과 같다
+
+![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/102153681/9fca7820-3099-42aa-8399-758012d146ff)
+
+
+
