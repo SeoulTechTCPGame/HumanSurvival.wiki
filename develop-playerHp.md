@@ -96,7 +96,7 @@ public void TakeDamage(float damage, int weaponIndex)
     {
         mCurrentHp -= Time.deltaTime * (damage - mArmor) * 2; 
     }
-    if (mCurrentHp <= 0) // Character의 Hp가 0이하, 즉 죽었다면 
+    if (mCurrentHp <= 0)
     {
         GameManager.instance.GameOverPanelUp(); 
         mbDead = true;                          
