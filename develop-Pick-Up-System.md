@@ -67,3 +67,11 @@ public void GetExp(int exp)
         Debug.Log(mExp);
     }
 ```
+
+***
+
+# 리팩토링 후
+1. 수집 범위 초기화.  반지름 = 기본*(1+자석스탯/100)
+2. collectscope에 닿는 겜 오브젝트가 icollectible인지 확인
+3. icollectible의 GravityToPlayer() 실행.플레이어한테 이동
+4. 이동후 player의 collision에서 icollectible의 collect() 실행
