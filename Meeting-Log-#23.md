@@ -2,6 +2,7 @@
 - 각자 개발 및 기획 현황 확인
 - Issue 및 Discussions 검토
 - to do list에서 개발자가 개발할 부분 가져가기
+- 회의 일정 변경
 
 # In Progress
 
