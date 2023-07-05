@@ -1,4 +1,4 @@
-# Rigidbody2D.AddForce
+#  Vector3 & Rigidbody2D.AddForce
 
 ## 설명
 Unity가 제공하는 물리엔진이라고 볼 수 있는 Rigidbody2D를 활용하는 것으로  
