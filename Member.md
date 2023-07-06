@@ -11,6 +11,8 @@
 - [deveop-Option](https://github.com/SUST22Unity/HumanSurvival/wiki/develop--Option)
 - [deveop-Loading](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Laoding)
 - [deveop-Cross](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/develop-Cross)
+- develop-Sound
+- develop-Language
 
 # [박지훈](https://github.com/pianoop)
 - [클래스 다이어그램](https://github.com/SUST22Unity/HumanSurvival/wiki/%ED%81%B4%EB%9E%98%EC%8A%A4%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8_%EB%B0%95%EC%A7%80%ED%9B%88)
