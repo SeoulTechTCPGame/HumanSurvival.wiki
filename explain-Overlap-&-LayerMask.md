@@ -47,8 +47,9 @@
 - 32비트의 int형이다.
 
 #### 사용되는 함수
-> LayerMask.GetMask(string)
->- 해당 문자열로 저장된 LayerMask 즉, int 크기의 비트를 가져오게 된다.
+```cs
+LayerMask.GetMask(string) // 해당 문자열로 저장된 LayerMask 즉, int 크기의 비트를 가져오게 된다.
+```
 
 
 
