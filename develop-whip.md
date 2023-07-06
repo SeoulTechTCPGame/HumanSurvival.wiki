@@ -1,6 +1,9 @@
 ## 준비
 - ![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/50050003/1b6e00cf-8315-46b7-a610-ddae8337a3f0)
 - ![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/50050003/3aea9c7b-a323-4ffe-980a-fec7aa0ec6fa)
+- whip 프리팹을 아래와 같이 수정
+- ![image](https://github.com/SeoulTechTCPGame/HumanSurvival/assets/50050003/37df1fbd-c311-4f32-b850-625c406b668c)
+- 진화 프리팹은 해당 스프라이트를 검정색으로 수정
 
 ## 스크립트
 - Whip.cs
