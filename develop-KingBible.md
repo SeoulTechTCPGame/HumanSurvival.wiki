@@ -38,6 +38,7 @@ public class KingBible : Weapon
         GameObject objPre; // SkillFiringSystem에 저장한 Weapon Prefab을 저장할 지역 변수
         if (IsEvoluction())
             objPre = SkillFiringSystem.instance.evolutionWeaponPrefabs[WeaponIndex];  // 진화 Weapon
+            mbExist = false; // 진화시 지속시간을 생각하지 않고 개별로 쿨타임만 지나면 instance가 생성되도록 하는 코드
         else
             objPre = SkillFiringSystem.instance.weaponPrefabs[WeaponIndex];           // 일반 Weapon
 
@@ -59,14 +60,11 @@ public class KingBible : Weapon
             mbExist = true; // KingBible이 존재함을 저장
             mTimer = 0;     // 지속시간 확인을 위한 초기화
         }
-        else
+        else if (mbExist && mTimer > WeaponTotalStats[((int)Enums.EWeaponStat.Duration)])
         { 
-            if (mTimer > WeaponTotalStats[((int)Enums.EWeaponStat.Duration)])
-            {
-                Destroy(mNewObj); // KingBible instance가 존재한다면 삭제
-                mbExist = false;  // KingBible이 존재하지 않음을 저장
-                mTimer = 0;       // 쿨타임 확인을 위한 초기화
-            }
+            Destroy(mNewObj); // KingBible instance가 존재한다면 삭제
+            mbExist = false;  // KingBible이 존재하지 않음을 저장
+            mTimer = 0;       // 쿨타임 확인을 위한 초기화
         }
         mTimer += Time.deltaTime;
         
