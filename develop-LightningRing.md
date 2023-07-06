@@ -8,7 +8,7 @@
 ## 설명
 - 주인공 주위에 가장 많은 적을 타격하는 투사체이다. 자세한 설명은 [번개반지](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/Document:-%EB%AC%B4%EA%B8%B0#13-%EB%B2%88%EA%B0%9C%EB%B0%98%EC%A7%80)에서 알 수 있다.
 - 번개반지를 구현할 때는 쿨타임이 지나면 instance를 생성하고 잠깐의 시간이 지나면 instance를 삭제하는 식으로 구현할 것이다.
-- 주인공 주위에 가장 많은 적의 위치를 찾아내야 하기 때문에 [Physicals.Overlap](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/explain-Overlap-&-LayerMask)를 사용하여 일정 범위에 적의 수를 비교하여 위치를 정하여 공격하도록 구현했다.
+- 주인공 주위에 가장 많은 적의 위치를 찾아내야 하기 때문에 [Physics2D.Overlap](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/explain-Overlap-&-LayerMask)를 사용하여 일정 범위에 적의 수를 비교하여 위치를 정하여 공격하도록 구현했다.
 
 ## Script
 
