@@ -51,6 +51,7 @@
 - [develop-PowerUp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-PowerUp)
 - [develop-Gralic](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Gralic)
 - [develop-KingBible](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-KingBible)
+- [develop-LightningRing](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-LightningRing)
 - [develop-KnockBack](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-KnockBack)
 - [develop-OptionUI](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-OptionUI)
 - [develop-playerHp](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-playerHp)
@@ -65,6 +66,7 @@
 - [explain-UserInfo & UserDataManager](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-UserInfo-&-UserDataManager)
 - [explain-Coroutine](https://github.com/SUST22Unity/HumanSurvival/wiki/explain-Coroutine)
 - [explain-Vector3 & Rigidbody2D.AddForce](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/explain-Vector3-&-Rigidbody2D.AddForce)
+- [explain-Overlap & LayerMask](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/explain-Overlap-&-LayerMask)
 - [bugFix-Multiple Scene Loading and Layer Controll](https://github.com/SUST22Unity/HumanSurvival/wiki/BugFix-Multiple-Scene-Loading-and-Layer-Controll)
 - [bugFix-Encoding Error](https://github.com/SUST22Unity/HumanSurvival/wiki/BugFix-Encoding-Error)
 
