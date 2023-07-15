@@ -56,13 +56,15 @@
 투두리스트,백로그 작성 하는 방식으로 진행.
 
 # To Do
-### 성혁
-사운드, 행운부여 관련 개발, 언어 번역
-### 지훈
+### 오성혁
+사운드, 행운부여 관련 개발, 언어 번역, 화면 크기 조정
+### 박지훈
 레벨업 버튼 클릭 안되는 문제 해결, 보물상자 연결
-### 영주
+### 전영주
 캐릭터 특수 능력 구현,보물상자 연결
-### 수민
+### 유혁진
+esc 버그
+### 양수민
 게임 플레이 영상 제작
 ### 기획팀
 버그 리포트 작성
@@ -72,10 +74,8 @@
 * [seong0929](https://github.com/seong0929)
 * [pianoop](https://github.com/pianoop)
 * [Jeon-YJ1004](https://github.com/Jeon-YJ1004)
-* [yhj0329](https://github.com/yhj0329)
 * [az0t0](https://github.com/az0t0)
-* [ryubat](https://github.com/ryubat)
 * [rapa1130](https://github.com/rapa1130)
 
 # Date
- 2023.07.15
+ 2023.07.15, 안병헌
