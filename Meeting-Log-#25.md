@@ -1,6 +1,7 @@
 # Contents
 - 각자 개발 및 기획 현황 확인
 - Issue 및 Discussions 검토
+- 유니티 버전 검토
 - Project 확인
 - 오프라인
   - 개발팀: 버그 수정 및 알고리즘 개선 및 개발
