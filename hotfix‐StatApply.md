@@ -1,4 +1,6 @@
-[유혁진  explain-stat Wiki](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/explain-Stat) 참고
+[유혁진  explain-stat Wiki](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/explain-Stat) 참고   
+
+_아직 미구현인 스탯_ 
 # 로직
 1. GameManager.cs 에서 CharacterData(CharacterScriptableObject)로 캐릭터 초기 스탯 값 설정
 2. CharacterStats(float[])에 파워업과 아이템 습득에 따른 가변적 스탯 저장
@@ -12,8 +14,7 @@ CharacterStats[(int)Enums.EStat.MaxHealth] = 1 + UserInfo.instance.UserDataSet.P
 CharacterStats[(int)Enums.EStat.Magnet] = CharacterData.MagnetBonus *(1+ UserInfo.instance.UserDataSet.PowerUpStat[(int)Enums.EStat.Magnet]); 
 ```
 
-# 스탯 별 적용된 코드 
-
+# Player Stat 별 적용된 코드 
 ## Armor 방어력
 ```cs
 [Character.cs]
@@ -80,7 +81,12 @@ private void FixedUpdate()
 Magnet = 30 * character bonus * PowerUp multiplier
 ```cs
 [GameManager.cs]
-CharacterStats[(int)Enums.EStat.Magnet] = CharacterData.MagnetBonus *(1+ UserInfo.instance.UserDataSet.PowerUpStat[(int)Enums.EStat.Magnet]); 
+private void Start()
+   {
+       CharacterStats[(int)Enums.EStat.Magnet] = CharacterData.MagnetBonus *(1+ 
+       UserInfo.instance.UserDataSet.PowerUpStat[(int)Enums.EStat.Magnet]); 
+   }
+
 [GoToPlayer.cs]
 private float mPickupDistance = 2.5f;
 private void Update()
@@ -88,11 +94,28 @@ private void Update()
         mPickupDistance *= GameManager.instance.CharacterStats[(int)Enums.EStat.Magnet];
     }
 ```
-## Luck 행운
+## _Luck 행운_
+[뱀서 위키- Luck 스탯 ](https://vampire-survivors.fandom.com/wiki/Luck)
+* 레벨업 선택지의 네 번째 옵션 등장 확률 증가.
+* 화로 파괴 시 금화 이외의 드롭 아이템이 나올 확률 증가.
+* 화로가 재등장할 확률 증가.
+* 보물상자에서 3/5개의 보상을 얻을 확률 증가.
+* 스테이지 아이템이 여러개 등장할 확률 증가.
+* 스테이지의 이벤트 보스가 등장하고 보물상자를 드롭할 확률 증가.
+* 박쥐, 꽃무리 등 부정적 이벤트의 확률 감소.
+* 함정의 재발동 시간 증가.
+등등 너무 많아서 아직 미적용된 부분이 많음
 ```cs
+[GameManager.cs]
+private void Start()
+   {
+       UpdateLuck(CharacterStats[(int)Enums.EStat.Luck]);
+   }
+UpdateLuck(CharacterStats[(int)Enums.EStat.Luck]);
 ```
 ## Growth 성장
 ```cs
+[GameManager.cs]
 public void GetExp(float exp)
     {
         exp=exp*GameManager.instance.CharacterStats[(int)Enums.EStat.Growth];
@@ -109,8 +132,29 @@ public void GetExp(float exp)
     }
 ```
 ## Curse
+- 몬스터 웨이브 양,주기 증가
+- 몬스터 체력, 스피드 증가
 ```cs
+[Enemy.cs]
+private void FixedUpdate()
+    {
+        if (EnemyData.SpriteType == 4)
+        {
+            Vector2 nextVec = 0.01f * EnemyData.Speed * GameManager.instance.CharacterStats[(int)Enums.EStat.Curse] * Time.fixedDeltaTime * mDirection;
+            mRb.position += nextVec;
+        }
+        else
+        {
+            Vector2 nextVec = 0.01f * EnemyData.Speed * GameManager.instance.CharacterStats[(int)Enums.EStat.Curse] * Time.fixedDeltaTime * mDirection;
+    }
+private void OnEnable()
+    {     
+        mHealth = EnemyData.MaxHP*mLevel* GameManager.instance.CharacterStats[(int)Enums.EStat.Curse];
+    }
 ```
+# 무기 별 스탯 로직
+1. Weapon.cs에서 일괄적으로 Might, Cooldown, Area, ProjectileSpeed, Duration, Amount 스탯 값 설정 
+2. 
 ## Might 피해량
 ```cs
 ```
@@ -129,10 +173,12 @@ public void GetExp(float exp)
 ## Amount 투사체 수
 ```cs
 ```
-## Revival,
-## Reroll,
-## Skip,
-## Banish,
-## Ommi,
-## Reflection,
+## _Revival 부활_
+## _Reroll 새로고침_
+## _Skip 건너뛰기_
+## _Banish 지우기_
+
+## Power Up 이지만 Player Stat이 아닌 것들..
+- Reflection
+- Ommi: stats in Vampire Survivors. It affects the damage, size, projectile speed and duration of all the weapons.
 
