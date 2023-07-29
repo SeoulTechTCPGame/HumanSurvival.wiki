@@ -38,4 +38,4 @@
 * [rapa1130](https://github.com/rapa1130)
 
 # Date
- 2023.7.29
+ 2023.7.29, 전영주
