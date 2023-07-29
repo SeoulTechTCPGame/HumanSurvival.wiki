@@ -27,6 +27,7 @@ Welcome to the HumanSurvival wiki!
 * [Meeting Log #24](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/Meeting-Log-%2324)
 * [Meeting Log #25](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/Meeting-Log-%2325)
 * [Meeting Log #26](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/Meeting-Log-%2326)
+* [Meeting Log #27](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/Meeting-Log-%2327)
 * [Retrospect](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/%EC%A0%84%EC%B2%B4-%ED%9A%8C%EA%B3%A0%EB%A1%9D)
 
 ## Designer Meeting Log
