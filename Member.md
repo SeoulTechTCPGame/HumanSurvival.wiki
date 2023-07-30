@@ -46,6 +46,7 @@
 - [develop-HUD](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-HUD-UI)   
 - [develop-Stage progess Event](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Game-Progress-Event)
 - [hotfix-Character Stat Apply check](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/hotfix%E2%80%90StatApply)
+- hotfix-DestroyTreasureBox
 
 # [유혁진](https://github.com/yhj0329)
 - [develop-Collection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Collection)
