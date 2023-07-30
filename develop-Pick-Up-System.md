@@ -71,7 +71,44 @@ public void GetExp(int exp)
 ***
 
 # 리팩토링 후 로직
-1. 수집 범위 초기화.  반지름 = 기본*(1+자석스탯/100)
-2. collectscope에 닿는 겜 오브젝트가 icollectible인지 확인
-3. icollectible의 GravityToPlayer() 실행.플레이어한테 이동
-4. 이동후 player의 collision에서 icollectible의 collect() 실행
+1. 습득 가능한 object는 MoveToPlaer.cs를 갖고 있다.
+2. 이 스크립트에서, 플레이어와의 거리를 두 가지의 기준으로 구분한다.
+2-1 object와 플레이어와의 거리가 mPickupDistance보다 작아지면 플레이어에게 이동한다.
+2-2 object와 플레이어와의 거리가 mCollectDistacne보다 작아지면 플레이어가 습득한다=>collect() 실행
+2-3. mCollectDistacne는 Magnet 스탯에 따라 결정된다.
+3. icollectible의 collect() 실행하여 각 object에 맞게 플레이어에게 적용되고 object.SetActive(false)로 설정한다.
+4. 리팩토링 전과 달라진 점은 플레이어가 갖고 있던 코드를 삭제했다는 것이다.    
+즉 거리를 플레이어가 아닌 오브젝트가 계산하고 collect여부를 확인한다.
+```cs
+public class GoToPlayer : MonoBehaviour
+{
+    private Transform mPlayer;
+    private const float mCollectDistacne = 0.5f;
+    private const float mSpeed = 7f;
+    private float mPickupDistance = 2.5f;
+    private void Awake()
+    {
+        if(GameManager.instance.Player!=null) mPlayer = GameManager.instance.Player.transform;
+    }
+    private void OnEnable()
+    {
+        if (GameManager.instance.Player != null) mPlayer = GameManager.instance.Player.transform;
+    }
+    private void Update()
+    {
+        if (mPlayer != null)
+        {
+            //magnet 스탯을 기본 거리에 곱해 최종 거리를 계산한다.
+            mPickupDistance *= GameManager.instance.CharacterStats[(int)Enums.EStat.Magnet];
+            //플레이어와 오브젝트와의 거리
+            float distance = Vector3.Distance(transform.position, mPlayer.position);
+            if (distance > mPickupDistance) return; //이동 가능한 거리보다 크면 아래 코드 실행 안함
+            transform.position = Vector3.MoveTowards(transform.position, mPlayer.position, mSpeed * Time.deltaTime);
+            if (distance < mCollectDistacne) {
+                if(gameObject.TryGetComponent(out ICollectible collectible))
+                    collectible.Collect();
+            }
+        }
+    }
+}
+```
