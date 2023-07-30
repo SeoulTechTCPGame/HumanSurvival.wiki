@@ -112,3 +112,13 @@ public class GoToPlayer : MonoBehaviour
     }
 }
 ```
+```cs
+[ExpPickUp.cs]
+public void Collect()
+    {
+        Character character = GameManager.instance.Character;
+        character.GetExp(ExpGranted);
+        gameObject.SetActive(false);
+        SoundManager.instance.PlaySoundEffect(mClip);
+    }
+```
