@@ -48,7 +48,7 @@
 - [hotfix-Character Stat Apply check](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/hotfix%E2%80%90StatApply)
 - hotfix-DestroyTreasureBox
 - develop-Revival
-- develop-PlayerHealthRecovery
+- [develop-PlayerHealthRecovery](https://github.com/SeoulTechTCPGame/HumanSurvival/wiki/develop%E2%80%90PlayerHealthRecovery)
 # [유혁진](https://github.com/yhj0329)
 - [develop-Collection](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Collection)
 - [develop-Achievements](https://github.com/SUST22Unity/HumanSurvival/wiki/develop-Achievements)
