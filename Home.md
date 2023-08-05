@@ -60,6 +60,7 @@ Welcome to the HumanSurvival wiki!
 ## Document
 * [멤버 활동 문서](https://github.com/SUST22Unity/HumanSurvival/wiki/Member)
 * [기획서](https://github.com/SUST22Unity/HumanSurvival/wiki/%EB%B1%80%ED%8C%8C%EC%9D%B4%EC%96%B4-%EC%84%9C%EB%B0%94%EC%9D%B4%EB%B2%8C-%EA%B8%B0%ED%9A%8D%EC%84%9C)
+- [언어번역 스프레드 시트](https://docs.google.com/spreadsheets/d/1JaMgqfIbYieORwphzKA2BnmEZZ0z52oottzmhBzueBE/edit#gid=0)
 
 ## Reference
 * [Git](https://github.com/SUST22Unity/HumanSurvival/wiki/Git-reference-link)
