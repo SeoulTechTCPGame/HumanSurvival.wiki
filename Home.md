@@ -44,7 +44,7 @@ Welcome to the HumanSurvival wiki!
 * [Meeting Log #7](https://github.com/SUST22Unity/HumanSurvival/wiki/Developer-Meeting-Log-%237)
 
 ## Develop
-* [무기](https://github.com/SUST22Unity/HumanSurvival/wiki/Document:-%EB%AC%B4%EA%B8%B0)
+* [[무기]]
 * [진화 무기](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%A7%84%ED%99%94-%EB%AC%B4%EA%B8%B0)
 * [주인공 게임 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%A3%BC%EC%9D%B8%EA%B3%B5-%EA%B2%8C%EC%9E%84-%EC%8B%9C%EC%8A%A4%ED%85%9C)
 * [적 시스템](https://github.com/SUST22Unity/HumanSurvival/wiki/%EC%A0%81-%EC%8B%9C%EC%8A%A4%ED%85%9C)
